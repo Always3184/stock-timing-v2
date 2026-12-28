@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#F6F7F9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101114" media="(prefers-color-scheme: dark)">
+<title>주식 매매 타이밍 v4 · VCP 브레이크아웃 + 1% 리스크</title>
+<meta name="description" content="Minervini 추세 템플릿 · 볼린저 밴드폭 스퀴즈 · 10일 고점 돌파 스캐너와 1% 리스크 포지션 사이징 계산기 (스윙 보조)">
+<link rel="icon" type="image/png" href="../icon-192.png">
+<link rel="apple-touch-icon" href="../icon-192.png">
+<link rel="stylesheet" href="../v36.css">
+</head>
+<body class="v36">
+<div class="wrap">
+
+<section class="verbar" aria-label="버전 비교 및 이동">
+  <h2 class="verbar-title">v1 → v6 무엇이 달라졌나? <span class="vb-sub">버전을 눌러 이동</span></h2>
+  <ol class="ver-list">
+    <li class="ver-item"><a href="https://always3184.github.io/stock-timing/"><span class="vt">v1</span><span class="vb"><b>4조건 과매도 + 거시 방어</b><span>볼린저 %B·스토캐스틱·CCI·RSI 4/4 과매도 · 기준선</span></span></a></li>
+    <li class="ver-item"><a href="https://always3184.github.io/stock-timing-v2/"><span class="vt">v2</span><span class="vb"><b>+ 5단계 등급 · 10년 백테스트 · ATR 손절</b><span>4/4 신호에 게이트 적용 · 등급별 승률 · Chandelier 손절 · 거시 레짐</span></span></a></li>
+    <li class="ver-item"><a href="https://always3184.github.io/stock-timing-v2/v3/"><span class="vt">v3</span><span class="vb"><b>상승추세 + 공포 눌림 스나이퍼</b><span>추세 T3 · 풀백 RSI2≤10/%B≤0 · 공포 필터 · 2022년 +8.98%</span></span></a></li>
+    <li class="ver-item current"><a href="https://always3184.github.io/stock-timing-v2/v4/" aria-current="page"><span class="vt">v4</span><span class="vb"><b>VCP 수축 돌파 + 1% 리스크</b><span>Minervini TT · BBW 스퀴즈 · 10일 고점 돌파 · 스윙 보조</span></span></a></li>
+    <li class="ver-item"><a href="https://always3184.github.io/stock-timing-v2/v5/"><span class="vt">v5</span><span class="vb"><b>7점 레짐 코어 비중 조절 + 🔥 강력매수</b><span>레짐 배수 1.0/0.6/0.25 → MDD −19.3% · 🔥 연 2회</span></span></a></li>
+    <li class="ver-item"><a href="https://always3184.github.io/stock-timing-v2/v6/"><span class="vt">v6</span><span class="vb"><b>v3~v5 통합 + SOXL 래더 · DCA · 11대 지표</b><span>통합 스캐너 · 탈출 래더 계산기 · DCA 캘린더 · 11대 매크로 체크리스트</span></span></a></li>
+  </ol>
+</section>
+
+<header class="top">
+  <div class="top-titlerow">
+    <h1>주식 매매 타이밍 v4</h1>
+    <span class="v-badge blue">VCP 브레이크아웃 + 1% 리스크</span>
+  </div>
+  <p class="top-meta" id="topMeta">데이터 불러오는 중…</p>
+  <p class="top-lead">변동성이 <b>수축(VCP 스퀴즈)</b>한 뒤 거래량을 싣고 <b>10일 고점을 돌파</b>하는 자리만 노리는 스윙 보조 전략입니다. 드물게(연 4.5회) 뜨지만 승률 30%·소수 대박 구조라 <b>적립형 코어의 보조 슬리브(10~15%)·알림 전용</b>이 맞습니다.</p>
+</header>
+
+<main id="app" class="stack">
+  <p class="loading">불러오는 중…</p>
+</main>
+
+<footer class="foot" id="foot">
+  <p id="footStamp"></p>
+  <p>과거 백테스트 기반 참고 도구이며 투자 자문이 아닙니다. 과거 승률·기대값은 미래를 보장하지 않습니다.</p>
+</footer>
+</div>
+
+<script src="../v36.js"></script>
+<script>
+(function () {
+  'use strict';
+  var S = window.ST36;
+  var app = document.getElementById('app');
+  var state = { filter: 'all' };
+
+  function load() {
+    S.load('../stock-data/v36_data.json').then(render).catch(function (e) {
+      app.innerHTML = '<div class="boot-error">데이터를 불러오지 못했습니다. 잠시 후 다시 열어 주세요. (' + S.esc(e.message) + ')</div>';
+    });
+  }
+
+  function filteredRows(d) {
+    var rows = d.v4.rows.slice();
+    var rank = function (r) { return r.v4ok ? 0 : (r.ttok ? 1 : (r.sqz ? 2 : 3)); };
+    rows.sort(function (a, b) { return rank(a) - rank(b) || d.v4.rows.indexOf(a) - d.v4.rows.indexOf(b); });
+    if (state.filter === 'v4') rows = rows.filter(function (r) { return r.v4ok; });
+    if (state.filter === 'tt') rows = rows.filter(function (r) { return r.ttok; });
+    if (state.filter === 'sqz') rows = rows.filter(function (r) { return r.sqz; });
+    if (state.filter === 'watch') rows = rows.filter(function (r) { return !r.v4ok; });
+    return rows;
+  }
+
+  function matrixHTML(d) {
+    var rows = filteredRows(d);
+    var tips = ['① 50>150>200일선', '② 종가 > 50일선', '③ 200일선 20일 상승', '④ 52주 저점 +25% 이상', '⑤ 52주 고점 −25% 이내'];
+    var h = '<div class="tbl-wrap"><table class="t"><thead><tr>' +
+      '<th class="sc">종목</th><th>TT <span class="mute">①~⑤</span></th><th class="r">BBW 백분위</th><th class="r">10일 고점 대비</th><th class="r">거래량 배수</th><th class="r">종가 위치</th><th class="r">1% 리스크 비중</th><th>판정</th>' +
+      '</tr></thead><tbody>';
+    if (!rows.length) h += '<tr><td colspan="8" class="mute">조건을 충족하는 종목이 없습니다.</td></tr>';
+    rows.forEach(function (r) {
+      var hl = r.v4ok ? ' class="hl"' : '';
+      var sqzCls = r.sqz ? ' strong ok-c' : '';
+      var brkCls = r.brkok ? ' strong ok-c' : '';
+      h += '<tr' + hl + '>';
+      h += '<td class="sc">' + S.esc(r.symbol) + '<small>' + S.esc(r.name) + '</small></td>';
+      h += '<td>' + S.dots(r.ttflags, tips, r.na150) + (r.na150 ? ' <span class="mute" style="font-size:11px">150·200선 형성 전</span>' : '') + '</td>';
+      h += '<td class="r' + sqzCls + '">' + S.n(r.bbwPct, 1) + '</td>';
+      h += '<td class="r' + brkCls + '">' + S.pct(r.vsHi10, 1) + '</td>';
+      h += '<td class="r' + (r.volr >= 1.5 ? ' strong ok-c' : '') + '">' + S.n(r.volr, 2) + '×</td>';
+      h += '<td class="r' + (r.rangePos >= 50 ? ' strong ok-c' : '') + '">' + S.n(r.rangePos, 0) + '%</td>';
+      h += '<td class="r">' + S.n(r.sizeWeight, 1) + '%' + (r.sizeCapped ? ' <span class="mute">(상한)</span>' : '') + '</td>';
+      h += '<td>' + (r.v4ok ? S.badge('v4 돌파', 'b-ok') : S.badge('관망', 'b-watch')) + '</td>';
+      h += '</tr>';
+    });
+    h += '</tbody></table></div><p class="scroll-hint">← 좌우로 스크롤 →</p>';
+    return h;
+  }
+
+  function render(d) {
+    document.getElementById('topMeta').textContent = '데이터 기준 ' + d.meta.asOf + '(월) 미국장 종가 · 백테스트 ' + d.meta.window[0] + ' ~ ' + d.meta.window[1] + ' (' + d.meta.years + '년)';
+    document.getElementById('footStamp').textContent = '데이터 기준 ' + d.meta.asOf + ' · 생성 ' + d.meta.generatedAt + ' · ' + d.meta.source;
+
+    var c = d.counts, m = d.market, ev = d.v4.event, tr = d.v4.trades.pyr, port = d.v4.port.risk1, q = m.qqq;
+    var html = '';
+
+    /* 1. 현재 상태 */
+    html += '<section class="card">' +
+      '<div class="card-hd"><h2 class="card-title">지금 v4 돌파</h2><span class="card-meta">' + d.meta.asOf + ' 종가</span></div>';
+    if (c.v4 === 0) {
+      html += '<div class="banner calm"><span class="bt">오늘은 v4 돌파 후보 없음 — 관망</span><span class="bs">시장 필터 미충족: QQQ ' + S.n(q.close, 2) + ' &lt; 200일선 ' + S.n(q.ma200, 2) + ' (' + S.pct((q.close / q.ma200 - 1) * 100, 1) + '). QQQ가 200일선 위로 올라와야 v4 신호가 살아납니다.</span></div>';
+    } else {
+      html += '<div class="banner fire"><span class="bt">v4 돌파 후보 ' + c.v4 + '건</span><span class="bs">아래 매트릭스에서 확인하세요.</span></div>';
+    }
+    html += '<div class="tiles" style="margin-top:10px">' +
+      '<div class="tile"><div class="k">v4 돌파 후보</div><div class="v">' + c.v4 + '<span class="mute" style="font-size:12px"> 종목</span></div><div class="s">TT &amp; 스퀴즈 &amp; 돌파 &amp; QQQ&gt;200선</div></div>' +
+      '<div class="tile"><div class="k">TT 추세 템플릿</div><div class="v">' + c.tt + '<span class="mute" style="font-size:12px"> / 24</span></div><div class="s">5조건 모두 충족</div></div>' +
+      '<div class="tile"><div class="k">스퀴즈 (BBW ≤20%)</div><div class="v">' + c.sqz + '<span class="mute" style="font-size:12px"> / 24</span></div><div class="s">변동성 수축 구간</div></div>' +
+      '<div class="tile"><div class="k">오늘 돌파</div><div class="v">' + c.brk + '<span class="mute" style="font-size:12px"> / 24</span></div><div class="s">10일 고점 + 거래량 1.5× + 상단 마감</div></div>' +
+      '<div class="tile"><div class="k">QQQ 시장 필터</div><div class="v sm">' + (q.above200 ? '통과' : '미통과') + '</div><div class="s">QQQ ' + S.n(q.close, 2) + ' vs 200선 ' + S.n(q.ma200, 2) + '</div></div>' +
+      '</div>';
+
+    html += '<div class="rules" style="margin-top:12px">' +
+      '<div class="rule"><div class="rt"><span class="badge b-v3">TT</span> 추세 템플릿 (5조건)</div><p>① <b>50 &gt; 150 &gt; 200일선</b> ② 종가 &gt; 50일선 ③ 200일선 20일 상승 ④ 52주 저점 +25% 이상 ⑤ 52주 고점 −25% 이내</p></div>' +
+      '<div class="rule"><div class="rt"><span class="badge b-ok">스퀴즈</span> 변동성 수축 (VCP)</div><p>볼린저 밴드폭(BBW)의 <b>120일 백분위 ≤ 20%</b> — 가격이 오므라든 상태</p></div>' +
+      '<div class="rule"><div class="rt"><span class="badge b-fire">돌파</span> 브레이크아웃</div><p>종가 &gt; <b>직전 10일 고가</b> · 거래량 ≥ 20일 평균 <b>1.5배</b> · 종가가 당일 범위 <b>상단 50% 이상</b></p></div>' +
+      '<div class="rule"><div class="rt"><span class="badge b-aplus">시장</span> 필터</div><p><b>QQQ &gt; 200일선</b>일 때만 — 하락장에서는 아예 신호가 나오지 않습니다(2022년 0건)</p></div>' +
+      '<div class="rule"><div class="rt"><span class="badge b-lev">사이징</span> 1% 리스크</div><p>1회 리스크 = <b>계좌 1%</b> ÷ 손절폭(<b>1.5×ATR</b>) → 비중 상한 <b>20%</b></p></div>' +
+      '<div class="rule"><div class="rt"><span class="badge fill">청산</span> 피라미딩·트레일</div><p>+1R에서 0.5단위 추가·스톱 본전 → <b>+3R에서 1/2 익절</b> → 나머지는 종가 &lt; 10일선(3일 후) 트레일 · 60일 시간 청산</p></div>' +
+      '</div></section>';
+
+    /* 2. 매트릭스 */
+    html += '<section class="card">' +
+      '<div class="card-hd"><h2 class="card-title">24종목 VCP 스캐너</h2><span class="card-meta">' + d.meta.asOf + ' 종가</span></div>' +
+      '<div class="chips-row" id="v4Filter" role="group" aria-label="필터">' +
+      [['all', '전체', 24], ['v4', 'v4 후보', c.v4], ['tt', 'TT 통과', c.tt], ['sqz', '스퀴즈', c.sqz], ['watch', '관망', 24 - c.v4]].map(function (f) {
+        return '<button type="button" class="fchip' + (f[2] === 0 ? ' zero' : '') + '" data-f="' + f[0] + '" aria-pressed="' + (state.filter === f[0]) + '">' + f[1] + ' <span class="cnt">' + f[2] + '</span></button>';
+      }).join('') +
+      '</div>' +
+      '<div id="v4Matrix">' + matrixHTML(d) + '</div>' +
+      '<p class="note"><b>읽는 법</b> · TT 점 5개(①~⑤)가 모두 초록이어야 추세 통과. BBW 백분위 20 이하면 스퀴즈(초록), 10일 고점 대비 양수·거래량 1.5×(초록)·종가 위치 50% 이상이면 돌파 조건. ‘1% 리스크 비중’은 오늘 종가를 진입가로 보고 1.5×ATR 손절 시 계좌 1% 리스크에 맞는 비중(상한 20%)입니다.</p>' +
+      '</section>';
+
+    /* 3. 1% 리스크 계산기 */
+    html += '<section class="card">' +
+      '<div class="card-hd"><h2 class="card-title">1% 리스크 포지션 사이징 계산기</h2><span class="card-meta">계좌 · 진입가 · ATR 입력</span></div>' +
+      '<div class="fields">' +
+      '<div class="field"><label for="cAcct">계좌 총액 ($)</label><input id="cAcct" type="number" inputmode="decimal" min="0" step="any" placeholder="예: 10000" value="10000"></div>' +
+      '<div class="field"><label for="cEntry">진입가 ($)</label><input id="cEntry" type="number" inputmode="decimal" min="0" step="any" placeholder="예: 100" value="100"></div>' +
+      '<div class="field"><label for="cAtr">ATR(14) ($)</label><input id="cAtr" type="number" inputmode="decimal" min="0" step="any" placeholder="예: 3" value="3"></div>' +
+      '</div>' +
+      '<p class="hint">손절폭 = 1.5 × ATR(14) · 1회 리스크 = 계좌의 1% · 비중 상한 20% (터틀 1N 단위 개념). 입력값은 이 브라우저에만 저장됩니다.</p>' +
+      '<div id="cOut" class="calc-out"></div>' +
+      '</section>';
+
+    /* 4. 백테스트 */
+    html += '<section class="card">' +
+      '<div class="card-hd"><h2 class="card-title">9년 백테스트 성과</h2><span class="card-meta">2017-12-26 ~ 2026-12-28</span></div>' +
+      '<div class="tiles wide">' +
+      '<div class="tile"><div class="k">빈도</div><div class="v">연 ' + ev.perYear + '회 <span style="font-size:13px" class="mute">(' + ev.n + '회)</span></div><div class="s">2022년 0건 · 2023년 4건 · 2024년 9건</div></div>' +
+      '<div class="tile"><div class="k">+20일</div><div class="v">' + ev.h20.win.toFixed(1) + '% <span style="font-size:13px" class="mute">/ ' + S.pct(ev.h20.avg, 2) + '</span></div><div class="s">CI ' + ev.h20.ci[0].toFixed(1) + '~' + ev.h20.ci[1].toFixed(1) + '%</div></div>' +
+      '<div class="tile"><div class="k">+60일</div><div class="v">' + ev.h60.win.toFixed(1) + '% <span style="font-size:13px" class="mute">/ ' + S.pct(ev.h60.avg, 2) + '</span></div><div class="s">CI ' + ev.h60.ci[0].toFixed(1) + '~' + ev.h60.ci[1].toFixed(1) + '%</div></div>' +
+      '<div class="tile"><div class="k">+120일</div><div class="v">' + ev.h120.win.toFixed(1) + '% <span style="font-size:13px" class="mute">/ ' + S.pct(ev.h120.avg, 2) + '</span></div><div class="s">CI ' + ev.h120.ci[0].toFixed(1) + '~' + ev.h120.ci[1].toFixed(1) + '% · OOS ' + ev.h120.oosWin.toFixed(1) + '% (' + S.pct(ev.h120.oosAvg, 1) + ', N=' + ev.h120.oosN + ')</div></div>' +
+      '<div class="tile"><div class="k">거래 시뮬 (피라미딩)</div><div class="v">승률 ' + tr.win.toFixed(1) + '% · PF ' + S.n(tr.pf, 2) + '</div><div class="s">평균 R ' + S.n(tr.avgR, 2) + ' · 평균 ' + S.pct(tr.avg, 2) + ' · 최악 ' + S.n(tr.worst, 1) + '%</div></div>' +
+      '<div class="tile"><div class="k">포트폴리오 (1% 리스크)</div><div class="v">CAGR ' + S.n(port.cagr, 1) + '% · MDD ' + S.n(port.mdd, 1) + '%</div><div class="s">Sharpe ' + S.n(port.sharpe, 2) + ' · 자금이 거의 안 돕니다(신호 희소)</div></div>' +
+      '</div>';
+
+    html += '<div class="tbl-wrap" style="margin-top:12px"><table class="t"><thead><tr><th>거래 시뮬레이션</th><th class="r">n</th><th class="r">승률</th><th class="r">평균</th><th class="r">PF</th><th class="r">평균 R</th><th class="r">평균 익/손</th><th class="r">보유</th><th class="r">최악</th></tr></thead><tbody>' +
+      [['피라미딩 (+1R 0.5 추가 · +3R 1/2 익절 · 10일선 트레일)', tr], ['피라미딩 없음', d.v4.trades.nopyr]].map(function (x) {
+        var t = x[1];
+        return '<tr' + (x[0].indexOf('피라미딩 (') === 0 ? ' class="hl"' : '') + '><td class="sc">' + x[0] + '</td><td class="r">' + t.n + '</td><td class="r">' + t.win.toFixed(1) + '%</td><td class="r">' + S.pct(t.avg, 2) + '</td><td class="r">' + S.n(t.pf, 2) + '</td><td class="r">' + S.n(t.avgR, 2) + '</td><td class="r">' + S.pct(t.avgWin, 1) + ' / ' + S.pct(t.avgLoss, 1) + '</td><td class="r">' + S.n(t.hold, 1) + '일</td><td class="r">' + S.n(t.worst, 1) + '%</td></tr>';
+      }).join('') +
+      '</tbody></table></div><p class="scroll-hint">← 좌우로 스크롤 →</p>';
+
+    var yrs = ev.years;
+    html += '<div class="chips-row" style="flex-wrap:wrap;overflow:visible;margin-left:0;padding-left:0;margin-top:10px">' + Object.keys(yrs).map(function (y) { return '<span class="badge fill">' + y + ' · ' + yrs[y] + '건</span>'; }).join('') + '</div>';
+
+    html += '<p class="note"><b>왜 보조인가</b> · 전형적인 추세추종 분포라 <b>승률 30%</b>에 작은 손실이 여러 번, 큰 승자(best +58.2%)가 소수를 만듭니다. 팔로우 규칙(본전 스톱·분할 익절) 없이 버티기 어려운 유형이고, 신호가 드물어(연 4.5회·20종목) 단독 포트폴리오로는 자금이 거의 돌지 않습니다(CAGR 4.1%). <b>적립형 코어엔 보조 슬리브 10~15% 전용</b>으로만 쓰고, +120일은 59%로 떨어지니 짧게 먹고 트레일하는 것이 맞습니다.</p>' +
+      '<p class="note"><b>한계</b> · 생존편향 · 상승장 편향 · in-sample 규칙 · 표본 40건으로 작음 · 세금·환율 미반영.</p>' +
+      '</section>';
+
+    app.innerHTML = html;
+
+    /* 필터 */
+    var bar = document.getElementById('v4Filter');
+    bar.addEventListener('click', function (ev) {
+      var b = ev.target.closest('button[data-f]');
+      if (!b) return;
+      state.filter = b.getAttribute('data-f');
+      S.qsa('button[data-f]', bar).forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+      document.getElementById('v4Matrix').innerHTML = matrixHTML(d);
+    });
+
+    /* 계산기 */
+    var KEYS = ['st36_v4_acct', 'st36_v4_entry', 'st36_v4_atr'];
+    var inputs = [document.getElementById('cAcct'), document.getElementById('cEntry'), document.getElementById('cAtr')];
+    inputs.forEach(function (el, i) {
+      var saved = S.store.get(KEYS[i], null);
+      if (saved != null && saved !== '') el.value = saved;
+      el.addEventListener('input', function () { S.store.set(KEYS[i], el.value); calc4(); });
+    });
+
+    function calc4() {
+      var out = document.getElementById('cOut');
+      var acct = parseFloat(inputs[0].value), entry = parseFloat(inputs[1].value), atr = parseFloat(inputs[2].value);
+      if (!(acct > 0) || !(entry > 0) || !(atr > 0)) {
+        out.innerHTML = '<p class="hint">세 값을 모두 입력하면 권장 수량과 비중을 계산합니다.</p>';
+        return;
+      }
+      var riskAmt = acct * 0.01;
+      var stopDist = 1.5 * atr;
+      var rawShares = Math.floor(riskAmt / stopDist);
+      var maxShares = Math.floor(acct * 0.20 / entry);
+      var shares = Math.min(rawShares, maxShares);
+      var capped = rawShares > maxShares;
+      var pos = shares * entry;
+      var weight = pos / acct * 100;
+      var actualRisk = shares * stopDist;
+      var stop = entry - stopDist;
+      var add1R = entry + stopDist;
+      var target3R = entry + 3 * stopDist;
+      out.innerHTML =
+        '<div class="tiles">' +
+        '<div class="tile"><div class="k">권장 수량</div><div class="v">' + S.n(shares, 0) + '주</div><div class="s">' + (capped ? '20% 비중 상한으로 축소 (' + S.n(rawShares, 0) + '주 → ' + S.n(shares, 0) + '주)' : '1% 리스크 기준 그대로') + '</div></div>' +
+        '<div class="tile"><div class="k">포지션 금액 · 비중</div><div class="v">$' + S.n(pos, 0) + ' <span style="font-size:13px" class="mute">(' + S.n(weight, 1) + '%)</span></div><div class="s">비중 상한 20% · 실제 1회 손실 $' + S.n(actualRisk, 0) + ' (' + S.n(actualRisk / acct * 100, 2) + '%)</div></div>' +
+        '<div class="tile"><div class="k">손절가 (1.5×ATR)</div><div class="v">$' + S.n(stop, 2) + '</div><div class="s">진입가 대비 −' + S.n(stopDist / entry * 100, 2) + '% · 손절폭 $' + S.n(stopDist, 2) + '</div></div>' +
+        '<div class="tile"><div class="k">+1R 추가 · 스톱 본전</div><div class="v">$' + S.n(add1R, 2) + '</div><div class="s">여기서 0.5단위 추가, 전 물량 스톱을 본전($' + S.n(entry, 2) + ')으로</div></div>' +
+        '<div class="tile"><div class="k">+3R 1차 목표 (1/2 익절)</div><div class="v">$' + S.n(target3R, 2) + '</div><div class="s">+' + S.n(3 * stopDist / entry * 100, 1) + '% · 나머지는 종가 &lt; 10일선에서 트레일 · 60일 시간 청산</div></div>' +
+        '</div>' +
+        '<p class="hint">공식: 수량 = ⌊계좌×1% ÷ (1.5×ATR)⌋, 비중 상한 20% → ⌊계좌×20% ÷ 진입가⌋. ATR이 큰 종목일수록 수량이 줄어듭니다.</p>';
+    }
+    calc4();
+  }
+
+  load();
+})();
+</script>
+</body>
+</html>

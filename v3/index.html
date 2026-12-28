@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#F6F7F9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101114" media="(prefers-color-scheme: dark)">
+<title>주식 매매 타이밍 v3 · 추세 + 풀백 스나이퍼</title>
+<meta name="description" content="상승추세(T3)와 시장 공포(VIX≥25 또는 기간구조 역전) 속 풀백(RSI2≤10 또는 %B≤0)을 겨냥하는 v3 신호 매트릭스와 9년 백테스트 성과">
+<link rel="icon" type="image/png" href="../icon-192.png">
+<link rel="apple-touch-icon" href="../icon-192.png">
+<link rel="stylesheet" href="../v36.css">
+</head>
+<body class="v36">
+<div class="wrap">
+
+<section class="verbar" aria-label="버전 비교 및 이동">
+  <h2 class="verbar-title">v1 → v6 무엇이 달라졌나? <span class="vb-sub">버전을 눌러 이동</span></h2>
+  <ol class="ver-list">
+    <li class="ver-item"><a href="https://always3184.github.io/stock-timing/"><span class="vt">v1</span><span class="vb"><b>4조건 과매도 + 거시 방어</b><span>볼린저 %B·스토캐스틱·CCI·RSI 4/4 과매도 · 기준선</span></span></a></li>
+    <li class="ver-item"><a href="https://always3184.github.io/stock-timing-v2/"><span class="vt">v2</span><span class="vb"><b>+ 5단계 등급 · 10년 백테스트 · ATR 손절</b><span>4/4 신호에 게이트 적용 · 등급별 승률 · Chandelier 손절 · 거시 레짐</span></span></a></li>
+    <li class="ver-item current"><a href="https://always3184.github.io/stock-timing-v2/v3/" aria-current="page"><span class="vt">v3</span><span class="vb"><b>상승추세 + 공포 눌림 스나이퍼</b><span>추세 T3 · 풀백 RSI2≤10/%B≤0 · 공포 필터 · 2022년 +8.98%</span></span></a></li>
+    <li class="ver-item"><a href="https://always3184.github.io/stock-timing-v2/v4/"><span class="vt">v4</span><span class="vb"><b>VCP 수축 돌파 + 1% 리스크</b><span>Minervini TT · BBW 스퀴즈 · 10일 고점 돌파 · 스윙 보조</span></span></a></li>
+    <li class="ver-item"><a href="https://always3184.github.io/stock-timing-v2/v5/"><span class="vt">v5</span><span class="vb"><b>7점 레짐 코어 비중 조절 + 🔥 강력매수</b><span>레짐 배수 1.0/0.6/0.25 → MDD −19.3% · 🔥 연 2회</span></span></a></li>
+    <li class="ver-item"><a href="https://always3184.github.io/stock-timing-v2/v6/"><span class="vt">v6</span><span class="vb"><b>v3~v5 통합 + SOXL 래더 · DCA · 11대 지표</b><span>통합 스캐너 · 탈출 래더 계산기 · DCA 캘린더 · 11대 매크로 체크리스트</span></span></a></li>
+  </ol>
+</section>
+
+<header class="top">
+  <div class="top-titlerow">
+    <h1>주식 매매 타이밍 v3</h1>
+    <span class="v-badge">추세 + 풀백 스나이퍼</span>
+  </div>
+  <p class="top-meta" id="topMeta">데이터 불러오는 중…</p>
+  <p class="top-lead">“<b>공포 속 강한 추세의 눌림만 산다</b>” — 200일선 위 상승추세(T3)가 살아 있는 종목이, 시장 공포(VIX≥25 또는 VIX 기간구조 역전)와 함께 과매도로 눌렀을 때만 신호가 뜹니다.</p>
+</header>
+
+<main id="app" class="stack">
+  <p class="loading">불러오는 중…</p>
+</main>
+
+<footer class="foot" id="foot">
+  <p id="footStamp"></p>
+  <p>과거 백테스트 기반 참고 도구이며 투자 자문이 아닙니다. 과거 승률·기대값은 미래를 보장하지 않습니다.</p>
+</footer>
+</div>
+
+<script src="../v36.js"></script>
+<script>
+(function () {
+  'use strict';
+  var S = window.ST36;
+  var app = document.getElementById('app');
+  var state = { filter: 'all' };
+
+  function pctCell(v, goodFn) { return '<td class="r' + (goodFn ? (goodFn(v) ? ' strong' : '') : '') + '">' + S.n(v, 1) + '</td>'; }
+
+  function load() {
+    S.load('../stock-data/v36_data.json').then(render).catch(function (e) {
+      app.innerHTML = '<div class="boot-error">데이터를 불러오지 못했습니다. 잠시 후 다시 열어 주세요. (' + S.esc(e.message) + ')</div>';
+    });
+  }
+
+  function statusBadge(r) {
+    if (r.status === 'A+') return S.badge('A+ v3-tight', 'b-aplus');
+    if (r.status === 'v3') return S.badge('v3', 'b-v3');
+    return S.badge('관망', 'b-watch');
+  }
+
+  function filteredRows(d) {
+    var rows = d.v3.rows.slice();
+    var rank = { 'A+': 0, 'v3': 1, watch: 2 };
+    rows.sort(function (a, b) {
+      if (rank[a.status] !== rank[b.status]) return rank[a.status] - rank[b.status];
+      if (a.t3ok !== b.t3ok) return a.t3ok ? -1 : 1;
+      if (a.pok !== b.pok) return a.pok ? -1 : 1;
+      return d.v3.rows.indexOf(a) - d.v3.rows.indexOf(b);
+    });
+    if (state.filter === 'aplus') rows = rows.filter(function (r) { return r.status === 'A+'; });
+    if (state.filter === 'v3') rows = rows.filter(function (r) { return r.status === 'v3'; });
+    if (state.filter === 'watch') rows = rows.filter(function (r) { return r.status === 'watch'; });
+    return rows;
+  }
+
+  function matrixHTML(d) {
+    var rows = filteredRows(d);
+    var tips = ['① 종가 > 200일선', '② 50일선 > 200일선', '③ 200일선 20일 상승', '④ 주봉 종가 > 20주선'];
+    var h = '<div class="tbl-wrap"><table class="t"><thead><tr>' +
+      '<th class="sc">종목</th><th>T3 <span class="mute">①②③④</span></th><th class="r">RSI(2)</th><th class="r">%B</th><th class="r">RSI(14)</th><th class="r">200선 대비</th><th>판정</th>' +
+      '</tr></thead><tbody>';
+    if (!rows.length) {
+      h += '<tr><td colspan="7" class="mute">조건을 충족하는 종목이 없습니다.</td></tr>';
+    }
+    rows.forEach(function (r) {
+      var hl = (r.status === 'A+' || r.status === 'v3') ? ' class="hl"' : '';
+      var ext = r.na200 ? '<span class="mute">—</span>' : S.pct(r.ext200, 1);
+      h += '<tr' + hl + '>';
+      h += '<td class="sc">' + S.esc(r.symbol) + '<small>' + S.esc(r.name) + '</small></td>';
+      h += '<td>' + S.dots(r.t3flags, tips, r.na200) + (r.na200 ? ' <span class="mute" style="font-size:11px">200선 형성 전</span>' : '') + '</td>';
+      h += '<td class="r' + (r.pRsi2 ? ' strong ok-c' : '') + '">' + S.n(r.rsi2, 1) + '</td>';
+      h += '<td class="r' + (r.pBb ? ' strong ok-c' : '') + '">' + S.n(r.pctB, 1) + '</td>';
+      h += '<td class="r' + (r.rsi14 <= 40 ? ' strong' : '') + '">' + S.n(r.rsi14, 1) + '</td>';
+      h += '<td class="r ' + S.cls(r.ext200) + '">' + ext + '</td>';
+      h += '<td>' + statusBadge(r) + '</td>';
+      h += '</tr>';
+    });
+    h += '</tbody></table></div><p class="scroll-hint">← 좌우로 스크롤 →</p>';
+    return h;
+  }
+
+  function cmpRow(label, a, b, c, fmt) {
+    return '<tr><th>' + label + '</th>' + [a, b, c].map(fmt).join('') + '</tr>';
+  }
+
+  function render(d) {
+    document.getElementById('topMeta').textContent = '데이터 기준 ' + d.meta.asOf + '(월) 미국장 종가 · 백테스트 ' + d.meta.window[0] + ' ~ ' + d.meta.window[1] + ' (' + d.meta.years + '년)';
+    document.getElementById('footStamp').textContent = '데이터 기준 ' + d.meta.asOf + ' · 생성 ' + d.meta.generatedAt + ' · ' + d.meta.source;
+
+    var c = d.counts, m = d.market, ev = d.v3.event, tr = d.v3.trades, port = d.v3.port.hold60_w10;
+    var html = '';
+
+    /* 1. 현재 상태 */
+    html += '<section class="card">' +
+      '<div class="card-hd"><h2 class="card-title">지금 v3 신호</h2><span class="card-meta">' + d.meta.asOf + ' 종가</span></div>';
+    if (c.aplus + c.v3 === 0) {
+      html += '<div class="banner calm"><span class="bt">오늘은 v3 신호 없음 — 관망</span><span class="bs">공포 필터 미충족: VIX ' + S.n(m.vix, 1) + ' (&lt;25) · VIX/VIX3M ' + S.n(m.ts, 3) + ' (≤1.0) → 시장이 ‘평온’ 구간이라 풀백이 와도 v3는 사지 않습니다.</span></div>';
+    } else {
+      html += '<div class="banner fire"><span class="bt">v3 신호 ' + (c.aplus + c.v3) + '건 — A+ ' + c.aplus + ' · v3 ' + c.v3 + '</span><span class="bs">아래 매트릭스에서 확인하세요.</span></div>';
+    }
+    html += '<div class="tiles" style="margin-top:10px">' +
+      '<div class="tile"><div class="k">A+ v3-tight</div><div class="v">' + c.aplus + '<span class="mute" style="font-size:12px"> 종목</span></div><div class="s">v3 + RSI(14) ≤ 40</div></div>' +
+      '<div class="tile"><div class="k">v3 (베이스)</div><div class="v">' + c.v3 + '<span class="mute" style="font-size:12px"> 종목</span></div><div class="s">T3 &amp; 풀백 &amp; 공포</div></div>' +
+      '<div class="tile"><div class="k">추세 T3 유지</div><div class="v">' + c.t3 + '<span class="mute" style="font-size:12px"> / 24</span></div><div class="s">풀백 기다리는 종목</div></div>' +
+      '<div class="tile"><div class="k">공포 필터</div><div class="v sm">' + (m.fear ? '충족' : '미충족') + '</div><div class="s">VIX ' + S.n(m.vix, 2) + ' · 기간구조 ' + S.n(m.ts, 3) + '</div></div>' +
+      '</div>';
+    html += '<div class="rules" style="margin-top:12px">' +
+      '<div class="rule"><div class="rt"><span class="badge b-v3">T3</span> 추세 (4개 모두)</div><p>① 종가 &gt; <b>200일선</b> ② <b>50일선 &gt; 200일선</b> ③ 200일선이 20일 전보다 <b>상승</b> ④ <b>주봉 종가 &gt; 20주선</b></p></div>' +
+      '<div class="rule"><div class="rt"><span class="badge b-ok">P</span> 풀백 (하나라도)</div><p><b>RSI(2) ≤ 10</b> 또는 볼린저(20,2) 하단 이하 <b>%B ≤ 0</b></p></div>' +
+      '<div class="rule"><div class="rt"><span class="badge b-fire">F</span> 공포 필터 (하나라도)</div><p><b>VIX ≥ 25</b> 또는 <b>VIX/VIX3M &gt; 1.0</b> (백워데이션)</p></div>' +
+      '<div class="rule"><div class="rt"><span class="badge b-aplus">A+</span> v3-tight · 청산</div><p>v3 조건 + <b>RSI(14) ≤ 40</b> · 진입은 다음 날 시가 · <b>3×ATR 손절</b> · <b>60거래일 시간 청산</b></p></div>' +
+      '</div></section>';
+
+    /* 2. 매트릭스 */
+    html += '<section class="card">' +
+      '<div class="card-hd"><h2 class="card-title">24종목 v3 신호 매트릭스</h2><span class="card-meta">' + d.meta.asOf + ' 종가</span></div>' +
+      '<div class="chips-row" id="v3Filter" role="group" aria-label="판정 필터">' +
+      [['all', '전체', 24], ['aplus', 'A+ v3-tight', c.aplus], ['v3', 'v3', c.v3], ['watch', '관망', c.watch]].map(function (f) {
+        return '<button type="button" class="fchip' + (f[2] === 0 && f[0] !== 'all' && f[0] !== 'watch' ? ' zero' : '') + '" data-f="' + f[0] + '" aria-pressed="' + (state.filter === f[0]) + '">' + f[1] + ' <span class="cnt">' + f[2] + '</span></button>';
+      }).join('') +
+      '</div>' +
+      '<div id="v3Matrix">' + matrixHTML(d) + '</div>' +
+      '<p class="note"><b>읽는 법</b> · T3 점 4개(①②③④)가 모두 초록이어야 추세 통과. RSI(2)·%B는 초록이면 풀백 조건 충족, RSI(14) 40 이하면 A+. 공포 필터는 시장 전체 조건(VIX·기간구조)이라 현재는 모든 종목에 공통입니다. ‘관망’은 추세가 깨졌거나(또는 풀백·공포가 아직 없어서) 오늘은 신호가 아니라는 뜻입니다.</p>' +
+      '</section>';
+
+    /* 3. 백테스트 */
+    var h120 = ev.v3.h120;
+    html += '<section class="card">' +
+      '<div class="card-hd"><h2 class="card-title">9년 백테스트 성과</h2><span class="card-meta">2017-12-26 ~ 2026-12-28 · 에피소드 단위</span></div>' +
+      '<div class="tiles wide">' +
+      '<div class="tile"><div class="k">v3 · +120일</div><div class="v">' + h120.win.toFixed(1) + '% <span style="font-size:13px" class="mute">/ ' + S.pct(h120.avg, 2) + '</span></div><div class="s">평균 · 95% CI ' + h120.ci[0].toFixed(1) + '~' + h120.ci[1].toFixed(1) + '% · 연 ' + ev.v3.perYear + '회 (' + ev.v3.n + '회)</div></div>' +
+      '<div class="tile"><div class="k">v3-tight · +120일</div><div class="v">' + ev.v3_tight.h120.win.toFixed(1) + '% <span style="font-size:13px" class="mute">/ ' + S.pct(ev.v3_tight.h120.avg, 2) + '</span></div><div class="s">CI ' + ev.v3_tight.h120.ci[0].toFixed(1) + '~' + ev.v3_tight.h120.ci[1].toFixed(1) + '% · 연 ' + ev.v3_tight.perYear + '회 (' + ev.v3_tight.n + '회)</div></div>' +
+      '<div class="tile"><div class="k">2022년 (하락장)</div><div class="v">' + S.pct(ev.v3.h120.y22Avg, 2) + '</div><div class="s">+120일 승률 ' + ev.v3.h120.y22Win.toFixed(1) + '% (N=' + ev.v3.h120.y22N + ') · v2 S는 ' + S.pct(ev.v2_S.h120.y22Avg, 2) + '</div></div>' +
+      '<div class="tile"><div class="k">OOS 2024~26 · +120일</div><div class="v">' + ev.v3.h120.oosWin.toFixed(1) + '% <span style="font-size:13px" class="mute">/ ' + S.pct(ev.v3.h120.oosAvg, 1) + '</span></div><div class="s">N=' + ev.v3.h120.oosN + ' · v3-tight ' + ev.v3_tight.h120.oosWin.toFixed(1) + '% / ' + S.pct(ev.v3_tight.h120.oosAvg, 1) + '</div></div>' +
+      '<div class="tile"><div class="k">3×ATR 손절 시 최악</div><div class="v">' + S.n(tr.h60_stop.worst, 1) + '%</div><div class="s">손절 없이 보유하면 최악 ' + S.n(ev.v3.h120.mddWorst, 1) + '%</div></div>' +
+      '<div class="tile"><div class="k">v3 포트폴리오</div><div class="v">CAGR ' + S.n(port.cagr, 1) + '% · Sharpe ' + S.n(port.sharpe, 2) + '</div><div class="s">변동성 ' + S.n(port.vol, 1) + '% · MDD ' + S.n(port.mdd, 1) + '% · 2022년 ' + S.pct(port.y2022, 1) + '</div></div>' +
+      '</div>';
+
+    /* 비교표 (지표 × 버전) */
+    html += '<h3 class="card-title" style="margin:16px 0 6px;font-size:14px">v2 S vs v3 vs v3-tight</h3>' +
+      '<div class="tbl-wrap"><table class="t">' +
+      '<thead><tr><th>지표</th><th class="r">v2 S (기준선)</th><th class="r">v3</th><th class="r">v3-tight (A+)</th></tr></thead><tbody>' +
+      '<tr><td class="sc" style="background:transparent;box-shadow:none">에피소드 (연 빈도)</td>' + [ev.v2_S, ev.v3, ev.v3_tight].map(function (e) { return '<td class="r">' + e.n + ' <span class="mute">(' + e.perYear + '/년)</span></td>'; }).join('') + '</tr>' +
+      '<tr><td>+20일 승률 · 평균</td>' + [ev.v2_S, ev.v3, ev.v3_tight].map(function (e) { return '<td class="r">' + e.h20.win.toFixed(1) + '% / ' + S.pct(e.h20.avg, 2) + '</td>'; }).join('') + '</tr>' +
+      '<tr><td>+60일 승률 · 평균</td>' + [ev.v2_S, ev.v3, ev.v3_tight].map(function (e) { return '<td class="r">' + e.h60.win.toFixed(1) + '% / ' + S.pct(e.h60.avg, 2) + '</td>'; }).join('') + '</tr>' +
+      '<tr class="hl"><td>+120일 승률 · 평균</td>' + [ev.v2_S, ev.v3, ev.v3_tight].map(function (e) { return '<td class="r strong">' + e.h120.win.toFixed(1) + '% / ' + S.pct(e.h120.avg, 2) + '</td>'; }).join('') + '</tr>' +
+      '<tr><td>+120일 95% CI</td>' + [ev.v2_S, ev.v3, ev.v3_tight].map(function (e) { return '<td class="r">' + e.h120.ci[0].toFixed(1) + '~' + e.h120.ci[1].toFixed(1) + '%</td>'; }).join('') + '</tr>' +
+      '<tr><td>평균 최대낙폭 (20/60/120일)</td>' + [ev.v2_S, ev.v3, ev.v3_tight].map(function (e) { return '<td class="r">' + S.n(e.h20.mddAvg, 1) + ' / ' + S.n(e.h60.mddAvg, 1) + ' / ' + S.n(e.h120.mddAvg, 1) + '%</td>'; }).join('') + '</tr>' +
+      '<tr><td>최악 낙폭</td>' + [ev.v2_S, ev.v3, ev.v3_tight].map(function (e) { return '<td class="r">' + S.n(e.h120.mddWorst, 1) + '%</td>'; }).join('') + '</tr>' +
+      '<tr><td>OOS 2024~26 · +120일</td>' + [ev.v2_S, ev.v3, ev.v3_tight].map(function (e) { return '<td class="r">' + e.h120.oosWin.toFixed(1) + '% / ' + S.pct(e.h120.oosAvg, 1) + '</td>'; }).join('') + '</tr>' +
+      '<tr><td>2022년 · +120일</td>' + [ev.v2_S, ev.v3, ev.v3_tight].map(function (e) { return '<td class="r">' + e.h120.y22Win.toFixed(1) + '% / ' + S.pct(e.h120.y22Avg, 2) + ' <span class="mute">(N=' + e.h120.y22N + ')</span></td>'; }).join('') + '</tr>' +
+      '</tbody></table></div><p class="scroll-hint">← 좌우로 스크롤 →</p>';
+
+    /* 거래 시뮬 */
+    html += '<h3 class="card-title" style="margin:16px 0 6px;font-size:14px">거래 시뮬레이션 (다음 날 시가 진입 · 5bp 비용)</h3>' +
+      '<div class="tbl-wrap"><table class="t">' +
+      '<thead><tr><th>청산 규칙</th><th class="r">n</th><th class="r">승률</th><th class="r">평균</th><th class="r">PF</th><th class="r">평균 익/손</th><th class="r">보유</th><th class="r">최악</th></tr></thead><tbody>' +
+      [['+60일 · 3×ATR 손절 (기본)', tr.h60_stop], ['+60일 · 손절 없음', tr.h60_nostop], ['v3-tight · +60일 · 3×ATR', tr.tight_h60_stop], ['+20일 · 3×ATR 손절', tr.h20_stop]].map(function (x) {
+        var t = x[1];
+        return '<tr' + (x[0].indexOf('기본') > -1 ? ' class="hl"' : '') + '><td class="sc">' + x[0] + '</td><td class="r">' + t.n + '</td><td class="r">' + t.win.toFixed(1) + '%</td><td class="r">' + S.pct(t.avg, 2) + '</td><td class="r">' + S.n(t.pf, 2) + '</td><td class="r">' + S.pct(t.avgWin, 1) + ' / ' + S.pct(t.avgLoss, 1) + '</td><td class="r">' + S.n(t.hold, 1) + '일</td><td class="r">' + S.n(t.worst, 1) + '%</td></tr>';
+      }).join('') +
+      '</tbody></table></div><p class="scroll-hint">← 좌우로 스크롤 →</p>' +
+      '<p class="note"><b>손절의 대가</b> — 3×ATR 손절은 승률을 66.7%→49.0%로 깎지만 최악을 −22.7%로 묶습니다(PF 5.73→3.43). 트레일링(고점−3×ATR) 청산은 눌림 직후 정상 변동에 걸려 더 나빴습니다(승률 35.9%·평균 +3.12%).</p>';
+
+    /* 연도 분포 */
+    var yrs = ev.v3.years;
+    html += '<div class="chips-row" style="flex-wrap:wrap;overflow:visible;margin-left:0;padding-left:0">' + Object.keys(yrs).map(function (y) {
+      return '<span class="badge fill">' + y + ' · ' + yrs[y] + '회</span>';
+    }).join('') + '</div>';
+
+    html += '<p class="note"><b>한계</b> · 생존편향(현재 관심 24종목) · 2017~2026 미국 대형주 상승장 편향 · 규칙을 이 데이터에서 골라 in-sample 성격 · 세금·환율 미반영. v3-tight는 2022년 표본이 7건뿐이라 +120일 28.6%/−7.53%로 나빴습니다 — ‘A+도 100%는 아니다’를 함께 기억해 주세요.</p>' +
+      '</section>';
+
+    /* 최근 신호 */
+    if (d.v3.recent && d.v3.recent.length) {
+      html += '<section class="card">' +
+        '<div class="card-hd"><h2 class="card-title">최근 v3 신호 (최근 10건)</h2><span class="card-meta">에피소드 기준</span></div>' +
+        '<div class="tbl-wrap"><table class="t"><thead><tr><th>신호일</th><th class="sc">종목</th><th class="r">종가</th><th>구분</th><th class="r">RSI(2)</th><th class="r">%B</th><th class="r">RSI(14)</th><th class="r">+20일</th><th class="r">+60일</th></tr></thead><tbody>';
+      d.v3.recent.slice().reverse().forEach(function (r) {
+        html += '<tr><td>' + r.date + '</td><td class="sc">' + S.esc(r.symbol) + '<small>' + S.esc(r.name) + '</small></td><td class="r">' + S.n(r.close, 2) + '</td><td>' + (r.tight ? S.badge('A+ v3-tight', 'b-aplus') : S.badge('v3', 'b-v3')) + '</td>' +
+          '<td class="r">' + S.n(r.rsi2, 1) + '</td><td class="r">' + S.n(r.pctB, 1) + '</td><td class="r">' + S.n(r.rsi14, 1) + '</td>' +
+          '<td class="r ' + (r.f20pending ? 'mute' : S.cls(r.f20)) + '">' + (r.f20pending ? '진행 중' : S.pct(r.f20, 1)) + '</td>' +
+          '<td class="r ' + (r.f60pending ? 'mute' : S.cls(r.f60)) + '">' + (r.f60pending ? '진행 중' : S.pct(r.f60, 1)) + '</td></tr>';
+      });
+      html += '</tbody></table></div><p class="scroll-hint">← 좌우로 스크롤 →</p></section>';
+    }
+
+    app.innerHTML = html;
+
+    /* 필터 이벤트 */
+    var bar = document.getElementById('v3Filter');
+    bar.addEventListener('click', function (ev) {
+      var b = ev.target.closest('button[data-f]');
+      if (!b) return;
+      state.filter = b.getAttribute('data-f');
+      S.qsa('button[data-f]', bar).forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+      document.getElementById('v3Matrix').innerHTML = matrixHTML(d);
+    });
+  }
+
+  load();
+})();
+</script>
+</body>
+</html>

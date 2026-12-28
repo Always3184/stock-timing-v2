@@ -1,0 +1,5356 @@
+{
+ "meta": {
+  "title": "주식 매매 타이밍 v3~v6 데이터",
+  "asOf": "2026-12-28",
+  "generatedAt": "2026-12-29 (KST)",
+  "window": [
+   "2017-12-26",
+   "2026-12-28"
+  ],
+  "years": 8.98,
+  "source": "Yahoo Finance 일봉 (2016-12-28 ~ 2026-12-28) · v35 백테스트 실측 · 11대 지표 리포트(2026-12-29)",
+  "disclaimer": "과거 백테스트 기반 참고 도구이며 투자 자문이 아닙니다. 과거 승률·기대값은 미래를 보장하지 않습니다."
+ },
+ "market": {
+  "asOf": "2026-12-28",
+  "vix": 16.33,
+  "vix3m": 19.03,
+  "ts": 0.858,
+  "fear": false,
+  "breadth": 44.4,
+  "credit20": 1.43,
+  "qqq": {
+   "close": 674.36,
+   "ma50": 671.77,
+   "ma200": 688.94,
+   "slope20": 0.77,
+   "above200": false,
+   "belowStreak": 30,
+   "deathCross": true
+  },
+  "qqqBuyCnt": 0,
+  "qqqRsi2": 38.1,
+  "qqqPctB": 73.6
+ },
+ "regime": {
+  "score": 4,
+  "max": 7,
+  "state": "RF",
+  "stateLabel": "Risk-Off",
+  "since": "2026-11-16",
+  "factor": 0.25,
+  "factors": {
+   "RO": 1.0,
+   "N": 0.6,
+   "RF": 0.25
+  },
+  "days": {
+   "RO": 1743,
+   "N": 75,
+   "RF": 445
+  },
+  "transitions": 76,
+  "transitionsPerYear": 8.5,
+  "components": [
+   {
+    "n": 1,
+    "name": "QQQ 추세",
+    "rule": "종가 > 200일선",
+    "value": "674.36 vs 688.94",
+    "ok": false
+   },
+   {
+    "n": 2,
+    "name": "QQQ 배열",
+    "rule": "50일선 > 200일선",
+    "value": "671.77 vs 688.94",
+    "ok": false
+   },
+   {
+    "n": 3,
+    "name": "200일선 기울기",
+    "rule": "200일선 > 20일 전",
+    "value": "0.77%",
+    "ok": true
+   },
+   {
+    "n": 4,
+    "name": "공포 수준",
+    "rule": "VIX < 22",
+    "value": "VIX 16.33",
+    "ok": true
+   },
+   {
+    "n": 5,
+    "name": "VIX 기간구조",
+    "rule": "VIX/VIX3M ≤ 1.0",
+    "value": "0.858",
+    "ok": true
+   },
+   {
+    "n": 6,
+    "name": "브레드스",
+    "rule": "관심 24종목 중 200일선 위 ≥ 50%",
+    "value": "44.4%",
+    "ok": false
+   },
+   {
+    "n": 7,
+    "name": "신용",
+    "rule": "HYG 20일 수익 > TLT 20일 수익",
+    "value": "1.43%p",
+    "ok": true
+   }
+  ]
+ },
+ "counts": {
+  "aplus": 0,
+  "v3": 0,
+  "watch": 24,
+  "t3": 5,
+  "pull": 0,
+  "fearOK": 0,
+  "v4": 0,
+  "tt": 3,
+  "sqz": 1,
+  "brk": 0
+ },
+ "v3": {
+  "rows": [
+   {
+    "symbol": "GOOGL",
+    "name": "알파벳 A",
+    "typeLabel": "개별주",
+    "close": 288.36,
+    "dd52": -29.4,
+    "ma50": 291.41,
+    "ma200": 333.82,
+    "ext200": -13.6,
+    "ma200slope": -0.7,
+    "rsi2": 35.0,
+    "pctB": 61.9,
+    "rsi14": 52.3,
+    "atr": 8.78,
+    "atrPct": 3.0,
+    "t3flags": [
+     false,
+     false,
+     false,
+     false
+    ],
+    "t3ok": false,
+    "pRsi2": false,
+    "pBb": false,
+    "pok": false,
+    "fok": false,
+    "tight": false,
+    "v3ok": false,
+    "na200": false,
+    "status": "watch",
+    "reason": "추세 T3 미충족 · 풀백 없음 · 공포 필터 미충족",
+    "stop3ATR": 262.02,
+    "stop3ATR_pct": -9.1
+   },
+   {
+    "symbol": "NVDA",
+    "name": "엔비디아",
+    "typeLabel": "개별주",
+    "close": 139.75,
+    "dd52": -42.6,
+    "ma50": 165.66,
+    "ma200": 197.85,
+    "ext200": -29.4,
+    "ma200slope": -2.4,
+    "rsi2": 44.7,
+    "pctB": 56.6,
+    "rsi14": 46.0,
+    "atr": 8.27,
+    "atrPct": 5.9,
+    "t3flags": [
+     false,
+     false,
+     false,
+     false
+    ],
+    "t3ok": false,
+    "pRsi2": false,
+    "pBb": false,
+    "pok": false,
+    "fok": false,
+    "tight": false,
+    "v3ok": false,
+    "na200": false,
+    "status": "watch",
+    "reason": "추세 T3 미충족 · 풀백 없음 · 공포 필터 미충족",
+    "stop3ATR": 114.93,
+    "stop3ATR_pct": -17.8
+   },
+   {
+    "symbol": "AAPL",
+    "name": "애플",
+    "typeLabel": "개별주",
+    "close": 343.76,
+    "dd52": -4.7,
+    "ma50": 345.72,
+    "ma200": 312.75,
+    "ext200": 9.9,
+    "ma200slope": 2.6,
+    "rsi2": 54.6,
+    "pctB": 53.2,
+    "rsi14": 51.0,
+    "atr": 6.53,
+    "atrPct": 1.9,
+    "t3flags": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "t3ok": true,
+    "pRsi2": false,
+    "pBb": false,
+    "pok": false,
+    "fok": false,
+    "tight": false,
+    "v3ok": false,
+    "na200": false,
+    "status": "watch",
+    "reason": "풀백 없음 · 공포 필터 미충족",
+    "stop3ATR": 324.16,
+    "stop3ATR_pct": -5.7
+   },
+   {
+    "symbol": "MSFT",
+    "name": "마이크로소프트",
+    "typeLabel": "개별주",
+    "close": 463.63,
+    "dd52": -17.1,
+    "ma50": 494.14,
+    "ma200": 450.78,
+    "ext200": 2.9,
+    "ma200slope": 1.2,
+    "rsi2": 60.2,
+    "pctB": 61.8,
+    "rsi14": 48.3,
+    "atr": 13.0,
+    "atrPct": 2.8,
+    "t3flags": [
+     true,
+     true,
+     true,
+     false
+    ],
+    "t3ok": false,
+    "pRsi2": false,
+    "pBb": false,
+    "pok": false,
+    "fok": false,
+    "tight": false,
+    "v3ok": false,
+    "na200": false,
+    "status": "watch",
+    "reason": "추세 T3 미충족 · 풀백 없음 · 공포 필터 미충족",
+    "stop3ATR": 424.62,
+    "stop3ATR_pct": -8.4
+   },
+   {
+    "symbol": "TSLA",
+    "name": "테슬라",
+    "typeLabel": "개별주",
+    "close": 382.21,
+    "dd52": -21.9,
+    "ma50": 383.36,
+    "ma200": 378.85,
+    "ext200": 0.9,
+    "ma200slope": -0.6,
+    "rsi2": 10.1,
+    "pctB": 47.6,
+    "rsi14": 49.9,
+    "atr": 16.16,
+    "atrPct": 4.2,
+    "t3flags": [
+     true,
+     true,
+     false,
+     true
+    ],
+    "t3ok": false,
+    "pRsi2": false,
+    "pBb": false,
+    "pok": false,
+    "fok": false,
+    "tight": false,
+    "v3ok": false,
+    "na200": false,
+    "status": "watch",
+    "reason": "추세 T3 미충족 · 풀백 없음 · 공포 필터 미충족",
+    "stop3ATR": 333.72,
+    "stop3ATR_pct": -12.7
+   },
+   {
+    "symbol": "AMZN",
+    "name": "아마존",
+    "typeLabel": "개별주",
+    "close": 272.98,
+    "dd52": -5.0,
+    "ma50": 258.06,
+    "ma200": 251.21,
+    "ext200": 8.7,
+    "ma200slope": 2.1,
+    "rsi2": 56.5,
+    "pctB": 88.7,
+    "rsi14": 62.2,
+    "atr": 6.9,
+    "atrPct": 2.5,
+    "t3flags": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "t3ok": true,
+    "pRsi2": false,
+    "pBb": false,
+    "pok": false,
+    "fok": false,
+    "tight": false,
+    "v3ok": false,
+    "na200": false,
+    "status": "watch",
+    "reason": "풀백 없음 · 공포 필터 미충족",
+    "stop3ATR": 252.28,
+    "stop3ATR_pct": -7.6
+   },
+   {
+    "symbol": "QQQ",
+    "name": "나스닥100 QQQ",
+    "typeLabel": "인덱스·배당 ETF",
+    "close": 674.36,
+    "dd52": -11.6,
+    "ma50": 671.77,
+    "ma200": 688.94,
+    "ext200": -2.1,
+    "ma200slope": 0.8,
+    "rsi2": 38.1,
+    "pctB": 73.6,
+    "rsi14": 54.0,
+    "atr": 15.3,
+    "atrPct": 2.3,
+    "t3flags": [
+     false,
+     false,
+     true,
+     false
+    ],
+    "t3ok": false,
+    "pRsi2": false,
+    "pBb": false,
+    "pok": false,
+    "fok": false,
+    "tight": false,
+    "v3ok": false,
+    "na200": false,
+    "status": "watch",
+    "reason": "추세 T3 미충족 · 풀백 없음 · 공포 필터 미충족",
+    "stop3ATR": 628.45,
+    "stop3ATR_pct": -6.8
+   },
+   {
+    "symbol": "AGIX",
+    "name": "KraneShares AI 테크 ETF",
+    "typeLabel": "인덱스·배당 ETF",
+    "close": 38.95,
+    "dd52": -21.9,
+    "ma50": 39.45,
+    "ma200": 42.21,
+    "ext200": -7.7,
+    "ma200slope": 0.9,
+    "rsi2": 31.3,
+    "pctB": 66.3,
+    "rsi14": 51.5,
+    "atr": 1.23,
+    "atrPct": 3.2,
+    "t3flags": [
+     false,
+     false,
+     true,
+     false
+    ],
+    "t3ok": false,
+    "pRsi2": false,
+    "pBb": false,
+    "pok": false,
+    "fok": false,
+    "tight": false,
+    "v3ok": false,
+    "na200": false,
+    "status": "watch",
+    "reason": "추세 T3 미충족 · 풀백 없음 · 공포 필터 미충족",
+    "stop3ATR": 35.26,
+    "stop3ATR_pct": -9.5
+   },
+   {
+    "symbol": "SPYM",
+    "name": "SPDR 포트폴리오 S&P 500 ETF",
+    "typeLabel": "인덱스·배당 ETF",
+    "close": 86.6,
+    "dd52": -5.9,
+    "ma50": 86.82,
+    "ma200": 86.77,
+    "ext200": -0.2,
+    "ma200slope": 0.5,
+    "rsi2": 54.3,
+    "pctB": 70.9,
+    "rsi14": 54.7,
+    "atr": 1.34,
+    "atrPct": 1.5,
+    "t3flags": [
+     false,
+     true,
+     true,
+     false
+    ],
+    "t3ok": false,
+    "pRsi2": false,
+    "pBb": false,
+    "pok": false,
+    "fok": false,
+    "tight": false,
+    "v3ok": false,
+    "na200": false,
+    "status": "watch",
+    "reason": "추세 T3 미충족 · 풀백 없음 · 공포 필터 미충족",
+    "stop3ATR": 82.59,
+    "stop3ATR_pct": -4.6
+   },
+   {
+    "symbol": "ASML",
+    "name": "ASML 홀딩 ADR",
+    "typeLabel": "개별주",
+    "close": 1377.08,
+    "dd52": -31.1,
+    "ma50": 1433.05,
+    "ma200": 1591.56,
+    "ext200": -13.5,
+    "ma200slope": -0.5,
+    "rsi2": 66.9,
+    "pctB": 72.3,
+    "rsi14": 50.5,
+    "atr": 55.53,
+    "atrPct": 4.0,
+    "t3flags": [
+     false,
+     false,
+     false,
+     false
+    ],
+    "t3ok": false,
+    "pRsi2": false,
+    "pBb": false,
+    "pok": false,
+    "fok": false,
+    "tight": false,
+    "v3ok": false,
+    "na200": false,
+    "status": "watch",
+    "reason": "추세 T3 미충족 · 풀백 없음 · 공포 필터 미충족",
+    "stop3ATR": 1210.49,
+    "stop3ATR_pct": -12.1
+   },
+   {
+    "symbol": "META",
+    "name": "메타 플랫폼스",
+    "typeLabel": "개별주",
+    "close": 724.11,
+    "dd52": -7.1,
+    "ma50": 648.65,
+    "ma200": 630.1,
+    "ext200": 14.9,
+    "ma200slope": 0.4,
+    "rsi2": 31.2,
+    "pctB": 81.8,
+    "rsi14": 63.9,
+    "atr": 22.62,
+    "atrPct": 3.1,
+    "t3flags": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "t3ok": true,
+    "pRsi2": false,
+    "pBb": false,
+    "pok": false,
+    "fok": false,
+    "tight": false,
+    "v3ok": false,
+    "na200": false,
+    "status": "watch",
+    "reason": "풀백 없음 · 공포 필터 미충족",
+    "stop3ATR": 656.25,
+    "stop3ATR_pct": -9.4
+   },
+   {
+    "symbol": "QLD",
+    "name": "ProShares 울트라 QQQ 2X",
+    "typeLabel": "레버리지 ETF",
+    "close": 76.36,
+    "dd52": -24.9,
+    "ma50": 77.26,
+    "ma200": 84.23,
+    "ext200": -9.3,
+    "ma200slope": 0.7,
+    "rsi2": 37.0,
+    "pctB": 72.0,
+    "rsi14": 53.0,
+    "atr": 3.4,
+    "atrPct": 4.4,
+    "t3flags": [
+     false,
+     false,
+     true,
+     false
+    ],
+    "t3ok": false,
+    "pRsi2": false,
+    "pBb": false,
+    "pok": false,
+    "fok": false,
+    "tight": false,
+    "v3ok": false,
+    "na200": false,
+    "status": "watch",
+    "reason": "추세 T3 미충족 · 풀백 없음 · 공포 필터 미충족",
+    "stop3ATR": 66.17,
+    "stop3ATR_pct": -13.3
+   },
+   {
+    "symbol": "OKLO",
+    "name": "오클로",
+    "typeLabel": "개별주",
+    "close": 19.64,
+    "dd52": -83.0,
+    "ma50": 22.53,
+    "ma200": 43.91,
+    "ext200": -55.3,
+    "ma200slope": -9.1,
+    "rsi2": 15.0,
+    "pctB": 41.1,
+    "rsi14": 43.9,
+    "atr": 1.69,
+    "atrPct": 8.6,
+    "t3flags": [
+     false,
+     false,
+     false,
+     false
+    ],
+    "t3ok": false,
+    "pRsi2": false,
+    "pBb": false,
+    "pok": false,
+    "fok": false,
+    "tight": false,
+    "v3ok": false,
+    "na200": false,
+    "status": "watch",
+    "reason": "추세 T3 미충족 · 풀백 없음 · 공포 필터 미충족",
+    "stop3ATR": 14.58,
+    "stop3ATR_pct": -25.8
+   },
+   {
+    "symbol": "IQQ",
+    "name": "iShares 나스닥 100 ETF",
+    "typeLabel": "인덱스·배당 ETF",
+    "close": 22.82,
+    "dd52": -11.6,
+    "ma50": 22.73,
+    "ma200": 0.0,
+    "ext200": 0,
+    "ma200slope": 0.0,
+    "rsi2": 37.8,
+    "pctB": 73.5,
+    "rsi14": 54.0,
+    "atr": 0.51,
+    "atrPct": 2.2,
+    "t3flags": [
+     false,
+     false,
+     false,
+     false
+    ],
+    "t3ok": false,
+    "pRsi2": false,
+    "pBb": false,
+    "pok": false,
+    "fok": false,
+    "tight": false,
+    "v3ok": false,
+    "na200": true,
+    "status": "watch",
+    "reason": "200일선 데이터 부족",
+    "stop3ATR": 21.29,
+    "stop3ATR_pct": -6.7
+   },
+   {
+    "symbol": "SPCX",
+    "name": "스페이스X",
+    "typeLabel": "개별주",
+    "close": 153.8,
+    "dd52": -31.8,
+    "ma50": 141.68,
+    "ma200": 0.0,
+    "ext200": 0,
+    "ma200slope": 0.0,
+    "rsi2": 45.6,
+    "pctB": 79.2,
+    "rsi14": 60.3,
+    "atr": 6.81,
+    "atrPct": 4.4,
+    "t3flags": [
+     false,
+     false,
+     false,
+     false
+    ],
+    "t3ok": false,
+    "pRsi2": false,
+    "pBb": false,
+    "pok": false,
+    "fok": false,
+    "tight": false,
+    "v3ok": false,
+    "na200": true,
+    "status": "watch",
+    "reason": "200일선 데이터 부족",
+    "stop3ATR": 133.36,
+    "stop3ATR_pct": -13.3
+   },
+   {
+    "symbol": "SOXL",
+    "name": "Direxion 반도체 불 3X",
+    "typeLabel": "레버리지 ETF",
+    "close": 37.17,
+    "dd52": -87.7,
+    "ma50": 55.34,
+    "ma200": 120.91,
+    "ext200": -69.3,
+    "ma200slope": -1.8,
+    "rsi2": 18.0,
+    "pctB": 44.9,
+    "rsi14": 44.0,
+    "atr": 6.68,
+    "atrPct": 18.0,
+    "t3flags": [
+     false,
+     false,
+     false,
+     false
+    ],
+    "t3ok": false,
+    "pRsi2": false,
+    "pBb": false,
+    "pok": false,
+    "fok": false,
+    "tight": false,
+    "v3ok": false,
+    "na200": false,
+    "status": "watch",
+    "reason": "추세 T3 미충족 · 풀백 없음 · 공포 필터 미충족",
+    "stop3ATR": 17.12,
+    "stop3ATR_pct": -53.9
+   },
+   {
+    "symbol": "SGOV",
+    "name": "iShares 0-3개월 국채 ETF",
+    "typeLabel": "현금성",
+    "close": 100.38,
+    "dd52": -0.4,
+    "ma50": 100.54,
+    "ma200": 100.54,
+    "ext200": -0.2,
+    "ma200slope": -0.0,
+    "rsi2": 79.2,
+    "pctB": 31.0,
+    "rsi14": 39.8,
+    "atr": 0.04,
+    "atrPct": 0.0,
+    "t3flags": [
+     false,
+     false,
+     false,
+     false
+    ],
+    "t3ok": false,
+    "pRsi2": false,
+    "pBb": false,
+    "pok": false,
+    "fok": false,
+    "tight": false,
+    "v3ok": false,
+    "na200": false,
+    "status": "watch",
+    "reason": "추세 T3 미충족 · 풀백 없음 · 공포 필터 미충족",
+    "stop3ATR": 100.26,
+    "stop3ATR_pct": -0.1
+   },
+   {
+    "symbol": "MAGS",
+    "name": "Roundhill 매그니피센트7 ETF",
+    "typeLabel": "인덱스·배당 ETF",
+    "close": 67.01,
+    "dd52": -10.4,
+    "ma50": 67.33,
+    "ma200": 66.93,
+    "ext200": 0.1,
+    "ma200slope": 0.6,
+    "rsi2": 33.9,
+    "pctB": 67.8,
+    "rsi14": 53.7,
+    "atr": 1.55,
+    "atrPct": 2.3,
+    "t3flags": [
+     true,
+     true,
+     true,
+     false
+    ],
+    "t3ok": false,
+    "pRsi2": false,
+    "pBb": false,
+    "pok": false,
+    "fok": false,
+    "tight": false,
+    "v3ok": false,
+    "na200": false,
+    "status": "watch",
+    "reason": "추세 T3 미충족 · 풀백 없음 · 공포 필터 미충족",
+    "stop3ATR": 62.37,
+    "stop3ATR_pct": -6.9
+   },
+   {
+    "symbol": "TQQQ",
+    "name": "ProShares 울트라프로 QQQ 3X",
+    "typeLabel": "레버리지 ETF",
+    "close": 52.93,
+    "dd52": -39.9,
+    "ma50": 55.41,
+    "ma200": 65.65,
+    "ext200": -19.4,
+    "ma200slope": 0.1,
+    "rsi2": 35.4,
+    "pctB": 70.1,
+    "rsi14": 51.8,
+    "atr": 3.51,
+    "atrPct": 6.6,
+    "t3flags": [
+     false,
+     false,
+     true,
+     false
+    ],
+    "t3ok": false,
+    "pRsi2": false,
+    "pBb": false,
+    "pok": false,
+    "fok": false,
+    "tight": false,
+    "v3ok": false,
+    "na200": false,
+    "status": "watch",
+    "reason": "추세 T3 미충족 · 풀백 없음 · 공포 필터 미충족",
+    "stop3ATR": 42.4,
+    "stop3ATR_pct": -19.9
+   },
+   {
+    "symbol": "OXY",
+    "name": "옥시덴탈 페트롤리움",
+    "typeLabel": "개별주",
+    "close": 53.07,
+    "dd52": -21.3,
+    "ma50": 56.2,
+    "ma200": 57.2,
+    "ext200": -7.2,
+    "ma200slope": 0.1,
+    "rsi2": 90.2,
+    "pctB": 56.5,
+    "rsi14": 50.1,
+    "atr": 1.26,
+    "atrPct": 2.4,
+    "t3flags": [
+     false,
+     false,
+     true,
+     false
+    ],
+    "t3ok": false,
+    "pRsi2": false,
+    "pBb": false,
+    "pok": false,
+    "fok": false,
+    "tight": false,
+    "v3ok": false,
+    "na200": false,
+    "status": "watch",
+    "reason": "추세 T3 미충족 · 풀백 없음 · 공포 필터 미충족",
+    "stop3ATR": 49.3,
+    "stop3ATR_pct": -7.1
+   },
+   {
+    "symbol": "DGRO",
+    "name": "iShares 코어 배당성장 ETF",
+    "typeLabel": "인덱스·배당 ETF",
+    "close": 79.46,
+    "dd52": -4.1,
+    "ma50": 79.61,
+    "ma200": 76.53,
+    "ext200": 3.8,
+    "ma200slope": 0.8,
+    "rsi2": 98.4,
+    "pctB": 62.6,
+    "rsi14": 54.6,
+    "atr": 0.9,
+    "atrPct": 1.1,
+    "t3flags": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "t3ok": true,
+    "pRsi2": false,
+    "pBb": false,
+    "pok": false,
+    "fok": false,
+    "tight": false,
+    "v3ok": false,
+    "na200": false,
+    "status": "watch",
+    "reason": "풀백 없음 · 공포 필터 미충족",
+    "stop3ATR": 76.75,
+    "stop3ATR_pct": -3.4
+   },
+   {
+    "symbol": "BMNR",
+    "name": "비트마인 임머전",
+    "typeLabel": "개별주",
+    "close": 13.24,
+    "dd52": -61.5,
+    "ma50": 16.26,
+    "ma200": 19.38,
+    "ext200": -31.7,
+    "ma200slope": -3.8,
+    "rsi2": 46.1,
+    "pctB": 68.8,
+    "rsi14": 46.9,
+    "atr": 0.99,
+    "atrPct": 7.4,
+    "t3flags": [
+     false,
+     false,
+     false,
+     false
+    ],
+    "t3ok": false,
+    "pRsi2": false,
+    "pBb": false,
+    "pok": false,
+    "fok": false,
+    "tight": false,
+    "v3ok": false,
+    "na200": false,
+    "status": "watch",
+    "reason": "추세 T3 미충족 · 풀백 없음 · 공포 필터 미충족",
+    "stop3ATR": 10.29,
+    "stop3ATR_pct": -22.3
+   },
+   {
+    "symbol": "RKLB",
+    "name": "로켓 랩",
+    "typeLabel": "개별주",
+    "close": 53.83,
+    "dd52": -64.4,
+    "ma50": 55.21,
+    "ma200": 75.87,
+    "ext200": -29.1,
+    "ma200slope": -1.8,
+    "rsi2": 12.1,
+    "pctB": 10.7,
+    "rsi14": 45.7,
+    "atr": 4.04,
+    "atrPct": 7.5,
+    "t3flags": [
+     false,
+     false,
+     false,
+     false
+    ],
+    "t3ok": false,
+    "pRsi2": false,
+    "pBb": false,
+    "pok": false,
+    "fok": false,
+    "tight": false,
+    "v3ok": false,
+    "na200": false,
+    "status": "watch",
+    "reason": "추세 T3 미충족 · 풀백 없음 · 공포 필터 미충족",
+    "stop3ATR": 41.7,
+    "stop3ATR_pct": -22.5
+   },
+   {
+    "symbol": "PLTR",
+    "name": "팔란티어 테크",
+    "typeLabel": "개별주",
+    "close": 205.62,
+    "dd52": -3.4,
+    "ma50": 180.68,
+    "ma200": 159.18,
+    "ext200": 29.2,
+    "ma200slope": 3.0,
+    "rsi2": 33.8,
+    "pctB": 83.5,
+    "rsi14": 65.8,
+    "atr": 7.74,
+    "atrPct": 3.8,
+    "t3flags": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "t3ok": true,
+    "pRsi2": false,
+    "pBb": false,
+    "pok": false,
+    "fok": false,
+    "tight": false,
+    "v3ok": false,
+    "na200": false,
+    "status": "watch",
+    "reason": "풀백 없음 · 공포 필터 미충족",
+    "stop3ATR": 182.4,
+    "stop3ATR_pct": -11.3
+   }
+  ],
+  "recent": [
+   {
+    "date": "2026-03-03",
+    "symbol": "DGRO",
+    "name": "iShares 코어 배당성장 ETF",
+    "close": 73.07,
+    "tight": false,
+    "rsi2": 7.9,
+    "pctB": 22.6,
+    "rsi14": 51.3,
+    "f20": -3.5,
+    "f20pending": false,
+    "f60": 2.7,
+    "f60pending": false
+   },
+   {
+    "date": "2026-03-03",
+    "symbol": "SPYM",
+    "name": "SPDR 포트폴리오 S&P 500 ETF",
+    "close": 80.05,
+    "tight": false,
+    "rsi2": 7.5,
+    "pctB": 15.1,
+    "rsi14": 43.4,
+    "f20": -4.1,
+    "f20pending": false,
+    "f60": 11.3,
+    "f60pending": false
+   },
+   {
+    "date": "2026-03-30",
+    "symbol": "ASML",
+    "name": "ASML 홀딩 ADR",
+    "close": 1253.96,
+    "tight": true,
+    "rsi2": 4.4,
+    "pctB": -17.0,
+    "rsi14": 37.2,
+    "f20": 10.7,
+    "f20pending": false,
+    "f60": 47.1,
+    "f60pending": false
+   },
+   {
+    "date": "2026-11-05",
+    "symbol": "MAGS",
+    "name": "Roundhill 매그니피센트7 ETF",
+    "close": 66.85,
+    "tight": true,
+    "rsi2": 20.3,
+    "pctB": -3.2,
+    "rsi14": 35.5,
+    "f20": -2.2,
+    "f20pending": false,
+    "f60": 0,
+    "f60pending": true
+   },
+   {
+    "date": "2026-11-05",
+    "symbol": "PLTR",
+    "name": "팔란티어 테크",
+    "close": 154.99,
+    "tight": true,
+    "rsi2": 0.1,
+    "pctB": -19.8,
+    "rsi14": 25.4,
+    "f20": 14.8,
+    "f20pending": false,
+    "f60": 0,
+    "f60pending": true
+   },
+   {
+    "date": "2026-11-17",
+    "symbol": "DGRO",
+    "name": "iShares 코어 배당성장 ETF",
+    "close": 80.31,
+    "tight": false,
+    "rsi2": 7.2,
+    "pctB": 35.3,
+    "rsi14": 50.4,
+    "f20": -5.1,
+    "f20pending": false,
+    "f60": 0,
+    "f60pending": true
+   },
+   {
+    "date": "2026-11-17",
+    "symbol": "MSFT",
+    "name": "마이크로소프트",
+    "close": 506.24,
+    "tight": false,
+    "rsi2": 4.6,
+    "pctB": 2.6,
+    "rsi14": 41.9,
+    "f20": -16.4,
+    "f20pending": false,
+    "f60": 0,
+    "f60pending": true
+   },
+   {
+    "date": "2026-11-20",
+    "symbol": "AAPL",
+    "name": "애플",
+    "close": 342.56,
+    "tight": false,
+    "rsi2": 2.9,
+    "pctB": 29.4,
+    "rsi14": 46.4,
+    "f20": -0.2,
+    "f20pending": false,
+    "f60": 0,
+    "f60pending": true
+   },
+   {
+    "date": "2026-12-10",
+    "symbol": "AAPL",
+    "name": "애플",
+    "close": 341.43,
+    "tight": false,
+    "rsi2": 11.8,
+    "pctB": -6.5,
+    "rsi14": 42.8,
+    "f20": 0,
+    "f20pending": true,
+    "f60": 0,
+    "f60pending": true
+   },
+   {
+    "date": "2026-12-10",
+    "symbol": "DGRO",
+    "name": "iShares 코어 배당성장 ETF",
+    "close": 78.12,
+    "tight": true,
+    "rsi2": 3.6,
+    "pctB": 12.3,
+    "rsi14": 39.4,
+    "f20": 0,
+    "f20pending": true,
+    "f60": 0,
+    "f60pending": true
+   }
+  ],
+  "event": {
+   "v3": {
+    "n": 192,
+    "perYear": 21.4,
+    "years": {
+     "2018": 28,
+     "2019": 13,
+     "2020": 50,
+     "2021": 43,
+     "2022": 13,
+     "2024": 19,
+     "2025": 15,
+     "2026": 11
+    },
+    "h20": {
+     "win": 68.9,
+     "avg": 2.81,
+     "ci": [
+      62.0,
+      75.1
+     ],
+     "n": 190,
+     "mddAvg": -5.45,
+     "mddWorst": -54.84,
+     "oosWin": 69.8,
+     "oosAvg": 4.84,
+     "oosN": 43,
+     "y22Win": 69.2,
+     "y22Avg": 7.7,
+     "y22N": 13
+    },
+    "h60": {
+     "win": 69.7,
+     "avg": 11.77,
+     "ci": [
+      62.7,
+      75.9
+     ],
+     "n": 185,
+     "mddAvg": -8.25,
+     "mddWorst": -54.84,
+     "oosWin": 71.1,
+     "oosAvg": 22.91,
+     "oosN": 38,
+     "y22Win": 61.5,
+     "y22Avg": 13.54,
+     "y22N": 13
+    },
+    "h120": {
+     "win": 80.0,
+     "avg": 23.35,
+     "ci": [
+      73.7,
+      85.1
+     ],
+     "n": 185,
+     "mddAvg": -10.57,
+     "mddWorst": -54.84,
+     "oosWin": 78.9,
+     "oosAvg": 43.28,
+     "oosN": 38,
+     "y22Win": 53.8,
+     "y22Avg": 8.98,
+     "y22N": 13
+    }
+   },
+   "v3_tight": {
+    "n": 110,
+    "perYear": 12.2,
+    "years": {
+     "2018": 21,
+     "2019": 10,
+     "2020": 24,
+     "2021": 17,
+     "2022": 7,
+     "2024": 10,
+     "2025": 12,
+     "2026": 9
+    },
+    "h20": {
+     "win": 73.1,
+     "avg": 2.16,
+     "ci": [
+      64.0,
+      80.6
+     ],
+     "n": 108,
+     "mddAvg": -5.72,
+     "mddWorst": -40.59,
+     "oosWin": 75.9,
+     "oosAvg": 3.46,
+     "oosN": 29,
+     "y22Win": 57.1,
+     "y22Avg": 2.15,
+     "y22N": 7
+    },
+    "h60": {
+     "win": 73.1,
+     "avg": 11.78,
+     "ci": [
+      63.9,
+      80.7
+     ],
+     "n": 104,
+     "mddAvg": -8.07,
+     "mddWorst": -40.59,
+     "oosWin": 72.0,
+     "oosAvg": 20.27,
+     "oosN": 25,
+     "y22Win": 42.9,
+     "y22Avg": -2.45,
+     "y22N": 7
+    },
+    "h120": {
+     "win": 84.6,
+     "avg": 28.9,
+     "ci": [
+      76.4,
+      90.3
+     ],
+     "n": 104,
+     "mddAvg": -10.04,
+     "mddWorst": -47.3,
+     "oosWin": 92.0,
+     "oosAvg": 51.95,
+     "oosN": 25,
+     "y22Win": 28.6,
+     "y22Avg": -7.53,
+     "y22N": 7
+    }
+   },
+   "v2_S": {
+    "n": 139,
+    "perYear": 15.5,
+    "years": {
+     "2018": 29,
+     "2019": 10,
+     "2020": 9,
+     "2021": 6,
+     "2022": 25,
+     "2023": 2,
+     "2024": 6,
+     "2025": 25,
+     "2026": 27
+    },
+    "h20": {
+     "win": 67.4,
+     "avg": 3.94,
+     "ci": [
+      59.2,
+      74.7
+     ],
+     "n": 138,
+     "mddAvg": -6.61,
+     "mddWorst": -70.83,
+     "oosWin": 73.7,
+     "oosAvg": 7.35,
+     "oosN": 57,
+     "y22Win": 56.0,
+     "y22Avg": 0.54,
+     "y22N": 25
+    },
+    "h60": {
+     "win": 65.9,
+     "avg": 8.78,
+     "ci": [
+      57.2,
+      73.7
+     ],
+     "n": 123,
+     "mddAvg": -10.34,
+     "mddWorst": -70.83,
+     "oosWin": 83.3,
+     "oosAvg": 13.91,
+     "oosN": 42,
+     "y22Win": 44.0,
+     "y22Avg": 1.92,
+     "y22N": 25
+    },
+    "h120": {
+     "win": 76.4,
+     "avg": 18.75,
+     "ci": [
+      68.2,
+      83.0
+     ],
+     "n": 123,
+     "mddAvg": -13.43,
+     "mddWorst": -70.83,
+     "oosWin": 88.1,
+     "oosAvg": 29.53,
+     "oosN": 42,
+     "y22Win": 40.0,
+     "y22Avg": -0.62,
+     "y22N": 25
+    }
+   }
+  },
+  "trades": {
+   "h60_stop": {
+    "n": 192,
+    "win": 49.0,
+    "avg": 8.47,
+    "med": -0.36,
+    "pf": 3.43,
+    "avgWin": 24.44,
+    "avgLoss": -6.84,
+    "hold": 37.7,
+    "worst": -22.7,
+    "best": 162.3,
+    "reasons": {
+     "stop": 88,
+     "time": 104
+    }
+   },
+   "h60_nostop": {
+    "n": 192,
+    "win": 66.7,
+    "avg": 11.09,
+    "med": 5.88,
+    "pf": 5.73,
+    "avgWin": 20.14,
+    "avgLoss": -7.03,
+    "hold": 57.7,
+    "worst": -21.3,
+    "best": 162.3,
+    "reasons": {
+     "time": 192
+    }
+   },
+   "tight_h60_stop": {
+    "n": 110,
+    "win": 55.5,
+    "avg": 8.09,
+    "med": 2.69,
+    "pf": 3.5,
+    "avgWin": 20.4,
+    "avgLoss": -7.25,
+    "hold": 41.2,
+    "worst": -28.9,
+    "best": 135.9,
+    "reasons": {
+     "time": 67,
+     "stop": 43
+    }
+   },
+   "h20_stop": {
+    "n": 192,
+    "win": 56.2,
+    "avg": 2.47,
+    "med": 1.91,
+    "pf": 1.94,
+    "avgWin": 9.05,
+    "avgLoss": -6.0,
+    "hold": 14.8,
+    "worst": -22.7,
+    "best": 60.7,
+    "reasons": {
+     "stop": 65,
+     "time": 127
+    }
+   }
+  },
+  "port": {
+   "hold60_w10": {
+    "cagr": 11.8,
+    "vol": 9.6,
+    "sharpe": 0.95,
+    "mdd": -20.5,
+    "y2022": 5.4,
+    "y2022mdd": -3.2,
+    "oosCagr": 20.0,
+    "oosRet": 72.2,
+    "turnover": 0
+   },
+   "hold20_w10": {
+    "cagr": 7.0,
+    "vol": 8.0,
+    "sharpe": 0.54,
+    "mdd": -19.8,
+    "y2022": 10.2,
+    "y2022mdd": -2.4,
+    "oosCagr": 8.5,
+    "oosRet": 27.4,
+    "turnover": 0
+   }
+  },
+  "rules": {
+   "t3": [
+    "종가 > 200일선",
+    "50일선 > 200일선",
+    "200일선이 20일 전보다 상승",
+    "주봉 종가 > 20주선"
+   ],
+   "p": "RSI(2) ≤ 10 또는 볼린저(20,2) 하단 이하(%B ≤ 0)",
+   "f": "VIX ≥ 25 또는 VIX/VIX3M > 1.0 (백워데이션)",
+   "tight": "v3 조건 + RSI(14) ≤ 40 → A+ v3-tight",
+   "exit": "진입 다음 날 시가 · 3×ATR(14) 손절 · 60거래일 시간 청산"
+  }
+ },
+ "v4": {
+  "rows": [
+   {
+    "symbol": "GOOGL",
+    "name": "알파벳 A",
+    "typeLabel": "개별주",
+    "close": 288.36,
+    "dd52": -29.4,
+    "ttflags": [
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "ttok": false,
+    "na150": false,
+    "sqz": false,
+    "bbwPct": 63.3,
+    "brkflags": [
+     false,
+     false,
+     false
+    ],
+    "brkok": false,
+    "hiPrev10": 296.69,
+    "vsHi10": -2.8,
+    "volr": 0.16,
+    "rangePos": 48.0,
+    "qqqUp": false,
+    "v4ok": false,
+    "status": "watch",
+    "atr": 8.78,
+    "atrPct": 3.0,
+    "stop15": 275.19,
+    "stop15Pct": -4.6,
+    "add1R": 301.53,
+    "target3R": 327.87,
+    "sizeWeight": 20.0,
+    "sizeCapped": true
+   },
+   {
+    "symbol": "NVDA",
+    "name": "엔비디아",
+    "typeLabel": "개별주",
+    "close": 139.75,
+    "dd52": -42.6,
+    "ttflags": [
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "ttok": false,
+    "na150": false,
+    "sqz": false,
+    "bbwPct": 74.2,
+    "brkflags": [
+     false,
+     false,
+     true
+    ],
+    "brkok": false,
+    "hiPrev10": 145.93,
+    "vsHi10": -4.2,
+    "volr": 0.2,
+    "rangePos": 79.0,
+    "qqqUp": false,
+    "v4ok": false,
+    "status": "watch",
+    "atr": 8.27,
+    "atrPct": 5.9,
+    "stop15": 127.34,
+    "stop15Pct": -8.9,
+    "add1R": 152.16,
+    "target3R": 176.99,
+    "sizeWeight": 11.3,
+    "sizeCapped": false
+   },
+   {
+    "symbol": "AAPL",
+    "name": "애플",
+    "typeLabel": "개별주",
+    "close": 343.76,
+    "dd52": -4.7,
+    "ttflags": [
+     true,
+     false,
+     true,
+     true,
+     true
+    ],
+    "ttok": false,
+    "na150": false,
+    "sqz": false,
+    "bbwPct": 56.7,
+    "brkflags": [
+     false,
+     false,
+     false
+    ],
+    "brkok": false,
+    "hiPrev10": 345.83,
+    "vsHi10": -0.6,
+    "volr": 0.15,
+    "rangePos": 20.0,
+    "qqqUp": false,
+    "v4ok": false,
+    "status": "watch",
+    "atr": 6.53,
+    "atrPct": 1.9,
+    "stop15": 333.96,
+    "stop15Pct": -2.9,
+    "add1R": 353.56,
+    "target3R": 373.16,
+    "sizeWeight": 20.0,
+    "sizeCapped": true
+   },
+   {
+    "symbol": "MSFT",
+    "name": "마이크로소프트",
+    "typeLabel": "개별주",
+    "close": 463.63,
+    "dd52": -17.1,
+    "ttflags": [
+     true,
+     false,
+     true,
+     true,
+     true
+    ],
+    "ttok": false,
+    "na150": false,
+    "sqz": false,
+    "bbwPct": 70.0,
+    "brkflags": [
+     false,
+     false,
+     false
+    ],
+    "brkok": false,
+    "hiPrev10": 466.88,
+    "vsHi10": -0.7,
+    "volr": 0.11,
+    "rangePos": 37.0,
+    "qqqUp": false,
+    "v4ok": false,
+    "status": "watch",
+    "atr": 13.0,
+    "atrPct": 2.8,
+    "stop15": 444.13,
+    "stop15Pct": -4.2,
+    "add1R": 483.13,
+    "target3R": 522.14,
+    "sizeWeight": 20.0,
+    "sizeCapped": true
+   },
+   {
+    "symbol": "TSLA",
+    "name": "테슬라",
+    "typeLabel": "개별주",
+    "close": 382.21,
+    "dd52": -21.9,
+    "ttflags": [
+     false,
+     false,
+     false,
+     true,
+     true
+    ],
+    "ttok": false,
+    "na150": false,
+    "sqz": false,
+    "bbwPct": 78.3,
+    "brkflags": [
+     false,
+     false,
+     false
+    ],
+    "brkok": false,
+    "hiPrev10": 406.2,
+    "vsHi10": -5.9,
+    "volr": 0.28,
+    "rangePos": 21.0,
+    "qqqUp": false,
+    "v4ok": false,
+    "status": "watch",
+    "atr": 16.16,
+    "atrPct": 4.2,
+    "stop15": 357.96,
+    "stop15Pct": -6.3,
+    "add1R": 406.46,
+    "target3R": 454.95,
+    "sizeWeight": 15.8,
+    "sizeCapped": false
+   },
+   {
+    "symbol": "AMZN",
+    "name": "아마존",
+    "typeLabel": "개별주",
+    "close": 272.98,
+    "dd52": -5.0,
+    "ttflags": [
+     true,
+     true,
+     true,
+     true,
+     true
+    ],
+    "ttok": true,
+    "na150": false,
+    "sqz": false,
+    "bbwPct": 71.7,
+    "brkflags": [
+     false,
+     false,
+     false
+    ],
+    "brkok": false,
+    "hiPrev10": 275.6,
+    "vsHi10": -1.0,
+    "volr": 0.15,
+    "rangePos": 35.0,
+    "qqqUp": false,
+    "v4ok": false,
+    "status": "watch",
+    "atr": 6.9,
+    "atrPct": 2.5,
+    "stop15": 262.63,
+    "stop15Pct": -3.8,
+    "add1R": 283.33,
+    "target3R": 304.04,
+    "sizeWeight": 20.0,
+    "sizeCapped": true
+   },
+   {
+    "symbol": "QQQ",
+    "name": "나스닥100 QQQ",
+    "typeLabel": "인덱스·배당 ETF",
+    "close": 674.36,
+    "dd52": -11.6,
+    "ttflags": [
+     false,
+     true,
+     true,
+     false,
+     true
+    ],
+    "ttok": false,
+    "na150": false,
+    "sqz": false,
+    "bbwPct": 68.3,
+    "brkflags": [
+     false,
+     false,
+     false
+    ],
+    "brkok": false,
+    "hiPrev10": 683.49,
+    "vsHi10": -1.3,
+    "volr": 0.27,
+    "rangePos": 42.0,
+    "qqqUp": false,
+    "v4ok": false,
+    "status": "watch",
+    "atr": 15.3,
+    "atrPct": 2.3,
+    "stop15": 651.41,
+    "stop15Pct": -3.4,
+    "add1R": 697.31,
+    "target3R": 743.22,
+    "sizeWeight": 20.0,
+    "sizeCapped": true
+   },
+   {
+    "symbol": "AGIX",
+    "name": "KraneShares AI 테크 ETF",
+    "typeLabel": "인덱스·배당 ETF",
+    "close": 38.95,
+    "dd52": -21.9,
+    "ttflags": [
+     false,
+     false,
+     true,
+     true,
+     true
+    ],
+    "ttok": false,
+    "na150": false,
+    "sqz": false,
+    "bbwPct": 40.0,
+    "brkflags": [
+     false,
+     false,
+     false
+    ],
+    "brkok": false,
+    "hiPrev10": 40.46,
+    "vsHi10": -3.7,
+    "volr": 0.25,
+    "rangePos": 19.0,
+    "qqqUp": false,
+    "v4ok": false,
+    "status": "watch",
+    "atr": 1.23,
+    "atrPct": 3.2,
+    "stop15": 37.1,
+    "stop15Pct": -4.7,
+    "add1R": 40.8,
+    "target3R": 44.49,
+    "sizeWeight": 20.0,
+    "sizeCapped": true
+   },
+   {
+    "symbol": "SPYM",
+    "name": "SPDR 포트폴리오 S&P 500 ETF",
+    "typeLabel": "인덱스·배당 ETF",
+    "close": 86.6,
+    "dd52": -5.9,
+    "ttflags": [
+     false,
+     false,
+     true,
+     false,
+     true
+    ],
+    "ttok": false,
+    "na150": false,
+    "sqz": false,
+    "bbwPct": 92.5,
+    "brkflags": [
+     false,
+     false,
+     false
+    ],
+    "brkok": false,
+    "hiPrev10": 87.1,
+    "vsHi10": -0.6,
+    "volr": 0.15,
+    "rangePos": 48.0,
+    "qqqUp": false,
+    "v4ok": false,
+    "status": "watch",
+    "atr": 1.34,
+    "atrPct": 1.5,
+    "stop15": 84.59,
+    "stop15Pct": -2.3,
+    "add1R": 88.6,
+    "target3R": 92.61,
+    "sizeWeight": 20.0,
+    "sizeCapped": true
+   },
+   {
+    "symbol": "ASML",
+    "name": "ASML 홀딩 ADR",
+    "typeLabel": "개별주",
+    "close": 1377.08,
+    "dd52": -31.1,
+    "ttflags": [
+     false,
+     false,
+     false,
+     true,
+     false
+    ],
+    "ttok": false,
+    "na150": false,
+    "sqz": false,
+    "bbwPct": 23.3,
+    "brkflags": [
+     false,
+     false,
+     true
+    ],
+    "brkok": false,
+    "hiPrev10": 1441.13,
+    "vsHi10": -4.4,
+    "volr": 0.38,
+    "rangePos": 79.0,
+    "qqqUp": false,
+    "v4ok": false,
+    "status": "watch",
+    "atr": 55.53,
+    "atrPct": 4.0,
+    "stop15": 1293.78,
+    "stop15Pct": -6.0,
+    "add1R": 1460.37,
+    "target3R": 1626.96,
+    "sizeWeight": 16.5,
+    "sizeCapped": false
+   },
+   {
+    "symbol": "META",
+    "name": "메타 플랫폼스",
+    "typeLabel": "개별주",
+    "close": 724.11,
+    "dd52": -7.1,
+    "ttflags": [
+     true,
+     true,
+     true,
+     true,
+     true
+    ],
+    "ttok": true,
+    "na150": false,
+    "sqz": false,
+    "bbwPct": 57.5,
+    "brkflags": [
+     false,
+     false,
+     false
+    ],
+    "brkok": false,
+    "hiPrev10": 744.64,
+    "vsHi10": -2.8,
+    "volr": 0.23,
+    "rangePos": 24.0,
+    "qqqUp": false,
+    "v4ok": false,
+    "status": "watch",
+    "atr": 22.62,
+    "atrPct": 3.1,
+    "stop15": 690.18,
+    "stop15Pct": -4.7,
+    "add1R": 758.04,
+    "target3R": 825.91,
+    "sizeWeight": 20.0,
+    "sizeCapped": true
+   },
+   {
+    "symbol": "QLD",
+    "name": "ProShares 울트라 QQQ 2X",
+    "typeLabel": "레버리지 ETF",
+    "close": 76.36,
+    "dd52": -24.9,
+    "ttflags": [
+     false,
+     false,
+     true,
+     true,
+     true
+    ],
+    "ttok": false,
+    "na150": false,
+    "sqz": false,
+    "bbwPct": 68.3,
+    "brkflags": [
+     false,
+     false,
+     false
+    ],
+    "brkok": false,
+    "hiPrev10": 78.41,
+    "vsHi10": -2.6,
+    "volr": 0.46,
+    "rangePos": 46.0,
+    "qqqUp": false,
+    "v4ok": false,
+    "status": "watch",
+    "atr": 3.4,
+    "atrPct": 4.4,
+    "stop15": 71.27,
+    "stop15Pct": -6.7,
+    "add1R": 81.46,
+    "target3R": 91.65,
+    "sizeWeight": 15.0,
+    "sizeCapped": false
+   },
+   {
+    "symbol": "OKLO",
+    "name": "오클로",
+    "typeLabel": "개별주",
+    "close": 19.64,
+    "dd52": -83.0,
+    "ttflags": [
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "ttok": false,
+    "na150": false,
+    "sqz": false,
+    "bbwPct": 49.2,
+    "brkflags": [
+     false,
+     false,
+     false
+    ],
+    "brkok": false,
+    "hiPrev10": 24.3,
+    "vsHi10": -19.2,
+    "volr": 0.34,
+    "rangePos": 8.0,
+    "qqqUp": false,
+    "v4ok": false,
+    "status": "watch",
+    "atr": 1.69,
+    "atrPct": 8.6,
+    "stop15": 17.11,
+    "stop15Pct": -12.9,
+    "add1R": 22.17,
+    "target3R": 27.24,
+    "sizeWeight": 7.8,
+    "sizeCapped": false
+   },
+   {
+    "symbol": "IQQ",
+    "name": "iShares 나스닥 100 ETF",
+    "typeLabel": "인덱스·배당 ETF",
+    "close": 22.82,
+    "dd52": -11.6,
+    "ttflags": [
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "ttok": false,
+    "na150": true,
+    "sqz": false,
+    "bbwPct": 63.4,
+    "brkflags": [
+     false,
+     false,
+     false
+    ],
+    "brkok": false,
+    "hiPrev10": 23.12,
+    "vsHi10": -1.3,
+    "volr": 0.23,
+    "rangePos": 41.0,
+    "qqqUp": false,
+    "v4ok": false,
+    "status": "watch",
+    "atr": 0.51,
+    "atrPct": 2.2,
+    "stop15": 22.05,
+    "stop15Pct": -3.3,
+    "add1R": 23.58,
+    "target3R": 25.11,
+    "sizeWeight": 20.0,
+    "sizeCapped": true
+   },
+   {
+    "symbol": "SPCX",
+    "name": "스페이스X",
+    "typeLabel": "개별주",
+    "close": 153.8,
+    "dd52": -31.8,
+    "ttflags": [
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "ttok": false,
+    "na150": true,
+    "sqz": false,
+    "bbwPct": 58.5,
+    "brkflags": [
+     false,
+     false,
+     false
+    ],
+    "brkok": false,
+    "hiPrev10": 159.9,
+    "vsHi10": -3.8,
+    "volr": 0.24,
+    "rangePos": 31.0,
+    "qqqUp": false,
+    "v4ok": false,
+    "status": "watch",
+    "atr": 6.81,
+    "atrPct": 4.4,
+    "stop15": 143.58,
+    "stop15Pct": -6.6,
+    "add1R": 164.02,
+    "target3R": 184.47,
+    "sizeWeight": 15.0,
+    "sizeCapped": false
+   },
+   {
+    "symbol": "SOXL",
+    "name": "Direxion 반도체 불 3X",
+    "typeLabel": "레버리지 ETF",
+    "close": 37.17,
+    "dd52": -87.7,
+    "ttflags": [
+     false,
+     false,
+     false,
+     true,
+     false
+    ],
+    "ttok": false,
+    "na150": false,
+    "sqz": false,
+    "bbwPct": 33.3,
+    "brkflags": [
+     false,
+     false,
+     false
+    ],
+    "brkok": false,
+    "hiPrev10": 45.73,
+    "vsHi10": -18.7,
+    "volr": 0.37,
+    "rangePos": 36.0,
+    "qqqUp": false,
+    "v4ok": false,
+    "status": "watch",
+    "atr": 6.68,
+    "atrPct": 18.0,
+    "stop15": 27.15,
+    "stop15Pct": -27.0,
+    "add1R": 47.2,
+    "target3R": 67.25,
+    "sizeWeight": 3.7,
+    "sizeCapped": false
+   },
+   {
+    "symbol": "SGOV",
+    "name": "iShares 0-3개월 국채 ETF",
+    "typeLabel": "현금성",
+    "close": 100.38,
+    "dd52": -0.4,
+    "ttflags": [
+     false,
+     false,
+     false,
+     false,
+     true
+    ],
+    "ttok": false,
+    "na150": false,
+    "sqz": false,
+    "bbwPct": 96.7,
+    "brkflags": [
+     false,
+     false,
+     true
+    ],
+    "brkok": false,
+    "hiPrev10": 100.59,
+    "vsHi10": -0.2,
+    "volr": 0.35,
+    "rangePos": 61.0,
+    "qqqUp": false,
+    "v4ok": false,
+    "status": "watch",
+    "atr": 0.04,
+    "atrPct": 0.0,
+    "stop15": 100.32,
+    "stop15Pct": -0.1,
+    "add1R": 100.44,
+    "target3R": 100.56,
+    "sizeWeight": 20.0,
+    "sizeCapped": true
+   },
+   {
+    "symbol": "MAGS",
+    "name": "Roundhill 매그니피센트7 ETF",
+    "typeLabel": "인덱스·배당 ETF",
+    "close": 67.01,
+    "dd52": -10.4,
+    "ttflags": [
+     false,
+     false,
+     true,
+     false,
+     true
+    ],
+    "ttok": false,
+    "na150": false,
+    "sqz": false,
+    "bbwPct": 91.7,
+    "brkflags": [
+     false,
+     false,
+     false
+    ],
+    "brkok": false,
+    "hiPrev10": 68.01,
+    "vsHi10": -1.5,
+    "volr": 0.14,
+    "rangePos": 36.0,
+    "qqqUp": false,
+    "v4ok": false,
+    "status": "watch",
+    "atr": 1.55,
+    "atrPct": 2.3,
+    "stop15": 64.69,
+    "stop15Pct": -3.5,
+    "add1R": 69.33,
+    "target3R": 73.97,
+    "sizeWeight": 20.0,
+    "sizeCapped": true
+   },
+   {
+    "symbol": "TQQQ",
+    "name": "ProShares 울트라프로 QQQ 3X",
+    "typeLabel": "레버리지 ETF",
+    "close": 52.93,
+    "dd52": -39.9,
+    "ttflags": [
+     false,
+     false,
+     true,
+     true,
+     false
+    ],
+    "ttok": false,
+    "na150": false,
+    "sqz": false,
+    "bbwPct": 60.8,
+    "brkflags": [
+     false,
+     false,
+     false
+    ],
+    "brkok": false,
+    "hiPrev10": 55.15,
+    "vsHi10": -4.0,
+    "volr": 0.34,
+    "rangePos": 42.0,
+    "qqqUp": false,
+    "v4ok": false,
+    "status": "watch",
+    "atr": 3.51,
+    "atrPct": 6.6,
+    "stop15": 47.67,
+    "stop15Pct": -9.9,
+    "add1R": 58.2,
+    "target3R": 68.73,
+    "sizeWeight": 10.1,
+    "sizeCapped": false
+   },
+   {
+    "symbol": "OXY",
+    "name": "옥시덴탈 페트롤리움",
+    "typeLabel": "개별주",
+    "close": 53.07,
+    "dd52": -21.3,
+    "ttflags": [
+     false,
+     false,
+     true,
+     true,
+     true
+    ],
+    "ttok": false,
+    "na150": false,
+    "sqz": false,
+    "bbwPct": 80.8,
+    "brkflags": [
+     true,
+     false,
+     true
+    ],
+    "brkok": false,
+    "hiPrev10": 52.61,
+    "vsHi10": 0.9,
+    "volr": 0.15,
+    "rangePos": 67.0,
+    "qqqUp": false,
+    "v4ok": false,
+    "status": "watch",
+    "atr": 1.26,
+    "atrPct": 2.4,
+    "stop15": 51.18,
+    "stop15Pct": -3.6,
+    "add1R": 54.96,
+    "target3R": 58.73,
+    "sizeWeight": 20.0,
+    "sizeCapped": true
+   },
+   {
+    "symbol": "DGRO",
+    "name": "iShares 코어 배당성장 ETF",
+    "typeLabel": "인덱스·배당 ETF",
+    "close": 79.46,
+    "dd52": -4.1,
+    "ttflags": [
+     true,
+     false,
+     true,
+     false,
+     true
+    ],
+    "ttok": false,
+    "na150": false,
+    "sqz": false,
+    "bbwPct": 89.2,
+    "brkflags": [
+     true,
+     false,
+     true
+    ],
+    "brkok": false,
+    "hiPrev10": 79.46,
+    "vsHi10": 0.0,
+    "volr": 0.28,
+    "rangePos": 77.0,
+    "qqqUp": false,
+    "v4ok": false,
+    "status": "watch",
+    "atr": 0.9,
+    "atrPct": 1.1,
+    "stop15": 78.11,
+    "stop15Pct": -1.7,
+    "add1R": 80.82,
+    "target3R": 83.53,
+    "sizeWeight": 20.0,
+    "sizeCapped": true
+   },
+   {
+    "symbol": "BMNR",
+    "name": "비트마인 임머전",
+    "typeLabel": "개별주",
+    "close": 13.24,
+    "dd52": -61.5,
+    "ttflags": [
+     false,
+     false,
+     false,
+     true,
+     false
+    ],
+    "ttok": false,
+    "na150": false,
+    "sqz": false,
+    "bbwPct": 60.0,
+    "brkflags": [
+     false,
+     false,
+     false
+    ],
+    "brkok": false,
+    "hiPrev10": 13.94,
+    "vsHi10": -5.0,
+    "volr": 0.25,
+    "rangePos": 25.0,
+    "qqqUp": false,
+    "v4ok": false,
+    "status": "watch",
+    "atr": 0.99,
+    "atrPct": 7.4,
+    "stop15": 11.77,
+    "stop15Pct": -11.2,
+    "add1R": 14.72,
+    "target3R": 17.68,
+    "sizeWeight": 9.0,
+    "sizeCapped": false
+   },
+   {
+    "symbol": "RKLB",
+    "name": "로켓 랩",
+    "typeLabel": "개별주",
+    "close": 53.83,
+    "dd52": -64.4,
+    "ttflags": [
+     false,
+     false,
+     false,
+     true,
+     false
+    ],
+    "ttok": false,
+    "na150": false,
+    "sqz": true,
+    "bbwPct": 1.7,
+    "brkflags": [
+     false,
+     false,
+     false
+    ],
+    "brkok": false,
+    "hiPrev10": 65.17,
+    "vsHi10": -17.4,
+    "volr": 0.31,
+    "rangePos": 4.0,
+    "qqqUp": false,
+    "v4ok": false,
+    "status": "watch",
+    "atr": 4.04,
+    "atrPct": 7.5,
+    "stop15": 47.76,
+    "stop15Pct": -11.3,
+    "add1R": 59.9,
+    "target3R": 72.03,
+    "sizeWeight": 8.9,
+    "sizeCapped": false
+   },
+   {
+    "symbol": "PLTR",
+    "name": "팔란티어 테크",
+    "typeLabel": "개별주",
+    "close": 205.62,
+    "dd52": -3.4,
+    "ttflags": [
+     true,
+     true,
+     true,
+     true,
+     true
+    ],
+    "ttok": true,
+    "na150": false,
+    "sqz": false,
+    "bbwPct": 60.8,
+    "brkflags": [
+     false,
+     false,
+     true
+    ],
+    "brkok": false,
+    "hiPrev10": 210.97,
+    "vsHi10": -2.5,
+    "volr": 0.18,
+    "rangePos": 61.0,
+    "qqqUp": false,
+    "v4ok": false,
+    "status": "watch",
+    "atr": 7.74,
+    "atrPct": 3.8,
+    "stop15": 194.01,
+    "stop15Pct": -5.6,
+    "add1R": 217.22,
+    "target3R": 240.43,
+    "sizeWeight": 17.7,
+    "sizeCapped": false
+   }
+  ],
+  "event": {
+   "n": 40,
+   "perYear": 4.5,
+   "years": {
+    "2018": 3,
+    "2019": 5,
+    "2020": 7,
+    "2021": 5,
+    "2023": 4,
+    "2024": 9,
+    "2025": 5,
+    "2026": 2
+   },
+   "h20": {
+    "win": 72.5,
+    "avg": 5.15,
+    "ci": [
+     57.2,
+     83.9
+    ],
+    "n": 40,
+    "mddAvg": -4.54,
+    "mddWorst": -29.44,
+    "oosWin": 68.8,
+    "oosAvg": 6.6,
+    "oosN": 16,
+    "y22Win": 0,
+    "y22Avg": 0,
+    "y22N": 0
+   },
+   "h60": {
+    "win": 62.5,
+    "avg": 7.43,
+    "ci": [
+     47.0,
+     75.8
+    ],
+    "n": 40,
+    "mddAvg": -9.31,
+    "mddWorst": -54.73,
+    "oosWin": 75.0,
+    "oosAvg": 10.92,
+    "oosN": 16,
+    "y22Win": 0,
+    "y22Avg": 0,
+    "y22N": 0
+   },
+   "h120": {
+    "win": 59.0,
+    "avg": 16.99,
+    "ci": [
+     43.4,
+     72.9
+    ],
+    "n": 39,
+    "mddAvg": -15.23,
+    "mddWorst": -54.73,
+    "oosWin": 40.0,
+    "oosAvg": 7.95,
+    "oosN": 15,
+    "y22Win": 0,
+    "y22Avg": 0,
+    "y22N": 0
+   }
+  },
+  "trades": {
+   "pyr": {
+    "n": 40,
+    "win": 30.0,
+    "avg": 3.45,
+    "med": -1.45,
+    "pf": 2.7,
+    "avgWin": 18.27,
+    "avgLoss": -2.9,
+    "hold": 8.7,
+    "worst": -9.6,
+    "best": 58.2,
+    "reasons": {
+     "target": 9,
+     "trail_ma": 11,
+     "stop": 19,
+     "below20": 1
+    },
+    "avgR": 0.66
+   },
+   "nopyr": {
+    "n": 40,
+    "win": 35.0,
+    "avg": 2.3,
+    "med": -1.11,
+    "pf": 2.2,
+    "avgWin": 12.06,
+    "avgLoss": -2.95,
+    "hold": 9.4,
+    "worst": -9.6,
+    "best": 40.3,
+    "reasons": {
+     "target": 10,
+     "trail_ma": 16,
+     "stop": 13,
+     "below20": 1
+    },
+    "avgR": 0.41
+   }
+  },
+  "port": {
+   "risk1": {
+    "cagr": 4.1,
+    "vol": 3.4,
+    "sharpe": 0.43,
+    "mdd": -6.0,
+    "y2022": 1.6,
+    "y2022mdd": -0.0,
+    "oosCagr": 6.2,
+    "oosRet": 19.5,
+    "turnover": 0
+   }
+  }
+ },
+ "v5": {
+  "cores": [
+   {
+    "key": "A",
+    "name": "보수",
+    "tag": "v5-A",
+    "weights": [
+     [
+      "QQQ",
+      50
+     ],
+     [
+      "SPYM",
+      25
+     ],
+     [
+      "DGRO",
+      25
+     ]
+    ],
+    "static": {
+     "cagr": 15.9,
+     "vol": 20.3,
+     "sharpe": 0.65,
+     "mdd": -31.2,
+     "y2022": -23.3,
+     "y2022mdd": -28.1,
+     "oosCagr": 18.5,
+     "oosRet": 65.8,
+     "turnover": 0.6
+    },
+    "regime": {
+     "cagr": 13.5,
+     "vol": 14.1,
+     "sharpe": 0.77,
+     "mdd": -19.3,
+     "y2022": -11.2,
+     "y2022mdd": -13.8,
+     "oosCagr": 15.1,
+     "oosRet": 51.9,
+     "turnover": 2.4
+    },
+    "note": "QLD 없음 · −20% MDD 예산에 가장 가깝게 맞춤"
+   },
+   {
+    "key": "B",
+    "name": "권장",
+    "tag": "v5-B",
+    "weights": [
+     [
+      "QQQ",
+      40
+     ],
+     [
+      "SPYM",
+      25
+     ],
+     [
+      "DGRO",
+      20
+     ],
+     [
+      "QLD",
+      15
+     ]
+    ],
+    "static": {
+     "cagr": 17.9,
+     "vol": 24.3,
+     "sharpe": 0.63,
+     "mdd": -34.5,
+     "y2022": -29.7,
+     "y2022mdd": -34.0,
+     "oosCagr": 20.4,
+     "oosRet": 73.8,
+     "turnover": 0.8
+    },
+    "regime": {
+     "cagr": 15.4,
+     "vol": 17.0,
+     "sharpe": 0.75,
+     "mdd": -21.8,
+     "y2022": -14.4,
+     "y2022mdd": -16.9,
+     "oosCagr": 16.2,
+     "oosRet": 56.2,
+     "turnover": 2.6
+    },
+    "note": "QLD 15% 유지 · 균형형"
+   },
+   {
+    "key": "C",
+    "name": "공격",
+    "tag": "v5-C",
+    "weights": [
+     [
+      "QLD",
+      20
+     ],
+     [
+      "QQQ",
+      30
+     ],
+     [
+      "SPYM",
+      25
+     ],
+     [
+      "DGRO",
+      25
+     ]
+    ],
+    "static": {
+     "cagr": 18.2,
+     "vol": 25.0,
+     "sharpe": 0.62,
+     "mdd": -36.1,
+     "y2022": -30.3,
+     "y2022mdd": -34.8,
+     "oosCagr": 20.9,
+     "oosRet": 75.8,
+     "turnover": 1.0
+    },
+    "regime": {
+     "cagr": 15.7,
+     "vol": 17.5,
+     "sharpe": 0.74,
+     "mdd": -22.7,
+     "y2022": -14.7,
+     "y2022mdd": -17.3,
+     "oosCagr": 16.6,
+     "oosRet": 58.1,
+     "turnover": 2.7
+    },
+    "note": "QLD 20% · 공격형"
+   }
+  ],
+  "compare": [
+   {
+    "name": "QQQ 그냥 보유",
+    "cagr": 18.4,
+    "vol": 24.1,
+    "sharpe": 0.65,
+    "mdd": -35.1,
+    "y2022": -32.6,
+    "y2022mdd": -34.8,
+    "oosCagr": 19.6,
+    "oosRet": 70.2,
+    "turnover": 0,
+    "kind": "bench"
+   },
+   {
+    "name": "QLD 그냥 보유",
+    "cagr": 26.7,
+    "vol": 48.1,
+    "sharpe": 0.5,
+    "mdd": -63.7,
+    "y2022": -60.5,
+    "y2022mdd": -63.1,
+    "oosCagr": 28.2,
+    "oosRet": 109.6,
+    "turnover": 0,
+    "kind": "bench"
+   },
+   {
+    "name": "SPYM 그냥 보유",
+    "cagr": 13.8,
+    "vol": 19.1,
+    "sharpe": 0.58,
+    "mdd": -33.9,
+    "y2022": -18.1,
+    "y2022mdd": -24.5,
+    "oosCagr": 17.5,
+    "oosRet": 61.7,
+    "turnover": 0,
+    "kind": "bench"
+   },
+   {
+    "name": "DGRO 그냥 보유",
+    "cagr": 12.2,
+    "vol": 17.4,
+    "sharpe": 0.55,
+    "mdd": -35.1,
+    "y2022": -7.9,
+    "y2022mdd": -19.3,
+    "oosCagr": 16.4,
+    "oosRet": 57.2,
+    "turnover": 0,
+    "kind": "bench"
+   },
+   {
+    "name": "정적 QQQ50/SPYM25/DGRO25 (A)",
+    "cagr": 15.9,
+    "vol": 20.3,
+    "sharpe": 0.65,
+    "mdd": -31.2,
+    "y2022": -23.3,
+    "y2022mdd": -28.1,
+    "oosCagr": 18.5,
+    "oosRet": 65.8,
+    "turnover": 0.6,
+    "kind": "static"
+   },
+   {
+    "name": "v5-A 레짐 오버레이",
+    "cagr": 13.5,
+    "vol": 14.1,
+    "sharpe": 0.77,
+    "mdd": -19.3,
+    "y2022": -11.2,
+    "y2022mdd": -13.8,
+    "oosCagr": 15.1,
+    "oosRet": 51.9,
+    "turnover": 2.4,
+    "kind": "v5"
+   },
+   {
+    "name": "정적 QQQ40/SPYM25/DGRO20/QLD15 (B)",
+    "cagr": 17.9,
+    "vol": 24.3,
+    "sharpe": 0.63,
+    "mdd": -34.5,
+    "y2022": -29.7,
+    "y2022mdd": -34.0,
+    "oosCagr": 20.4,
+    "oosRet": 73.8,
+    "turnover": 0.8,
+    "kind": "static"
+   },
+   {
+    "name": "v5-B 레짐 오버레이",
+    "cagr": 15.4,
+    "vol": 17.0,
+    "sharpe": 0.75,
+    "mdd": -21.8,
+    "y2022": -14.4,
+    "y2022mdd": -16.9,
+    "oosCagr": 16.2,
+    "oosRet": 56.2,
+    "turnover": 2.6,
+    "kind": "v5"
+   },
+   {
+    "name": "정적 QLD20/QQQ30/SPYM25/DGRO25 (C)",
+    "cagr": 18.2,
+    "vol": 25.0,
+    "sharpe": 0.62,
+    "mdd": -36.1,
+    "y2022": -30.3,
+    "y2022mdd": -34.8,
+    "oosCagr": 20.9,
+    "oosRet": 75.8,
+    "turnover": 1.0,
+    "kind": "static"
+   },
+   {
+    "name": "v5-C 레짐 오버레이",
+    "cagr": 15.7,
+    "vol": 17.5,
+    "sharpe": 0.74,
+    "mdd": -22.7,
+    "y2022": -14.7,
+    "y2022mdd": -17.3,
+    "oosCagr": 16.6,
+    "oosRet": 58.1,
+    "turnover": 2.7,
+    "kind": "v5"
+   },
+   {
+    "name": "200일선(2일 확인) QQQ/현금",
+    "cagr": 15.7,
+    "vol": 17.9,
+    "sharpe": 0.73,
+    "mdd": -25.2,
+    "y2022": -10.2,
+    "y2022mdd": -12.5,
+    "oosCagr": 13.9,
+    "oosRet": 47.5,
+    "turnover": 1.1,
+    "kind": "bench"
+   },
+   {
+    "name": "변동성 타깃 15% QQQ",
+    "cagr": 14.3,
+    "vol": 15.3,
+    "sharpe": 0.76,
+    "mdd": -20.8,
+    "y2022": -18.2,
+    "y2022mdd": -19.7,
+    "oosCagr": 14.5,
+    "oosRet": 49.7,
+    "turnover": 2.4,
+    "kind": "bench"
+   },
+   {
+    "name": "60/40 QQQ/현금",
+    "cagr": 12.6,
+    "vol": 14.5,
+    "sharpe": 0.69,
+    "mdd": -21.8,
+    "y2022": -19.6,
+    "y2022mdd": -21.6,
+    "oosCagr": 13.9,
+    "oosRet": 47.3,
+    "turnover": 0.5,
+    "kind": "bench"
+   },
+   {
+    "name": "현금 (T-bill)",
+    "cagr": 2.7,
+    "vol": 0.2,
+    "sharpe": 0.08,
+    "mdd": -0.0,
+    "y2022": 1.6,
+    "y2022mdd": -0.0,
+    "oosCagr": 4.4,
+    "oosRet": 13.8,
+    "turnover": 0.0,
+    "kind": "bench"
+   }
+  ],
+  "strongbuy": {
+   "episodes": [
+    {
+     "date": "2018-02-05",
+     "year": "2018",
+     "vix": 37.3,
+     "ts": 1.33,
+     "rsi2": 1.5,
+     "pctB": -11.6,
+     "buyCnt": 2,
+     "r20": 6.6,
+     "r60": 2.5,
+     "r120": 12.8,
+     "p60": false,
+     "p120": false
+    },
+    {
+     "date": "2018-03-22",
+     "year": "2018",
+     "vix": 23.3,
+     "ts": 1.08,
+     "rsi2": 2.9,
+     "pctB": -4.6,
+     "buyCnt": 2,
+     "r20": -0.3,
+     "r60": 8.6,
+     "r120": 12.4,
+     "p60": false,
+     "p120": false
+    },
+    {
+     "date": "2018-10-10",
+     "year": "2018",
+     "vix": 23.0,
+     "ts": 1.11,
+     "rsi2": 3.4,
+     "pctB": -34.8,
+     "buyCnt": 4,
+     "r20": 2.2,
+     "r60": -6.8,
+     "r120": 7.5,
+     "p60": false,
+     "p120": false
+    },
+    {
+     "date": "2018-12-21",
+     "year": "2018",
+     "vix": 30.1,
+     "ts": 1.15,
+     "rsi2": 1.9,
+     "pctB": -12.0,
+     "buyCnt": 4,
+     "r20": 10.2,
+     "r60": 24.3,
+     "r120": 25.1,
+     "p60": false,
+     "p120": false
+    },
+    {
+     "date": "2019-05-13",
+     "year": "2019",
+     "vix": 20.5,
+     "ts": 1.04,
+     "rsi2": 2.3,
+     "pctB": -28.6,
+     "buyCnt": 2,
+     "r20": 2.7,
+     "r60": 3.4,
+     "r120": 10.8,
+     "p60": false,
+     "p120": false
+    },
+    {
+     "date": "2019-06-03",
+     "year": "2019",
+     "vix": 18.9,
+     "ts": 1.0,
+     "rsi2": 3.4,
+     "pctB": -7.5,
+     "buyCnt": 4,
+     "r20": 11.5,
+     "r60": 8.7,
+     "r120": 19.3,
+     "p60": false,
+     "p120": false
+    },
+    {
+     "date": "2019-08-05",
+     "year": "2019",
+     "vix": 24.6,
+     "ts": 1.12,
+     "rsi2": 0.5,
+     "pctB": -38.9,
+     "buyCnt": 4,
+     "r20": 2.7,
+     "r60": 8.7,
+     "r120": 21.2,
+     "p60": false,
+     "p120": false
+    },
+    {
+     "date": "2020-02-25",
+     "year": "2020",
+     "vix": 27.9,
+     "ts": 1.17,
+     "rsi2": 1.4,
+     "pctB": -1.8,
+     "buyCnt": 2,
+     "r20": -14.5,
+     "r60": 7.7,
+     "r120": 26.9,
+     "p60": false,
+     "p120": false
+    },
+    {
+     "date": "2022-01-25",
+     "year": "2022",
+     "vix": 31.2,
+     "ts": 0.98,
+     "rsi2": 6.7,
+     "pctB": -1.5,
+     "buyCnt": 4,
+     "r20": -4.5,
+     "r60": -3.1,
+     "r120": -13.3,
+     "p60": false,
+     "p120": false
+    },
+    {
+     "date": "2022-02-23",
+     "year": "2022",
+     "vix": 31.0,
+     "ts": 1.0,
+     "rsi2": 2.3,
+     "pctB": -6.7,
+     "buyCnt": 3,
+     "r20": 6.9,
+     "r60": -12.0,
+     "r120": 1.2,
+     "p60": false,
+     "p120": false
+    },
+    {
+     "date": "2022-06-13",
+     "year": "2022",
+     "vix": 34.0,
+     "ts": 0.99,
+     "rsi2": 1.3,
+     "pctB": -8.9,
+     "buyCnt": 2,
+     "r20": 3.9,
+     "r60": 9.3,
+     "r120": 6.6,
+     "p60": false,
+     "p120": false
+    },
+    {
+     "date": "2022-09-26",
+     "year": "2022",
+     "vix": 32.3,
+     "ts": 1.02,
+     "rsi2": 1.4,
+     "pctB": -0.3,
+     "buyCnt": 4,
+     "r20": 1.5,
+     "r60": -1.5,
+     "r120": 12.0,
+     "p60": false,
+     "p120": false
+    },
+    {
+     "date": "2025-03-10",
+     "year": "2025",
+     "vix": 27.9,
+     "ts": 1.08,
+     "rsi2": 10.6,
+     "pctB": -4.8,
+     "buyCnt": 4,
+     "r20": -10.2,
+     "r60": 12.0,
+     "r120": 21.0,
+     "p60": false,
+     "p120": false
+    },
+    {
+     "date": "2025-04-04",
+     "year": "2025",
+     "vix": 45.3,
+     "ts": 1.23,
+     "rsi2": 3.2,
+     "pctB": -36.9,
+     "buyCnt": 4,
+     "r20": 15.0,
+     "r60": 30.5,
+     "r120": 41.3,
+     "p60": false,
+     "p120": false
+    },
+    {
+     "date": "2025-11-18",
+     "year": "2025",
+     "vix": 24.7,
+     "ts": 1.01,
+     "rsi2": 2.8,
+     "pctB": -1.3,
+     "buyCnt": 2,
+     "r20": 0.7,
+     "r60": 1.0,
+     "r120": 20.2,
+     "p60": false,
+     "p120": false
+    },
+    {
+     "date": "2026-03-27",
+     "year": "2026",
+     "vix": 31.0,
+     "ts": 1.06,
+     "rsi2": 6.6,
+     "pctB": -15.8,
+     "buyCnt": 4,
+     "r20": 18.1,
+     "r60": 26.5,
+     "r120": 28.4,
+     "p60": false,
+     "p120": false
+    },
+    {
+     "date": "2026-11-05",
+     "year": "2026",
+     "vix": 28.2,
+     "ts": 1.1,
+     "rsi2": 8.7,
+     "pctB": -17.7,
+     "buyCnt": 4,
+     "r20": 1.1,
+     "r60": 0,
+     "r120": 0,
+     "p60": true,
+     "p120": true
+    },
+    {
+     "date": "2026-11-20",
+     "year": "2026",
+     "vix": 35.9,
+     "ts": 1.16,
+     "rsi2": 1.8,
+     "pctB": -12.4,
+     "buyCnt": 4,
+     "r20": 11.6,
+     "r60": 0,
+     "r120": 0,
+     "p60": true,
+     "p120": true
+    }
+   ],
+   "years": {
+    "2018": 4,
+    "2019": 3,
+    "2020": 1,
+    "2022": 4,
+    "2025": 3,
+    "2026": 3
+   },
+   "current": {
+    "triggered": false,
+    "checks": [
+     {
+      "label": "QQQ 과매도 4/4 (기존 v2 조건)",
+      "value": "충족 0/4",
+      "ok": false
+     },
+     {
+      "label": "또는 RSI(2) ≤ 5 & %B ≤ 0",
+      "value": "RSI2 38.1 · %B 73.6",
+      "ok": false
+     },
+     {
+      "label": "그리고 (VIX ≥ 30 또는 VIX/VIX3M > 1.0)",
+      "value": "VIX 16.3 · 기간구조 0.86",
+      "ok": false
+     }
+    ]
+   },
+   "stats": {
+    "n": 18,
+    "perYear": 2.0,
+    "h20": {
+     "win": 77.8,
+     "avg": 3.62,
+     "ci": [
+      54.8,
+      91.0
+     ],
+     "n": 18,
+     "mddAvg": -4.22,
+     "mddWorst": -21.39
+    },
+    "h60": {
+     "win": 75.0,
+     "avg": 7.48,
+     "ci": [
+      50.5,
+      89.8
+     ],
+     "n": 16,
+     "mddAvg": -5.91,
+     "mddWorst": -21.39
+    },
+    "h120": {
+     "win": 93.8,
+     "avg": 15.83,
+     "ci": [
+      71.7,
+      98.9
+     ],
+     "n": 16,
+     "mddAvg": -7.59,
+     "mddWorst": -21.39
+    }
+   }
+  }
+ },
+ "soxl": {
+  "close": 37.17,
+  "prev": 38.77,
+  "chgPct": -4.11,
+  "ma20": 38.26,
+  "ma50": 55.34,
+  "ma200": 120.91,
+  "hi52": 302.0,
+  "lo52": 24.61,
+  "dd52": -87.7,
+  "atr": 6.68,
+  "atrPct": 18.0,
+  "rsi2": 18.0,
+  "rsi14": 44.0,
+  "pctB": 44.9,
+  "recentLow": 30.12,
+  "recentLowDate": "2026-12-15",
+  "touchGains": [
+   20,
+   40,
+   60,
+   83,
+   100,
+   150
+  ],
+  "touch": {
+   "h60": [
+    80,
+    63,
+    41,
+    25,
+    18,
+    7
+   ],
+   "h120": [
+    90,
+    78,
+    61,
+    53,
+    43,
+    28
+   ],
+   "h250": [
+    100,
+    91,
+    86,
+    81,
+    75,
+    58
+   ]
+  },
+  "downsideH120": {
+   "20": 60,
+   "30": 53,
+   "50": 38
+  },
+  "options": [
+   {
+    "key": "SOXL 보유",
+    "y1": {
+     "med": 11.5,
+     "mean": 28.2,
+     "worst": -66.7
+    },
+    "y2": {
+     "med": 142.8,
+     "mean": 122.4,
+     "worst": -49.7
+    }
+   },
+   {
+    "key": "QQQ 전환",
+    "y1": {
+     "med": 15.2,
+     "mean": 16.9,
+     "worst": -17.4
+    },
+    "y2": {
+     "med": 56.3,
+     "mean": 46.9,
+     "worst": 0.5
+    }
+   },
+   {
+    "key": "QLD 전환",
+    "y1": {
+     "med": 22.3,
+     "mean": 25.8,
+     "worst": -40.9
+    },
+    "y2": {
+     "med": 97.8,
+     "mean": 80.4,
+     "worst": -17.2
+    }
+   },
+   {
+    "key": "SPYM 전환",
+    "y1": {
+     "med": 10.5,
+     "mean": 12.4,
+     "worst": -7.1
+    },
+    "y2": {
+     "med": 36.8,
+     "mean": 32.1,
+     "worst": 4.6
+    }
+   },
+   {
+    "key": "DGRO 전환",
+    "y1": {
+     "med": 11.9,
+     "mean": 10.8,
+     "worst": -1.6
+    },
+    "y2": {
+     "med": 29.5,
+     "mean": 26.1,
+     "worst": 4.9
+    }
+   }
+  ],
+  "stress": -86.0
+ },
+ "dca": {
+  "table": {
+   "rows12": [
+    {
+     "key": "일시불(Lump)",
+     "avg": 145.0,
+     "med": 148.4,
+     "win": 94,
+     "worst": 90.0,
+     "mdd": -25.7,
+     "avg24": 167.7,
+     "worst24": 116.8
+    },
+    {
+     "key": "정액 DCA",
+     "avg": 134.2,
+     "med": 137.7,
+     "win": 87,
+     "worst": 77.9,
+     "mdd": -20.8,
+     "avg24": 148.2,
+     "worst24": 94.6
+    },
+    {
+     "key": "변동성 연동",
+     "avg": 133.6,
+     "med": 138.5,
+     "win": 87,
+     "worst": 77.9,
+     "mdd": -20.9,
+     "avg24": 147.5,
+     "worst24": 90.9
+    },
+    {
+     "key": "레짐 연동",
+     "avg": 133.6,
+     "med": 135.4,
+     "win": 86,
+     "worst": 76.3,
+     "mdd": -20.6,
+     "avg24": 147.4,
+     "worst24": 92.8
+    },
+    {
+     "key": "레짐 추세 연동",
+     "avg": 134.7,
+     "med": 139.6,
+     "win": 87,
+     "worst": 79.1,
+     "mdd": -20.9,
+     "avg24": 148.9,
+     "worst24": 96.1
+    },
+    {
+     "key": "강력매수 가중",
+     "avg": 134.8,
+     "med": 137.7,
+     "win": 87,
+     "worst": 77.9,
+     "mdd": -21.1,
+     "avg24": 149.7,
+     "worst24": 95.9
+    },
+    {
+     "key": "고점대비 하락 가중",
+     "avg": 135.3,
+     "med": 138.3,
+     "win": 87,
+     "worst": 77.9,
+     "mdd": -21.2,
+     "avg24": 151.0,
+     "worst24": 97.9
+    }
+   ],
+   "stress": [
+    {
+     "month": "2018-10",
+     "flat": 165.7,
+     "dd": -29
+    },
+    {
+     "month": "2020-03",
+     "flat": 144.1,
+     "dd": -15
+    },
+    {
+     "month": "2022-01",
+     "flat": 123.3,
+     "dd": -16
+    },
+    {
+     "month": "2022-06",
+     "flat": 143.4,
+     "dd": -10
+    }
+   ],
+   "rules": [
+    "매월 첫 영업일 정액 자동 매수 — 날짜와 금액은 미리 고정, 시장 전망으로 바꾸지 않기",
+    "🔥 강력 매수 알림이 뜬 달은 그 달 1회 추가 (또는 2배)",
+    "현금의 10~20%는 예비분(SGOV)으로 남기고, QQQ 고점 대비 −15% / −20% 또는 🔥 알림에서만 투입",
+    "레짐이 Risk-Off여도 정액은 유지 — 추가 베팅만 🔥·예비분으로 제한"
+   ]
+  },
+  "calendar": [
+   "2027-01-04",
+   "2027-02-01",
+   "2027-03-01",
+   "2027-04-01",
+   "2027-05-03",
+   "2027-06-01",
+   "2027-07-01",
+   "2027-08-02",
+   "2027-09-01",
+   "2027-10-01",
+   "2027-11-01",
+   "2027-12-01"
+  ]
+ },
+ "macro11": {
+  "asOf": "2026-12-29 (미국장 2026-12-28 마감 기준)",
+  "escapeStage": 2,
+  "escapeLabel": "2단계 · 경계",
+  "recoveryStage": 0,
+  "recoveryLabel": "0단계 · 하락 진행",
+  "scenario": "하이일드 빨강 → 07형(신용경색·하락폭 큼) + 22형(금리·물가) 조건 겹침",
+  "counts": {
+   "red": 5,
+   "yellow": 2,
+   "green": 3,
+   "unknown": 1
+  },
+  "items": [
+   {
+    "n": 1,
+    "name": "미국 10년물 금리 (DGS10)",
+    "value": "5.02% (12-22 FRED) · 5.03% (12-28 ^TNX)",
+    "status": "red",
+    "rule": "5% 초과 — 5% 위 5거래일 연속 (12-21·22·23·24·28)",
+    "note": "밸류에이션 압박. 3단계 조건(10거래일 연속)은 아직 미충족."
+   },
+   {
+    "n": 2,
+    "name": "2년물 − 기준금리 상단 (DGS2 − DFEDTARU)",
+    "value": "4.85% − 4.25% = +0.60%p",
+    "status": "red",
+    "rule": "0 초과 — 시장이 추가 인상을 반영",
+    "note": "12-09 FOMC 25bp 인상(4.25%), 2027년 추가 2회 인상 점도."
+   },
+   {
+    "n": 3,
+    "name": "하이일드 가산금리 (BAMLH0A0HYM2)",
+    "value": "3.53% (12-24) · 6개월 최저 2.60 대비 +0.93%p",
+    "status": "red",
+    "rule": "+0.5%p 이상 (+1.0%p 미만) — 경계선",
+    "note": "12-15 고점 3.91% 후 축소 중. 절대 수준 3.5%는 역사적으로 낮은 편."
+   },
+   {
+    "n": 4,
+    "name": "USD/JPY 1개월 변화",
+    "value": "162.64엔 (12-28) vs 159.28 → +2.11% (엔 약세)",
+    "status": "green",
+    "rule": "엔 급절상(+3% 이상 절상) 아님",
+    "note": "엔 약세 — 디레버리징 경보 아님."
+   },
+   {
+    "n": 5,
+    "name": "미국 실업률 (UNRATE)",
+    "value": "4.0% (2026-11, 12-04 발표) ← 10월 4.1%",
+    "status": "green",
+    "rule": "3개월 연속 상승 아님 · Sahm −0.03",
+    "note": "11월 비농업고용 −6,000명(예상 대폭 하회), 실업률은 하락."
+   },
+   {
+    "n": 6,
+    "name": "삼성전자·SK하이닉스 2027 영업이익 컨센서스",
+    "value": "삼성 603.5조 · 하이닉스 463.8조 (12-25, FnGuide)",
+    "status": "green",
+    "rule": "3개월 −5% 하향 아님 (삼성 +10.5% · 하이닉스 +17.1%)",
+    "note": "단, 최근 4주 연속 하향·주간 리비전 −0.31%로 방향 전환 중. (참고 지표)"
+   },
+   {
+    "n": 7,
+    "name": "S&P500 200일선 위 종목 비율",
+    "value": "57.9% (287/496, 12-24)",
+    "status": "red",
+    "rule": "60% 미만 — 경계선",
+    "note": "12-17 48% → 12-24 58%로 급반등 중."
+   },
+   {
+    "n": 8,
+    "name": "매그니피센트7 이익 전망",
+    "value": "FactSet 2027 +14.0% vs 나머지 493사 +17.3% (12-18)",
+    "status": "red",
+    "rule": "하향 전환(초기) — 최근 5거래일 0개 상향 / 3개 하향",
+    "note": "NVDA·MSFT 30일 수정은 아직 상향 우세 — 반대 근거 존재."
+   },
+   {
+    "n": 9,
+    "name": "외국인 코스피 순매매",
+    "value": "12-04~12-22 13거래일 연속 순매도 13.7조 → 12-28 +5,692억 (1일 순매수)",
+    "status": "yellow",
+    "rule": "대규모 순매도 지속 — 최신일은 순매수 전환",
+    "note": "2026년 누적 순매도 232조. (보조 지표)"
+   },
+   {
+    "n": 10,
+    "name": "미국 근원 CPI 전월비",
+    "value": "+0.2% (비반올림 +0.245%, 2026-11분, 12-10 발표) · 전년비 +2.9%",
+    "status": "yellow",
+    "rule": "0.2~0.3% 사이",
+    "note": "다음 12월분 CPI: 2027-01-13."
+   },
+   {
+    "n": 11,
+    "name": "MS·구글·메타·아마존 2027 설비투자 가이던스",
+    "value": "숫자 가이던스 미제시 (확인 불가)",
+    "status": "unknown",
+    "rule": "20% 미만이면 빨강 — 현재로선 미확인",
+    "note": "방향은 전부 상향(구글·아마존·MS·메타). 숫자는 1월 말~2월 초 4분기 실적 콜. 컨센서스 +28~50%."
+   }
+  ],
+  "aux": [
+   {
+    "name": "VIX",
+    "value": "16.03 (12-28)",
+    "note": "25 미만 8거래일 연속 · 30 이상은 11-20 이후 없음"
+   },
+   {
+    "name": "S&P500",
+    "value": "7,405.73 (12-28, −0.33%)",
+    "note": "50일선 7,398.92 (+0.09%) · 200일선 7,395.00 (+0.15%) · 50−200 = +3.93p (데드크로스 임박)"
+   },
+   {
+    "name": "삼의 법칙 (Sahm)",
+    "value": "−0.03 (2026-11)",
+    "note": "0.3 / 0.5 기준 모두 미달"
+   },
+   {
+    "name": "실업수당 4주 평균 (IC4WSA)",
+    "value": "184,500건 (12-19)",
+    "note": "25만 건 미달, 하락 추세"
+   },
+   {
+    "name": "시카고연준 NFCI",
+    "value": "−0.438 (12-18)",
+    "note": "0 미달 — 완화적"
+   },
+   {
+    "name": "원·달러 1개월",
+    "value": "1,337.87 (12-28) · −0.42%",
+    "note": "5% 상승 문턱과 거리 멂"
+   },
+   {
+    "name": "코스피 vs 200일선",
+    "value": "5,139.09 (12-28, −2.05%)",
+    "note": "200일선 대비 약 −20.7% · 6월 고점 대비 −43.6%"
+   }
+  ],
+  "schedule": [
+   {
+    "date": "2027-01-05",
+    "event": "JOLTS (11월 구인)"
+   },
+   {
+    "date": "2027-01-08",
+    "event": "12월 고용보고서 (08:30 ET)"
+   },
+   {
+    "date": "2027-01-13",
+    "event": "12월 CPI (08:30 ET)"
+   },
+   {
+    "date": "2027-01-26~27",
+    "event": "FOMC — 결정 01-27 14:00 ET (점도표 없음)"
+   },
+   {
+    "date": "2027-01-28",
+    "event": "4분기 GDP · 12월 PCE"
+   },
+   {
+    "date": "2027-01-초~중순",
+    "event": "삼성전자·SK하이닉스 4분기 실적"
+   },
+   {
+    "date": "2027-01-말~02-초",
+    "event": "빅테크 4분기 실적 · 2027년 설비투자 숫자 가이던스"
+   }
+  ],
+  "nextEvent": {
+   "date": "2026-12-30 14:00 ET",
+   "event": "12월 FOMC(12/8~9) 의사록"
+  },
+  "escape": {
+   "stage": 2,
+   "text": "빨강 5개(#1·#2·#3·#7·#8) + 하이일드 빨강 → 2단계 경계. 악화 신호 1개(a: 하이일드 3.5%p 이상) 켜짐, 위험 신호 0개.",
+   "to3": "3단계까지: 악화 신호 b~h 중 1개 추가 필요 (현재 1개)."
+  },
+  "recovery": {
+   "stage": 0,
+   "checks": [
+    {
+     "code": "R1",
+     "cond": "VIX < 25 5거래일 연속",
+     "ok": true,
+     "value": "8거래일 연속"
+    },
+    {
+     "code": "R2",
+     "cond": "하이일드 최근 고점 대비 −0.5%p 이상",
+     "ok": false,
+     "value": "3.53% (−0.38%p)"
+    },
+    {
+     "code": "R3",
+     "cond": "S&P500 200일선 위 3거래일 연속",
+     "ok": false,
+     "value": "2거래일 연속 위"
+    },
+    {
+     "code": "R4",
+     "cond": "200일선 위 종목 비율 60% 이상",
+     "ok": false,
+     "value": "57.9%"
+    },
+    {
+     "code": "R5",
+     "cond": "2년물 ≤ 4.25% 또는 근원 CPI ≤ 0.2%",
+     "ok": false,
+     "value": "2년물 4.85% · CPI 0.245%"
+    },
+    {
+     "code": "R6",
+     "cond": "외국인 5거래일 연속 순매수 또는 코스피 200일선 위",
+     "ok": false,
+     "value": "1일 순매수 · 코스피 −20.7%"
+    }
+   ]
+  }
+ },
+ "scanner": [
+  {
+   "symbol": "GOOGL",
+   "name": "알파벳 A",
+   "typeLabel": "개별주",
+   "close": 288.36,
+   "dd52": -29.4,
+   "hi52": 408.61,
+   "v3": {
+    "t3": false,
+    "t3flags": [
+     false,
+     false,
+     false,
+     false
+    ],
+    "pok": false,
+    "rsi2": 35.0,
+    "pctB": 61.9,
+    "rsi14": 52.3,
+    "tight": false,
+    "v3ok": false,
+    "status": "watch"
+   },
+   "v4": {
+    "tt": false,
+    "ttflags": [
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "sqz": false,
+    "bbwPct": 63.3,
+    "brk": false,
+    "brkflags": [
+     false,
+     false,
+     false
+    ],
+    "v4ok": false,
+    "volr": 0.16,
+    "vsHi10": -2.8,
+    "sizeWeight": 20.0
+   },
+   "ladder": {
+    "d10": 367.75,
+    "d15": 347.32,
+    "d20": 326.89,
+    "d25": 306.46,
+    "hit10": true,
+    "hit15": true,
+    "hit20": true,
+    "hit25": true
+   }
+  },
+  {
+   "symbol": "NVDA",
+   "name": "엔비디아",
+   "typeLabel": "개별주",
+   "close": 139.75,
+   "dd52": -42.6,
+   "hi52": 243.37,
+   "v3": {
+    "t3": false,
+    "t3flags": [
+     false,
+     false,
+     false,
+     false
+    ],
+    "pok": false,
+    "rsi2": 44.7,
+    "pctB": 56.6,
+    "rsi14": 46.0,
+    "tight": false,
+    "v3ok": false,
+    "status": "watch"
+   },
+   "v4": {
+    "tt": false,
+    "ttflags": [
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "sqz": false,
+    "bbwPct": 74.2,
+    "brk": false,
+    "brkflags": [
+     false,
+     false,
+     true
+    ],
+    "v4ok": false,
+    "volr": 0.2,
+    "vsHi10": -4.2,
+    "sizeWeight": 11.3
+   },
+   "ladder": {
+    "d10": 219.03,
+    "d15": 206.86,
+    "d20": 194.7,
+    "d25": 182.53,
+    "hit10": true,
+    "hit15": true,
+    "hit20": true,
+    "hit25": true
+   }
+  },
+  {
+   "symbol": "AAPL",
+   "name": "애플",
+   "typeLabel": "개별주",
+   "close": 343.76,
+   "dd52": -4.7,
+   "hi52": 360.83,
+   "v3": {
+    "t3": true,
+    "t3flags": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "pok": false,
+    "rsi2": 54.6,
+    "pctB": 53.2,
+    "rsi14": 51.0,
+    "tight": false,
+    "v3ok": false,
+    "status": "watch"
+   },
+   "v4": {
+    "tt": false,
+    "ttflags": [
+     true,
+     false,
+     true,
+     true,
+     true
+    ],
+    "sqz": false,
+    "bbwPct": 56.7,
+    "brk": false,
+    "brkflags": [
+     false,
+     false,
+     false
+    ],
+    "v4ok": false,
+    "volr": 0.15,
+    "vsHi10": -0.6,
+    "sizeWeight": 20.0
+   },
+   "ladder": {
+    "d10": 324.75,
+    "d15": 306.71,
+    "d20": 288.66,
+    "d25": 270.62,
+    "hit10": false,
+    "hit15": false,
+    "hit20": false,
+    "hit25": false
+   }
+  },
+  {
+   "symbol": "MSFT",
+   "name": "마이크로소프트",
+   "typeLabel": "개별주",
+   "close": 463.63,
+   "dd52": -17.1,
+   "hi52": 559.15,
+   "v3": {
+    "t3": false,
+    "t3flags": [
+     true,
+     true,
+     true,
+     false
+    ],
+    "pok": false,
+    "rsi2": 60.2,
+    "pctB": 61.8,
+    "rsi14": 48.3,
+    "tight": false,
+    "v3ok": false,
+    "status": "watch"
+   },
+   "v4": {
+    "tt": false,
+    "ttflags": [
+     true,
+     false,
+     true,
+     true,
+     true
+    ],
+    "sqz": false,
+    "bbwPct": 70.0,
+    "brk": false,
+    "brkflags": [
+     false,
+     false,
+     false
+    ],
+    "v4ok": false,
+    "volr": 0.11,
+    "vsHi10": -0.7,
+    "sizeWeight": 20.0
+   },
+   "ladder": {
+    "d10": 503.24,
+    "d15": 475.28,
+    "d20": 447.32,
+    "d25": 419.36,
+    "hit10": true,
+    "hit15": true,
+    "hit20": false,
+    "hit25": false
+   }
+  },
+  {
+   "symbol": "TSLA",
+   "name": "테슬라",
+   "typeLabel": "개별주",
+   "close": 382.21,
+   "dd52": -21.9,
+   "hi52": 489.09,
+   "v3": {
+    "t3": false,
+    "t3flags": [
+     true,
+     true,
+     false,
+     true
+    ],
+    "pok": false,
+    "rsi2": 10.1,
+    "pctB": 47.6,
+    "rsi14": 49.9,
+    "tight": false,
+    "v3ok": false,
+    "status": "watch"
+   },
+   "v4": {
+    "tt": false,
+    "ttflags": [
+     false,
+     false,
+     false,
+     true,
+     true
+    ],
+    "sqz": false,
+    "bbwPct": 78.3,
+    "brk": false,
+    "brkflags": [
+     false,
+     false,
+     false
+    ],
+    "v4ok": false,
+    "volr": 0.28,
+    "vsHi10": -5.9,
+    "sizeWeight": 15.8
+   },
+   "ladder": {
+    "d10": 440.18,
+    "d15": 415.73,
+    "d20": 391.27,
+    "d25": 366.82,
+    "hit10": true,
+    "hit15": true,
+    "hit20": true,
+    "hit25": false
+   }
+  },
+  {
+   "symbol": "AMZN",
+   "name": "아마존",
+   "typeLabel": "개별주",
+   "close": 272.98,
+   "dd52": -5.0,
+   "hi52": 287.2,
+   "v3": {
+    "t3": true,
+    "t3flags": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "pok": false,
+    "rsi2": 56.5,
+    "pctB": 88.7,
+    "rsi14": 62.2,
+    "tight": false,
+    "v3ok": false,
+    "status": "watch"
+   },
+   "v4": {
+    "tt": true,
+    "ttflags": [
+     true,
+     true,
+     true,
+     true,
+     true
+    ],
+    "sqz": false,
+    "bbwPct": 71.7,
+    "brk": false,
+    "brkflags": [
+     false,
+     false,
+     false
+    ],
+    "v4ok": false,
+    "volr": 0.15,
+    "vsHi10": -1.0,
+    "sizeWeight": 20.0
+   },
+   "ladder": {
+    "d10": 258.48,
+    "d15": 244.12,
+    "d20": 229.76,
+    "d25": 215.4,
+    "hit10": false,
+    "hit15": false,
+    "hit20": false,
+    "hit25": false
+   }
+  },
+  {
+   "symbol": "QQQ",
+   "name": "나스닥100 QQQ",
+   "typeLabel": "인덱스·배당 ETF",
+   "close": 674.36,
+   "dd52": -11.6,
+   "hi52": 762.86,
+   "v3": {
+    "t3": false,
+    "t3flags": [
+     false,
+     false,
+     true,
+     false
+    ],
+    "pok": false,
+    "rsi2": 38.1,
+    "pctB": 73.6,
+    "rsi14": 54.0,
+    "tight": false,
+    "v3ok": false,
+    "status": "watch"
+   },
+   "v4": {
+    "tt": false,
+    "ttflags": [
+     false,
+     true,
+     true,
+     false,
+     true
+    ],
+    "sqz": false,
+    "bbwPct": 68.3,
+    "brk": false,
+    "brkflags": [
+     false,
+     false,
+     false
+    ],
+    "v4ok": false,
+    "volr": 0.27,
+    "vsHi10": -1.3,
+    "sizeWeight": 20.0
+   },
+   "ladder": {
+    "d10": 686.57,
+    "d15": 648.43,
+    "d20": 610.29,
+    "d25": 572.14,
+    "hit10": true,
+    "hit15": false,
+    "hit20": false,
+    "hit25": false
+   }
+  },
+  {
+   "symbol": "AGIX",
+   "name": "KraneShares AI 테크 ETF",
+   "typeLabel": "인덱스·배당 ETF",
+   "close": 38.95,
+   "dd52": -21.9,
+   "hi52": 49.9,
+   "v3": {
+    "t3": false,
+    "t3flags": [
+     false,
+     false,
+     true,
+     false
+    ],
+    "pok": false,
+    "rsi2": 31.3,
+    "pctB": 66.3,
+    "rsi14": 51.5,
+    "tight": false,
+    "v3ok": false,
+    "status": "watch"
+   },
+   "v4": {
+    "tt": false,
+    "ttflags": [
+     false,
+     false,
+     true,
+     true,
+     true
+    ],
+    "sqz": false,
+    "bbwPct": 40.0,
+    "brk": false,
+    "brkflags": [
+     false,
+     false,
+     false
+    ],
+    "v4ok": false,
+    "volr": 0.25,
+    "vsHi10": -3.7,
+    "sizeWeight": 20.0
+   },
+   "ladder": {
+    "d10": 44.91,
+    "d15": 42.42,
+    "d20": 39.92,
+    "d25": 37.43,
+    "hit10": true,
+    "hit15": true,
+    "hit20": true,
+    "hit25": false
+   }
+  },
+  {
+   "symbol": "SPYM",
+   "name": "SPDR 포트폴리오 S&P 500 ETF",
+   "typeLabel": "인덱스·배당 ETF",
+   "close": 86.6,
+   "dd52": -5.9,
+   "hi52": 92.0,
+   "v3": {
+    "t3": false,
+    "t3flags": [
+     false,
+     true,
+     true,
+     false
+    ],
+    "pok": false,
+    "rsi2": 54.3,
+    "pctB": 70.9,
+    "rsi14": 54.7,
+    "tight": false,
+    "v3ok": false,
+    "status": "watch"
+   },
+   "v4": {
+    "tt": false,
+    "ttflags": [
+     false,
+     false,
+     true,
+     false,
+     true
+    ],
+    "sqz": false,
+    "bbwPct": 92.5,
+    "brk": false,
+    "brkflags": [
+     false,
+     false,
+     false
+    ],
+    "v4ok": false,
+    "volr": 0.15,
+    "vsHi10": -0.6,
+    "sizeWeight": 20.0
+   },
+   "ladder": {
+    "d10": 82.8,
+    "d15": 78.2,
+    "d20": 73.6,
+    "d25": 69.0,
+    "hit10": false,
+    "hit15": false,
+    "hit20": false,
+    "hit25": false
+   }
+  },
+  {
+   "symbol": "ASML",
+   "name": "ASML 홀딩 ADR",
+   "typeLabel": "개별주",
+   "close": 1377.08,
+   "dd52": -31.1,
+   "hi52": 1999.96,
+   "v3": {
+    "t3": false,
+    "t3flags": [
+     false,
+     false,
+     false,
+     false
+    ],
+    "pok": false,
+    "rsi2": 66.9,
+    "pctB": 72.3,
+    "rsi14": 50.5,
+    "tight": false,
+    "v3ok": false,
+    "status": "watch"
+   },
+   "v4": {
+    "tt": false,
+    "ttflags": [
+     false,
+     false,
+     false,
+     true,
+     false
+    ],
+    "sqz": false,
+    "bbwPct": 23.3,
+    "brk": false,
+    "brkflags": [
+     false,
+     false,
+     true
+    ],
+    "v4ok": false,
+    "volr": 0.38,
+    "vsHi10": -4.4,
+    "sizeWeight": 16.5
+   },
+   "ladder": {
+    "d10": 1799.96,
+    "d15": 1699.97,
+    "d20": 1599.97,
+    "d25": 1499.97,
+    "hit10": true,
+    "hit15": true,
+    "hit20": true,
+    "hit25": true
+   }
+  },
+  {
+   "symbol": "META",
+   "name": "메타 플랫폼스",
+   "typeLabel": "개별주",
+   "close": 724.11,
+   "dd52": -7.1,
+   "hi52": 779.82,
+   "v3": {
+    "t3": true,
+    "t3flags": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "pok": false,
+    "rsi2": 31.2,
+    "pctB": 81.8,
+    "rsi14": 63.9,
+    "tight": false,
+    "v3ok": false,
+    "status": "watch"
+   },
+   "v4": {
+    "tt": true,
+    "ttflags": [
+     true,
+     true,
+     true,
+     true,
+     true
+    ],
+    "sqz": false,
+    "bbwPct": 57.5,
+    "brk": false,
+    "brkflags": [
+     false,
+     false,
+     false
+    ],
+    "v4ok": false,
+    "volr": 0.23,
+    "vsHi10": -2.8,
+    "sizeWeight": 20.0
+   },
+   "ladder": {
+    "d10": 701.84,
+    "d15": 662.85,
+    "d20": 623.86,
+    "d25": 584.87,
+    "hit10": false,
+    "hit15": false,
+    "hit20": false,
+    "hit25": false
+   }
+  },
+  {
+   "symbol": "QLD",
+   "name": "ProShares 울트라 QQQ 2X",
+   "typeLabel": "레버리지 ETF",
+   "close": 76.36,
+   "dd52": -24.9,
+   "hi52": 101.62,
+   "v3": {
+    "t3": false,
+    "t3flags": [
+     false,
+     false,
+     true,
+     false
+    ],
+    "pok": false,
+    "rsi2": 37.0,
+    "pctB": 72.0,
+    "rsi14": 53.0,
+    "tight": false,
+    "v3ok": false,
+    "status": "watch"
+   },
+   "v4": {
+    "tt": false,
+    "ttflags": [
+     false,
+     false,
+     true,
+     true,
+     true
+    ],
+    "sqz": false,
+    "bbwPct": 68.3,
+    "brk": false,
+    "brkflags": [
+     false,
+     false,
+     false
+    ],
+    "v4ok": false,
+    "volr": 0.46,
+    "vsHi10": -2.6,
+    "sizeWeight": 15.0
+   },
+   "ladder": {
+    "d10": 91.46,
+    "d15": 86.38,
+    "d20": 81.3,
+    "d25": 76.22,
+    "hit10": true,
+    "hit15": true,
+    "hit20": true,
+    "hit25": false
+   }
+  },
+  {
+   "symbol": "OKLO",
+   "name": "오클로",
+   "typeLabel": "개별주",
+   "close": 19.64,
+   "dd52": -83.0,
+   "hi52": 115.72,
+   "v3": {
+    "t3": false,
+    "t3flags": [
+     false,
+     false,
+     false,
+     false
+    ],
+    "pok": false,
+    "rsi2": 15.0,
+    "pctB": 41.1,
+    "rsi14": 43.9,
+    "tight": false,
+    "v3ok": false,
+    "status": "watch"
+   },
+   "v4": {
+    "tt": false,
+    "ttflags": [
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "sqz": false,
+    "bbwPct": 49.2,
+    "brk": false,
+    "brkflags": [
+     false,
+     false,
+     false
+    ],
+    "v4ok": false,
+    "volr": 0.34,
+    "vsHi10": -19.2,
+    "sizeWeight": 7.8
+   },
+   "ladder": {
+    "d10": 104.15,
+    "d15": 98.36,
+    "d20": 92.58,
+    "d25": 86.79,
+    "hit10": true,
+    "hit15": true,
+    "hit20": true,
+    "hit25": true
+   }
+  },
+  {
+   "symbol": "IQQ",
+   "name": "iShares 나스닥 100 ETF",
+   "typeLabel": "인덱스·배당 ETF",
+   "close": 22.82,
+   "dd52": -11.6,
+   "hi52": 25.81,
+   "v3": {
+    "t3": false,
+    "t3flags": [
+     false,
+     false,
+     false,
+     false
+    ],
+    "pok": false,
+    "rsi2": 37.8,
+    "pctB": 73.5,
+    "rsi14": 54.0,
+    "tight": false,
+    "v3ok": false,
+    "status": "watch"
+   },
+   "v4": {
+    "tt": false,
+    "ttflags": [
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "sqz": false,
+    "bbwPct": 63.4,
+    "brk": false,
+    "brkflags": [
+     false,
+     false,
+     false
+    ],
+    "v4ok": false,
+    "volr": 0.23,
+    "vsHi10": -1.3,
+    "sizeWeight": 20.0
+   },
+   "ladder": {
+    "d10": 23.23,
+    "d15": 21.94,
+    "d20": 20.65,
+    "d25": 19.36,
+    "hit10": true,
+    "hit15": false,
+    "hit20": false,
+    "hit25": false
+   }
+  },
+  {
+   "symbol": "SPCX",
+   "name": "스페이스X",
+   "typeLabel": "개별주",
+   "close": 153.8,
+   "dd52": -31.8,
+   "hi52": 225.64,
+   "v3": {
+    "t3": false,
+    "t3flags": [
+     false,
+     false,
+     false,
+     false
+    ],
+    "pok": false,
+    "rsi2": 45.6,
+    "pctB": 79.2,
+    "rsi14": 60.3,
+    "tight": false,
+    "v3ok": false,
+    "status": "watch"
+   },
+   "v4": {
+    "tt": false,
+    "ttflags": [
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "sqz": false,
+    "bbwPct": 58.5,
+    "brk": false,
+    "brkflags": [
+     false,
+     false,
+     false
+    ],
+    "v4ok": false,
+    "volr": 0.24,
+    "vsHi10": -3.8,
+    "sizeWeight": 15.0
+   },
+   "ladder": {
+    "d10": 203.08,
+    "d15": 191.79,
+    "d20": 180.51,
+    "d25": 169.23,
+    "hit10": true,
+    "hit15": true,
+    "hit20": true,
+    "hit25": true
+   }
+  },
+  {
+   "symbol": "SOXL",
+   "name": "Direxion 반도체 불 3X",
+   "typeLabel": "레버리지 ETF",
+   "close": 37.17,
+   "dd52": -87.7,
+   "hi52": 302.0,
+   "v3": {
+    "t3": false,
+    "t3flags": [
+     false,
+     false,
+     false,
+     false
+    ],
+    "pok": false,
+    "rsi2": 18.0,
+    "pctB": 44.9,
+    "rsi14": 44.0,
+    "tight": false,
+    "v3ok": false,
+    "status": "watch"
+   },
+   "v4": {
+    "tt": false,
+    "ttflags": [
+     false,
+     false,
+     false,
+     true,
+     false
+    ],
+    "sqz": false,
+    "bbwPct": 33.3,
+    "brk": false,
+    "brkflags": [
+     false,
+     false,
+     false
+    ],
+    "v4ok": false,
+    "volr": 0.37,
+    "vsHi10": -18.7,
+    "sizeWeight": 3.7
+   },
+   "ladder": {
+    "d10": 271.8,
+    "d15": 256.7,
+    "d20": 241.6,
+    "d25": 226.5,
+    "hit10": true,
+    "hit15": true,
+    "hit20": true,
+    "hit25": true
+   }
+  },
+  {
+   "symbol": "SGOV",
+   "name": "iShares 0-3개월 국채 ETF",
+   "typeLabel": "현금성",
+   "close": 100.38,
+   "dd52": -0.4,
+   "hi52": 100.74,
+   "v3": {
+    "t3": false,
+    "t3flags": [
+     false,
+     false,
+     false,
+     false
+    ],
+    "pok": false,
+    "rsi2": 79.2,
+    "pctB": 31.0,
+    "rsi14": 39.8,
+    "tight": false,
+    "v3ok": false,
+    "status": "watch"
+   },
+   "v4": {
+    "tt": false,
+    "ttflags": [
+     false,
+     false,
+     false,
+     false,
+     true
+    ],
+    "sqz": false,
+    "bbwPct": 96.7,
+    "brk": false,
+    "brkflags": [
+     false,
+     false,
+     true
+    ],
+    "v4ok": false,
+    "volr": 0.35,
+    "vsHi10": -0.2,
+    "sizeWeight": 20.0
+   },
+   "ladder": {
+    "d10": 90.67,
+    "d15": 85.63,
+    "d20": 80.59,
+    "d25": 75.55,
+    "hit10": false,
+    "hit15": false,
+    "hit20": false,
+    "hit25": false
+   }
+  },
+  {
+   "symbol": "MAGS",
+   "name": "Roundhill 매그니피센트7 ETF",
+   "typeLabel": "인덱스·배당 ETF",
+   "close": 67.01,
+   "dd52": -10.4,
+   "hi52": 74.78,
+   "v3": {
+    "t3": false,
+    "t3flags": [
+     true,
+     true,
+     true,
+     false
+    ],
+    "pok": false,
+    "rsi2": 33.9,
+    "pctB": 67.8,
+    "rsi14": 53.7,
+    "tight": false,
+    "v3ok": false,
+    "status": "watch"
+   },
+   "v4": {
+    "tt": false,
+    "ttflags": [
+     false,
+     false,
+     true,
+     false,
+     true
+    ],
+    "sqz": false,
+    "bbwPct": 91.7,
+    "brk": false,
+    "brkflags": [
+     false,
+     false,
+     false
+    ],
+    "v4ok": false,
+    "volr": 0.14,
+    "vsHi10": -1.5,
+    "sizeWeight": 20.0
+   },
+   "ladder": {
+    "d10": 67.3,
+    "d15": 63.56,
+    "d20": 59.82,
+    "d25": 56.08,
+    "hit10": true,
+    "hit15": false,
+    "hit20": false,
+    "hit25": false
+   }
+  },
+  {
+   "symbol": "TQQQ",
+   "name": "ProShares 울트라프로 QQQ 3X",
+   "typeLabel": "레버리지 ETF",
+   "close": 52.93,
+   "dd52": -39.9,
+   "hi52": 88.09,
+   "v3": {
+    "t3": false,
+    "t3flags": [
+     false,
+     false,
+     true,
+     false
+    ],
+    "pok": false,
+    "rsi2": 35.4,
+    "pctB": 70.1,
+    "rsi14": 51.8,
+    "tight": false,
+    "v3ok": false,
+    "status": "watch"
+   },
+   "v4": {
+    "tt": false,
+    "ttflags": [
+     false,
+     false,
+     true,
+     true,
+     false
+    ],
+    "sqz": false,
+    "bbwPct": 60.8,
+    "brk": false,
+    "brkflags": [
+     false,
+     false,
+     false
+    ],
+    "v4ok": false,
+    "volr": 0.34,
+    "vsHi10": -4.0,
+    "sizeWeight": 10.1
+   },
+   "ladder": {
+    "d10": 79.28,
+    "d15": 74.88,
+    "d20": 70.47,
+    "d25": 66.07,
+    "hit10": true,
+    "hit15": true,
+    "hit20": true,
+    "hit25": true
+   }
+  },
+  {
+   "symbol": "OXY",
+   "name": "옥시덴탈 페트롤리움",
+   "typeLabel": "개별주",
+   "close": 53.07,
+   "dd52": -21.3,
+   "hi52": 67.45,
+   "v3": {
+    "t3": false,
+    "t3flags": [
+     false,
+     false,
+     true,
+     false
+    ],
+    "pok": false,
+    "rsi2": 90.2,
+    "pctB": 56.5,
+    "rsi14": 50.1,
+    "tight": false,
+    "v3ok": false,
+    "status": "watch"
+   },
+   "v4": {
+    "tt": false,
+    "ttflags": [
+     false,
+     false,
+     true,
+     true,
+     true
+    ],
+    "sqz": false,
+    "bbwPct": 80.8,
+    "brk": false,
+    "brkflags": [
+     true,
+     false,
+     true
+    ],
+    "v4ok": false,
+    "volr": 0.15,
+    "vsHi10": 0.9,
+    "sizeWeight": 20.0
+   },
+   "ladder": {
+    "d10": 60.7,
+    "d15": 57.33,
+    "d20": 53.96,
+    "d25": 50.59,
+    "hit10": true,
+    "hit15": true,
+    "hit20": true,
+    "hit25": false
+   }
+  },
+  {
+   "symbol": "DGRO",
+   "name": "iShares 코어 배당성장 ETF",
+   "typeLabel": "인덱스·배당 ETF",
+   "close": 79.46,
+   "dd52": -4.1,
+   "hi52": 82.9,
+   "v3": {
+    "t3": true,
+    "t3flags": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "pok": false,
+    "rsi2": 98.4,
+    "pctB": 62.6,
+    "rsi14": 54.6,
+    "tight": false,
+    "v3ok": false,
+    "status": "watch"
+   },
+   "v4": {
+    "tt": false,
+    "ttflags": [
+     true,
+     false,
+     true,
+     false,
+     true
+    ],
+    "sqz": false,
+    "bbwPct": 89.2,
+    "brk": false,
+    "brkflags": [
+     true,
+     false,
+     true
+    ],
+    "v4ok": false,
+    "volr": 0.28,
+    "vsHi10": 0.0,
+    "sizeWeight": 20.0
+   },
+   "ladder": {
+    "d10": 74.61,
+    "d15": 70.47,
+    "d20": 66.32,
+    "d25": 62.18,
+    "hit10": false,
+    "hit15": false,
+    "hit20": false,
+    "hit25": false
+   }
+  },
+  {
+   "symbol": "BMNR",
+   "name": "비트마인 임머전",
+   "typeLabel": "개별주",
+   "close": 13.24,
+   "dd52": -61.5,
+   "hi52": 34.39,
+   "v3": {
+    "t3": false,
+    "t3flags": [
+     false,
+     false,
+     false,
+     false
+    ],
+    "pok": false,
+    "rsi2": 46.1,
+    "pctB": 68.8,
+    "rsi14": 46.9,
+    "tight": false,
+    "v3ok": false,
+    "status": "watch"
+   },
+   "v4": {
+    "tt": false,
+    "ttflags": [
+     false,
+     false,
+     false,
+     true,
+     false
+    ],
+    "sqz": false,
+    "bbwPct": 60.0,
+    "brk": false,
+    "brkflags": [
+     false,
+     false,
+     false
+    ],
+    "v4ok": false,
+    "volr": 0.25,
+    "vsHi10": -5.0,
+    "sizeWeight": 9.0
+   },
+   "ladder": {
+    "d10": 30.95,
+    "d15": 29.23,
+    "d20": 27.51,
+    "d25": 25.79,
+    "hit10": true,
+    "hit15": true,
+    "hit20": true,
+    "hit25": true
+   }
+  },
+  {
+   "symbol": "RKLB",
+   "name": "로켓 랩",
+   "typeLabel": "개별주",
+   "close": 53.83,
+   "dd52": -64.4,
+   "hi52": 151.0,
+   "v3": {
+    "t3": false,
+    "t3flags": [
+     false,
+     false,
+     false,
+     false
+    ],
+    "pok": false,
+    "rsi2": 12.1,
+    "pctB": 10.7,
+    "rsi14": 45.7,
+    "tight": false,
+    "v3ok": false,
+    "status": "watch"
+   },
+   "v4": {
+    "tt": false,
+    "ttflags": [
+     false,
+     false,
+     false,
+     true,
+     false
+    ],
+    "sqz": true,
+    "bbwPct": 1.7,
+    "brk": false,
+    "brkflags": [
+     false,
+     false,
+     false
+    ],
+    "v4ok": false,
+    "volr": 0.31,
+    "vsHi10": -17.4,
+    "sizeWeight": 8.9
+   },
+   "ladder": {
+    "d10": 135.9,
+    "d15": 128.35,
+    "d20": 120.8,
+    "d25": 113.25,
+    "hit10": true,
+    "hit15": true,
+    "hit20": true,
+    "hit25": true
+   }
+  },
+  {
+   "symbol": "PLTR",
+   "name": "팔란티어 테크",
+   "typeLabel": "개별주",
+   "close": 205.62,
+   "dd52": -3.4,
+   "hi52": 212.94,
+   "v3": {
+    "t3": true,
+    "t3flags": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "pok": false,
+    "rsi2": 33.8,
+    "pctB": 83.5,
+    "rsi14": 65.8,
+    "tight": false,
+    "v3ok": false,
+    "status": "watch"
+   },
+   "v4": {
+    "tt": true,
+    "ttflags": [
+     true,
+     true,
+     true,
+     true,
+     true
+    ],
+    "sqz": false,
+    "bbwPct": 60.8,
+    "brk": false,
+    "brkflags": [
+     false,
+     false,
+     true
+    ],
+    "v4ok": false,
+    "volr": 0.18,
+    "vsHi10": -2.5,
+    "sizeWeight": 17.7
+   },
+   "ladder": {
+    "d10": 191.65,
+    "d15": 181.0,
+    "d20": 170.35,
+    "d25": 159.71,
+    "hit10": false,
+    "hit15": false,
+    "hit20": false,
+    "hit25": false
+   }
+  }
+ ],
+ "backtest": {
+  "v3": {
+   "n": 192,
+   "perYear": 21.4,
+   "years": {
+    "2018": 28,
+    "2019": 13,
+    "2020": 50,
+    "2021": 43,
+    "2022": 13,
+    "2024": 19,
+    "2025": 15,
+    "2026": 11
+   },
+   "h20": {
+    "win": 68.9,
+    "avg": 2.81,
+    "ci": [
+     62.0,
+     75.1
+    ],
+    "n": 190,
+    "mddAvg": -5.45,
+    "mddWorst": -54.84,
+    "oosWin": 69.8,
+    "oosAvg": 4.84,
+    "oosN": 43,
+    "y22Win": 69.2,
+    "y22Avg": 7.7,
+    "y22N": 13
+   },
+   "h60": {
+    "win": 69.7,
+    "avg": 11.77,
+    "ci": [
+     62.7,
+     75.9
+    ],
+    "n": 185,
+    "mddAvg": -8.25,
+    "mddWorst": -54.84,
+    "oosWin": 71.1,
+    "oosAvg": 22.91,
+    "oosN": 38,
+    "y22Win": 61.5,
+    "y22Avg": 13.54,
+    "y22N": 13
+   },
+   "h120": {
+    "win": 80.0,
+    "avg": 23.35,
+    "ci": [
+     73.7,
+     85.1
+    ],
+    "n": 185,
+    "mddAvg": -10.57,
+    "mddWorst": -54.84,
+    "oosWin": 78.9,
+    "oosAvg": 43.28,
+    "oosN": 38,
+    "y22Win": 53.8,
+    "y22Avg": 8.98,
+    "y22N": 13
+   }
+  },
+  "v3_tight": {
+   "n": 110,
+   "perYear": 12.2,
+   "years": {
+    "2018": 21,
+    "2019": 10,
+    "2020": 24,
+    "2021": 17,
+    "2022": 7,
+    "2024": 10,
+    "2025": 12,
+    "2026": 9
+   },
+   "h20": {
+    "win": 73.1,
+    "avg": 2.16,
+    "ci": [
+     64.0,
+     80.6
+    ],
+    "n": 108,
+    "mddAvg": -5.72,
+    "mddWorst": -40.59,
+    "oosWin": 75.9,
+    "oosAvg": 3.46,
+    "oosN": 29,
+    "y22Win": 57.1,
+    "y22Avg": 2.15,
+    "y22N": 7
+   },
+   "h60": {
+    "win": 73.1,
+    "avg": 11.78,
+    "ci": [
+     63.9,
+     80.7
+    ],
+    "n": 104,
+    "mddAvg": -8.07,
+    "mddWorst": -40.59,
+    "oosWin": 72.0,
+    "oosAvg": 20.27,
+    "oosN": 25,
+    "y22Win": 42.9,
+    "y22Avg": -2.45,
+    "y22N": 7
+   },
+   "h120": {
+    "win": 84.6,
+    "avg": 28.9,
+    "ci": [
+     76.4,
+     90.3
+    ],
+    "n": 104,
+    "mddAvg": -10.04,
+    "mddWorst": -47.3,
+    "oosWin": 92.0,
+    "oosAvg": 51.95,
+    "oosN": 25,
+    "y22Win": 28.6,
+    "y22Avg": -7.53,
+    "y22N": 7
+   }
+  },
+  "v4": {
+   "n": 40,
+   "perYear": 4.5,
+   "years": {
+    "2018": 3,
+    "2019": 5,
+    "2020": 7,
+    "2021": 5,
+    "2023": 4,
+    "2024": 9,
+    "2025": 5,
+    "2026": 2
+   },
+   "h20": {
+    "win": 72.5,
+    "avg": 5.15,
+    "ci": [
+     57.2,
+     83.9
+    ],
+    "n": 40,
+    "mddAvg": -4.54,
+    "mddWorst": -29.44,
+    "oosWin": 68.8,
+    "oosAvg": 6.6,
+    "oosN": 16,
+    "y22Win": 0,
+    "y22Avg": 0,
+    "y22N": 0
+   },
+   "h60": {
+    "win": 62.5,
+    "avg": 7.43,
+    "ci": [
+     47.0,
+     75.8
+    ],
+    "n": 40,
+    "mddAvg": -9.31,
+    "mddWorst": -54.73,
+    "oosWin": 75.0,
+    "oosAvg": 10.92,
+    "oosN": 16,
+    "y22Win": 0,
+    "y22Avg": 0,
+    "y22N": 0
+   },
+   "h120": {
+    "win": 59.0,
+    "avg": 16.99,
+    "ci": [
+     43.4,
+     72.9
+    ],
+    "n": 39,
+    "mddAvg": -15.23,
+    "mddWorst": -54.73,
+    "oosWin": 40.0,
+    "oosAvg": 7.95,
+    "oosN": 15,
+    "y22Win": 0,
+    "y22Avg": 0,
+    "y22N": 0
+   }
+  },
+  "v2_S": {
+   "n": 139,
+   "perYear": 15.5,
+   "years": {
+    "2018": 29,
+    "2019": 10,
+    "2020": 9,
+    "2021": 6,
+    "2022": 25,
+    "2023": 2,
+    "2024": 6,
+    "2025": 25,
+    "2026": 27
+   },
+   "h20": {
+    "win": 67.4,
+    "avg": 3.94,
+    "ci": [
+     59.2,
+     74.7
+    ],
+    "n": 138,
+    "mddAvg": -6.61,
+    "mddWorst": -70.83,
+    "oosWin": 73.7,
+    "oosAvg": 7.35,
+    "oosN": 57,
+    "y22Win": 56.0,
+    "y22Avg": 0.54,
+    "y22N": 25
+   },
+   "h60": {
+    "win": 65.9,
+    "avg": 8.78,
+    "ci": [
+     57.2,
+     73.7
+    ],
+    "n": 123,
+    "mddAvg": -10.34,
+    "mddWorst": -70.83,
+    "oosWin": 83.3,
+    "oosAvg": 13.91,
+    "oosN": 42,
+    "y22Win": 44.0,
+    "y22Avg": 1.92,
+    "y22N": 25
+   },
+   "h120": {
+    "win": 76.4,
+    "avg": 18.75,
+    "ci": [
+     68.2,
+     83.0
+    ],
+    "n": 123,
+    "mddAvg": -13.43,
+    "mddWorst": -70.83,
+    "oosWin": 88.1,
+    "oosAvg": 29.53,
+    "oosN": 42,
+    "y22Win": 40.0,
+    "y22Avg": -0.62,
+    "y22N": 25
+   }
+  },
+  "v3_trades": {
+   "h60_stop": {
+    "n": 192,
+    "win": 49.0,
+    "avg": 8.47,
+    "med": -0.36,
+    "pf": 3.43,
+    "avgWin": 24.44,
+    "avgLoss": -6.84,
+    "hold": 37.7,
+    "worst": -22.7,
+    "best": 162.3,
+    "reasons": {
+     "stop": 88,
+     "time": 104
+    }
+   },
+   "h60_nostop": {
+    "n": 192,
+    "win": 66.7,
+    "avg": 11.09,
+    "med": 5.88,
+    "pf": 5.73,
+    "avgWin": 20.14,
+    "avgLoss": -7.03,
+    "hold": 57.7,
+    "worst": -21.3,
+    "best": 162.3,
+    "reasons": {
+     "time": 192
+    }
+   },
+   "tight_h60_stop": {
+    "n": 110,
+    "win": 55.5,
+    "avg": 8.09,
+    "med": 2.69,
+    "pf": 3.5,
+    "avgWin": 20.4,
+    "avgLoss": -7.25,
+    "hold": 41.2,
+    "worst": -28.9,
+    "best": 135.9,
+    "reasons": {
+     "time": 67,
+     "stop": 43
+    }
+   },
+   "h20_stop": {
+    "n": 192,
+    "win": 56.2,
+    "avg": 2.47,
+    "med": 1.91,
+    "pf": 1.94,
+    "avgWin": 9.05,
+    "avgLoss": -6.0,
+    "hold": 14.8,
+    "worst": -22.7,
+    "best": 60.7,
+    "reasons": {
+     "stop": 65,
+     "time": 127
+    }
+   }
+  },
+  "v4_trades": {
+   "pyr": {
+    "n": 40,
+    "win": 30.0,
+    "avg": 3.45,
+    "med": -1.45,
+    "pf": 2.7,
+    "avgWin": 18.27,
+    "avgLoss": -2.9,
+    "hold": 8.7,
+    "worst": -9.6,
+    "best": 58.2,
+    "reasons": {
+     "target": 9,
+     "trail_ma": 11,
+     "stop": 19,
+     "below20": 1
+    },
+    "avgR": 0.66
+   },
+   "nopyr": {
+    "n": 40,
+    "win": 35.0,
+    "avg": 2.3,
+    "med": -1.11,
+    "pf": 2.2,
+    "avgWin": 12.06,
+    "avgLoss": -2.95,
+    "hold": 9.4,
+    "worst": -9.6,
+    "best": 40.3,
+    "reasons": {
+     "target": 10,
+     "trail_ma": 16,
+     "stop": 13,
+     "below20": 1
+    },
+    "avgR": 0.41
+   }
+  },
+  "v3_port": {
+   "hold60_w10": {
+    "cagr": 11.8,
+    "vol": 9.6,
+    "sharpe": 0.95,
+    "mdd": -20.5,
+    "y2022": 5.4,
+    "y2022mdd": -3.2,
+    "oosCagr": 20.0,
+    "oosRet": 72.2,
+    "turnover": 0
+   },
+   "hold20_w10": {
+    "cagr": 7.0,
+    "vol": 8.0,
+    "sharpe": 0.54,
+    "mdd": -19.8,
+    "y2022": 10.2,
+    "y2022mdd": -2.4,
+    "oosCagr": 8.5,
+    "oosRet": 27.4,
+    "turnover": 0
+   }
+  },
+  "v4_port": {
+   "risk1": {
+    "cagr": 4.1,
+    "vol": 3.4,
+    "sharpe": 0.43,
+    "mdd": -6.0,
+    "y2022": 1.6,
+    "y2022mdd": -0.0,
+    "oosCagr": 6.2,
+    "oosRet": 19.5,
+    "turnover": 0
+   }
+  },
+  "v2_S_port": {
+   "hold20": {
+    "cagr": 4.7,
+    "vol": 9.0,
+    "sharpe": 0.23,
+    "mdd": -18.1,
+    "y2022": 8.2,
+    "y2022mdd": -6.8,
+    "oosCagr": 8.7,
+    "oosRet": 28.2,
+    "turnover": 0
+   }
+  },
+  "brief": {
+   "cagr": 18.4,
+   "vol": 24.1,
+   "sharpe": 0.65,
+   "mdd": -35.1,
+   "y2022": -32.6,
+   "y2022mdd": -34.8,
+   "oosCagr": 19.6,
+   "oosRet": 70.2,
+   "turnover": 0
+  },
+  "strongbuy": {
+   "n": 18,
+   "perYear": 2.0,
+   "h20": {
+    "win": 77.8,
+    "avg": 3.62,
+    "ci": [
+     54.8,
+     91.0
+    ],
+    "n": 18,
+    "mddAvg": -4.22,
+    "mddWorst": -21.39
+   },
+   "h60": {
+    "win": 75.0,
+    "avg": 7.48,
+    "ci": [
+     50.5,
+     89.8
+    ],
+    "n": 16,
+    "mddAvg": -5.91,
+    "mddWorst": -21.39
+   },
+   "h120": {
+    "win": 93.8,
+    "avg": 15.83,
+    "ci": [
+     71.7,
+     98.9
+    ],
+    "n": 16,
+    "mddAvg": -7.59,
+    "mddWorst": -21.39
+   }
+  }
+ }
+}
