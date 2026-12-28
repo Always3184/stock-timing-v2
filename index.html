@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#F6F7F9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101114" media="(prefers-color-scheme: dark)">
+<title>주식 매매 타이밍 v2 · 백테스트 검증판</title>
+<meta name="description" content="미국 주식·ETF 일봉 지표 기반 5단계 시그널 등급과 10년 백테스트 승률·ATR 동적 손절·거시 레짐 참고 대시보드">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<svg class="sprite" aria-hidden="true" focusable="false">
+  <symbol id="glyph-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M16 16l4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="glyph-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="glyph-star" viewBox="0 0 24 24"><path d="M12 3.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z" fill="var(--star-fill, none)" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
+  <symbol id="glyph-check" viewBox="0 0 24 24"><path d="M5.5 12.6l4.2 4.2L18.5 7.4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="glyph-check-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="currentColor"/><path d="M8.3 12.3l2.5 2.5 4.9-5.2" fill="none" stroke="var(--card)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="glyph-alert-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 7.4v5.4M12 16.2v.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="glyph-chevron-left" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="glyph-chevron-right" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="glyph-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="glyph-minus" viewBox="0 0 24 24"><path d="M5 12h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="glyph-repeat" viewBox="0 0 24 24"><path d="M4 12a8 8 0 0 1 13.6-5.7L20 8.6M20 4.5v4.1h-4.1M20 12a8 8 0 0 1-13.6 5.7L4 15.4M4 19.5v-4.1h4.1" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="glyph-trending-up" viewBox="0 0 24 24"><path d="M3.5 16.5l6-6 4 4 7-7M14.5 7.5h6v6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="glyph-trending-down" viewBox="0 0 24 24"><path d="M3.5 7.5l6 6 4-4 7 7M14.5 16.5h6v-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+
+<div class="wrap" id="app">
+  <header class="top">
+    <div class="top-titlerow">
+      <h1>주식 매매 타이밍</h1>
+      <span class="v-badge">v2 · 백테스트 검증판</span>
+    </div>
+    <p class="top-meta" id="topMeta">불러오는 중…</p>
+    <p class="v-link">
+      <a href="https://always3184.github.io/stock-timing/" target="_blank" rel="noopener"><svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-left"></use></svg>기존 v1 비교 보기</a>
+      <span>5단계 등급 · 10년 백테스트 승률 · ATR 동적 손절 · 거시 레짐</span>
+    </p>
+  </header>
+
+  <div class="stock-bar" id="stockBar" hidden>
+    <div class="search-wrap">
+      <div class="search-field">
+        <svg class="glyph" aria-hidden="true"><use href="#glyph-search"></use></svg>
+        <input id="stockSearch" type="search" enterkeyhint="search" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="종목명·티커 검색 (예: 엔비디아, NVDA, SOXL)" aria-label="종목 검색" role="combobox" aria-expanded="false" aria-controls="suggest">
+        <button type="button" class="clear-btn" id="clearSearch" aria-label="검색어 지우기" hidden><svg class="glyph" aria-hidden="true"><use href="#glyph-x"></use></svg></button>
+      </div>
+      <div class="suggest" id="suggest" role="listbox" hidden></div>
+    </div>
+
+    <div class="filter-block">
+      <p class="filter-lbl">신호 등급 필터</p>
+      <div class="filter-row" id="gradeFilter" role="group" aria-label="신호 등급 필터"></div>
+      <p class="filter-lbl">종목 유형 필터</p>
+      <div class="filter-row" id="typeFilter" role="group" aria-label="종목 유형 필터"></div>
+    </div>
+
+    <div class="chips" id="stockChips" role="group" aria-label="종목 선택"></div>
+  </div>
+
+  <nav class="tabs" id="tabs" aria-label="화면 전환">
+    <div class="seg" role="tablist">
+      <button type="button" role="tab" data-tab="summary" aria-pressed="true">요약</button>
+      <button type="button" role="tab" data-tab="chart" aria-pressed="false">차트</button>
+      <button type="button" role="tab" data-tab="macro" aria-pressed="false">매크로</button>
+      <button type="button" role="tab" data-tab="score" aria-pressed="false">스코어카드</button>
+      <button type="button" role="tab" data-tab="backtest" aria-pressed="false">백테스트</button>
+    </div>
+  </nav>
+
+  <main>
+    <section class="panel" id="panel-summary" role="tabpanel" aria-label="요약"></section>
+
+    <section class="panel" id="panel-chart" role="tabpanel" aria-label="차트" hidden>
+      <div class="card chart-card">
+        <div class="card-hd">
+          <h2 class="card-title">차트</h2>
+          <span class="card-meta" id="chartMeta"></span>
+        </div>
+        <div class="seg" id="rangeSeg" role="group" aria-label="표시 기간">
+          <button type="button" data-size="60" aria-pressed="false">60봉</button>
+          <button type="button" data-size="120" aria-pressed="true">120봉</button>
+          <button type="button" data-size="260" aria-pressed="false">260봉</button>
+        </div>
+        <div class="overlay-chips" id="overlayChips" role="group" aria-label="차트 표시">
+          <button type="button" class="chip" data-ov="ma" aria-pressed="true">이동평균</button>
+          <button type="button" class="chip" data-ov="bb" aria-pressed="true">볼린저</button>
+          <button type="button" class="chip" data-ov="sig" aria-pressed="true">신호</button>
+          <button type="button" class="chip" data-ov="lvl" aria-pressed="true">기준선</button>
+        </div>
+        <div class="canvas-wrap">
+          <canvas id="priceCanvas" aria-label="일봉 캔들 차트"></canvas>
+          <canvas id="rsiCanvas" aria-label="RSI 14 지표"></canvas>
+        </div>
+        <p class="chart-info" id="chartInfo"></p>
+        <div class="chart-legend" id="chartLegend">
+          <span><i class="dot" style="background:var(--ma5)"></i>MA5</span>
+          <span><i class="dot" style="background:var(--ma20)"></i>MA20</span>
+          <span><i class="dot" style="background:var(--ma60)"></i>MA60</span>
+          <span><i class="dot" style="background:var(--ma100)"></i>MA100</span>
+          <span><i class="dot" style="background:var(--ma200)"></i>MA200</span>
+          <span><i class="dot" style="background:var(--bb)"></i>볼린저(20, 2σ)</span>
+          <span><i class="dot" style="background:var(--g-risk)"></i>ATR 손절(Chandelier)</span>
+          <span><i class="dot" style="background:var(--rise)"></i>상승</span>
+          <span><i class="dot" style="background:var(--fall)"></i>하락</span>
+          <span>▲ 매수 (🟣S · ⚪칼날) · ▼ 차익 경계</span>
+        </div>
+        <div class="pan-row">
+          <button type="button" id="panLeft">◀ 과거</button>
+          <button type="button" id="panRight">최근 ▶</button>
+          <button type="button" class="icon-btn" id="zoomOut" aria-label="축소"><svg class="glyph" aria-hidden="true"><use href="#glyph-minus"></use></svg></button>
+          <button type="button" class="icon-btn" id="zoomIn" aria-label="확대"><svg class="glyph" aria-hidden="true"><use href="#glyph-plus"></use></svg></button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-hd">
+          <h2 class="card-title">최근 타점 신호</h2>
+          <span class="card-meta" id="chartSigMeta">최근 260봉</span>
+        </div>
+        <div id="chartSignals"></div>
+      </div>
+    </section>
+
+    <section class="panel" id="panel-macro" role="tabpanel" aria-label="매크로" hidden></section>
+    <section class="panel" id="panel-score" role="tabpanel" aria-label="스코어카드" hidden></section>
+    <section class="panel" id="panel-backtest" role="tabpanel" aria-label="백테스트" hidden></section>
+  </main>
+
+  <div class="boot-error" id="bootError" hidden>
+    스냅샷 데이터를 불러오지 못했습니다. 잠시 후 다시 열어 주세요.
+  </div>
+
+  <footer class="foot" id="foot" hidden>
+    <p id="footStamp"></p>
+    <p>참고용 알고리즘이며 투자 권유가 아닙니다. 과거 승률은 미래를 보장하지 않습니다.</p>
+    <p id="liveNote" hidden></p>
+    <button type="button" class="ref-btn" id="refreshBtn" hidden><svg class="glyph" aria-hidden="true"><use href="#glyph-repeat"></use></svg>최신 데이터 새로고침</button>
+  </footer>
+</div>
+
+<script>window.__STOCK_MODE__ = 'pages';
+window.__STOCK_CRYPTO_API__ = 'https://api.alternative.me/fng/?limit=30';</script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+{
+  "name": "주식 매매 타이밍 v2 · 백테스트 검증판",
+  "short_name": "매매 타이밍 v2",
+  "description": "미국 주식·ETF 일봉 지표 기반 5단계 시그널 등급과 10년 백테스트 승률·ATR 동적 손절·거시 레짐 참고 대시보드",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#F6F7F9",
+  "theme_color": "#F6F7F9",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
