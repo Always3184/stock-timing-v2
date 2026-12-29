@@ -30,7 +30,7 @@
   --g-cash: #0F8A5F;
 }
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-theme="light"]) {
     --ground: #101114;
     --card: #1B1D22;
     --fill: rgb(255 255 255 / .07);
@@ -61,6 +61,38 @@
     --g-cash: #5BD08A;
   }
 }
+/* 강제 다크/라이트 (?theme=dark 또는 ?theme=light) */
+:root[data-theme="dark"] {
+  --ground: #101114;
+  --card: #1B1D22;
+  --fill: rgb(255 255 255 / .07);
+  --text: #F4F5F7;
+  --quiet: #B6BAC4;
+  --faint: #7E8490;
+  --key: #F4F5F7;
+  --on-key: #111214;
+
+  --rise: #FF8577;
+  --fall: #7FA8FF;
+  --buy: #5BD08A;
+  --sell: #FF8A80;
+  --warn: #F0B24A;
+
+  --ma5: #F0B24A;
+  --ma20: #6FA8FF;
+  --ma60: #5BD08A;
+  --ma100: #B79BFF;
+  --ma200: #FF9BC2;
+  --bb: #8B90A0;
+
+  --g-s: #B79BFF;
+  --g-a: #6FA8FF;
+  --g-watch: #B6BAC4;
+  --g-trim: #F0B24A;
+  --g-risk: #FF8A80;
+  --g-cash: #5BD08A;
+}
+:root[data-theme="dark"] .v-badge { color: #111214; }
 
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }

@@ -1604,6 +1604,11 @@
   // 부트스트랩
   // ---------------------------------------------------------------------
   async function boot() {
+    // 강제 테마 지원: ?theme=dark 또는 ?theme=light (지정 없으면 OS 설정을 따름)
+    try {
+      const tp = new URLSearchParams(location.search).get('theme');
+      if (tp === 'dark' || tp === 'light') document.documentElement.setAttribute('data-theme', tp);
+    } catch (e) { /* ignore */ }
     if (window.__STOCK_SNAPSHOT__) {
       SNAP = window.__STOCK_SNAPSHOT__;
     } else {
