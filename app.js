@@ -583,15 +583,20 @@
 
       '<div class="desk-2">' +
       '<div class="card">' +
-        '<div class="card-hd"><h2 class="card-title">' + (isCash ? '가격 참고' : '가격 레벨 (ATR 동적 손절)') + '</h2>' +
-          '<span class="card-meta">' + (isCash ? '타이밍 제외' : '손익비 ' + (lv.rr_entry == null ? '—' : '1:' + lv.rr_entry) + ' · 현재 진입 시 ' + (lv.rr_now == null ? '—' : '1:' + lv.rr_now)) + '</span></div>' +
-        '<div class="grid-2">' +
-          '<div class="tile kpi"><p class="k-lbl">상단 돌파 · 홀딩</p><p class="k-val">' + fmtPrice(lv.tp2, cur) + '</p><p class="k-sub">현재 대비 ' + fmtPct(lv.tp2_now_pct) + '</p></div>' +
-          '<div class="tile kpi"><p class="k-lbl">1차 분할 익절</p><p class="k-val warn-c">' + fmtPrice(lv.tp1, cur) + '</p><p class="k-sub">1차 매수 대비 ' + fmtPct(lv.tp1_pct) + '</p></div>' +
-          '<div class="tile kpi"><p class="k-lbl">1차 지지 (볼린저 하단)</p><p class="k-val buy-c">' + fmtPrice(lv.buy1, cur) + '</p><p class="k-sub">2차 분할 참고 ' + fmtPrice(lv.buy2, cur) + ' (고정 −10%)</p></div>' +
-          '<div class="tile kpi"><p class="k-lbl">ATR 동적 손절 (Chandelier)</p><p class="k-val sell-c">' + fmtPrice(lv.stop, cur) + '</p><p class="k-sub">22일 고점 − 3×ATR · 현재 대비 ' + fmtPct(lv.stop_pct) + '</p></div>' +
-        '</div>' +
-        '<p class="card-meta note">고정 −10% 손절 대신 ATR(14) 기반 동적 손절선을 씁니다. ATR이 큰 종목(레버리지·고변동)은 손절선이 자동으로 넓어집니다.</p>' +
+        (isCash
+          ? '<div class="card-hd"><h2 class="card-title">가격 참고</h2><span class="card-meta">타이밍 제외</span></div>' +
+            '<p class="card-meta">현금성 파킹 자산은 진입가·손절·목표가 계산 대상이 아닙니다. 현재가 ' + fmtPrice(q.price, cur) +
+            ' · ATR ' + v.atr_pct + '% · 52주 고점 대비 ' + (s.indicators.dd52 == null ? '—' : Number(s.indicators.dd52).toFixed(1) + '%') + '</p>'
+          : '<div class="card-hd"><h2 class="card-title">가격 레벨 (ATR 동적 손절)</h2>' +
+            '<span class="card-meta">손익비 ' + (lv.rr_entry == null ? '—' : '1:' + lv.rr_entry) + ' · 현재 진입 시 ' + (lv.rr_now == null ? '—' : '1:' + lv.rr_now) + '</span></div>' +
+            '<div class="grid-2">' +
+              '<div class="tile kpi"><p class="k-lbl">상단 돌파 · 홀딩</p><p class="k-val">' + fmtPrice(lv.tp2, cur) + '</p><p class="k-sub">현재 대비 ' + fmtPct(lv.tp2_now_pct) + '</p></div>' +
+              '<div class="tile kpi"><p class="k-lbl">1차 분할 익절</p><p class="k-val warn-c">' + fmtPrice(lv.tp1, cur) + '</p><p class="k-sub">1차 매수 대비 ' + fmtPct(lv.tp1_pct) + '</p></div>' +
+              '<div class="tile kpi"><p class="k-lbl">1차 지지 (볼린저 하단)</p><p class="k-val buy-c">' + fmtPrice(lv.buy1, cur) + '</p><p class="k-sub">2차 분할 참고 ' + fmtPrice(lv.buy2, cur) + ' (고정 −10%)</p></div>' +
+              '<div class="tile kpi"><p class="k-lbl">ATR 동적 손절 (Chandelier)</p><p class="k-val sell-c">' + fmtPrice(lv.stop, cur) + '</p><p class="k-sub">22일 고점 − 3×ATR · 현재 대비 ' + fmtPct(lv.stop_pct) + '</p></div>' +
+            '</div>' +
+            '<p class="card-meta note">고정 −10% 손절 대신 ATR(14) 기반 동적 손절선을 씁니다. ATR이 큰 종목(레버리지·고변동)은 손절선이 자동으로 넓어집니다.</p>'
+        ) +
       '</div>' +
 
       '<div class="card">' +
@@ -1402,7 +1407,7 @@
     const poolHtml = (pool) => {
       const b = pool.baseline;
       const baseRow = '<tr class="base-row">' +
-        '<td>기준 (무조건부 진입)</td><td></td>' +
+        '<td>기준 (무조건부 진입)</td>' +
         '<td>' + Number(b['20'].n).toLocaleString('ko-KR') + '일</td>' +
         '<td>' + b['20'].win + '% / ' + fmtPct(b['20'].avg) + '</td>' +
         '<td>' + b['60'].win + '% / ' + fmtPct(b['60'].avg) + '</td>' +
@@ -1412,14 +1417,13 @@
         const x = pool.tiers[tier];
         const st20 = x['20'], st60 = x['60'], st120 = x['120'];
         const badge = (st20 && st20.n) ? '<span class="bt-badge ' + st20.badge + '">' + (BADGE_NAME[st20.badge] || '') + '</span>' : '<span class="bt-badge insufficient">표본 없음</span>';
-        const nTxt = st20 && st20.n ? String(st20.n) : '—';
+        const nCell = (st20 && st20.n) ? ('<strong>' + st20.n + '</strong> ' + badge) : badge;
         const ci = (st20 && st20.badge !== 'insufficient' && st20.ci95) ? (st20.ci95[0] + '~' + st20.ci95[1] + '%') : '—';
         const mdd = (st60 && st60.n && st60.badge !== 'insufficient') ? (st60.mdd_avg + '% / ' + st60.mdd_worst + '%') : '—';
         const months = (st20 && st20.n && st20.badge !== 'insufficient') ? (st20.months + '개월') : '—';
         return '<tr>' +
           '<td>' + esc(bt.labels[tier]) + '</td>' +
-          '<td>' + badge + '</td>' +
-          '<td>' + nTxt + '</td>' +
+          '<td>' + nCell + '</td>' +
           '<td>' + cell(st20) + '</td>' +
           '<td>' + cell(st60) + '</td>' +
           '<td>' + cell(st120) + '</td>' +
@@ -1431,7 +1435,7 @@
       return '<div class="card">' +
         '<div class="card-hd"><h2 class="card-title">' + esc(pool.name) + '</h2><span class="card-meta">' + pool.symbols.length + '종목</span></div>' +
         '<div class="bt-scroll"><table class="bt-table">' +
-          '<thead><tr><th>등급</th><th>표본 배지</th><th>N (20일)</th><th>+20일 승률 / 평균</th><th>+60일 승률 / 평균</th><th>+120일 승률 / 평균</th><th>20일 95% CI</th><th>MDD 평균 / 최악 (60일)</th><th>독립 개월</th></tr></thead>' +
+          '<thead><tr><th>등급</th><th>N (20일) · 배지</th><th>+20일 승률 / 평균</th><th>+60일 승률 / 평균</th><th>+120일 승률 / 평균</th><th>20일 95% CI</th><th>MDD 평균 / 최악 (60일)</th><th>독립 개월</th></tr></thead>' +
           '<tbody>' + baseRow + rows + '</tbody>' +
         '</table></div>' +
         '<p class="bt-legend">각 칸은 승률 / 평균 수익률입니다. 표본 N<5는 숫자를 숨기고 "표본 부족", 5~19는 "참고용", 20 이상만 정식 표기합니다. MDD는 신호일 종가 진입 대비 기간 내 최저 종가 낙폭입니다.</p>' +

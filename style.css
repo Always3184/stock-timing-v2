@@ -769,6 +769,10 @@ h1, h2, h3, p { margin: 0; }
   .desk-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
   .profiles { grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: start; }
   .seg button { font-size: 13.5px; }
+  /* 넓은 화면에서는 필터 칩을 줄바꿈해 전부 보이게 */
+  .filter-row { flex-wrap: wrap; overflow: visible; row-gap: 6px; }
+  .bt-table { min-width: 0; }
+  .bt-table th, .bt-table td { padding-left: 3px; padding-right: 3px; }
 }
 @media (min-width: 620px) and (max-width: 759px) {
   .grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
