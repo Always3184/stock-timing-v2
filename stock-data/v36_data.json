@@ -1530,7 +1530,7 @@
     "stop15": 443.09,
     "stop15Pct": -4.1,
     "add1R": 480.59,
-    "target3R": 518.09,
+    "target3R": 518.1,
     "sizeWeight": 20.0,
     "sizeCapped": true
    },
@@ -1559,7 +1559,7 @@
     "brkok": false,
     "hiPrev10": 406.2,
     "vsHi10": -5.4,
-    "volr": 0.46,
+    "volr": 0.47,
     "rangePos": 19.0,
     "qqqUp": false,
     "v4ok": false,
@@ -1607,8 +1607,8 @@
     "atrPct": 2.4,
     "stop15": 264.13,
     "stop15Pct": -3.6,
-    "add1R": 283.84,
-    "target3R": 303.55,
+    "add1R": 283.85,
+    "target3R": 303.56,
     "sizeWeight": 20.0,
     "sizeCapped": true
    },
@@ -1637,7 +1637,7 @@
     "brkok": false,
     "hiPrev10": 683.49,
     "vsHi10": -1.3,
-    "volr": 0.56,
+    "volr": 0.57,
     "rangePos": 24.0,
     "qqqUp": false,
     "v4ok": false,
@@ -1676,17 +1676,17 @@
     "brkok": false,
     "hiPrev10": 40.46,
     "vsHi10": -3.8,
-    "volr": 0.52,
+    "volr": 0.53,
     "rangePos": 13.0,
     "qqqUp": false,
     "v4ok": false,
     "status": "watch",
     "atr": 1.2,
     "atrPct": 3.1,
-    "stop15": 37.13,
+    "stop15": 37.12,
     "stop15Pct": -4.6,
-    "add1R": 40.71,
-    "target3R": 44.3,
+    "add1R": 40.72,
+    "target3R": 44.31,
     "sizeWeight": 20.0,
     "sizeCapped": true
    },
@@ -1725,7 +1725,7 @@
     "stop15": 84.71,
     "stop15Pct": -2.2,
     "add1R": 88.53,
-    "target3R": 92.36,
+    "target3R": 92.35,
     "sizeWeight": 20.0,
     "sizeCapped": true
    },
@@ -1754,7 +1754,7 @@
     "brkok": false,
     "hiPrev10": 1441.13,
     "vsHi10": -4.6,
-    "volr": 0.5,
+    "volr": 0.55,
     "rangePos": 19.0,
     "qqqUp": false,
     "v4ok": false,
@@ -1920,7 +1920,7 @@
     "stop15": 22.11,
     "stop15Pct": -3.2,
     "add1R": 23.57,
-    "target3R": 25.03,
+    "target3R": 25.04,
     "sizeWeight": 20.0,
     "sizeCapped": true
    },
@@ -1988,7 +1988,7 @@
     "brkok": false,
     "hiPrev10": 45.73,
     "vsHi10": -18.7,
-    "volr": 0.52,
+    "volr": 0.53,
     "rangePos": 22.0,
     "qqqUp": false,
     "v4ok": false,
@@ -2105,17 +2105,17 @@
     "brkok": false,
     "hiPrev10": 55.15,
     "vsHi10": -3.9,
-    "volr": 0.58,
+    "volr": 0.59,
     "rangePos": 23.0,
     "qqqUp": false,
     "v4ok": false,
     "status": "watch",
     "atr": 3.36,
     "atrPct": 6.3,
-    "stop15": 47.97,
+    "stop15": 47.96,
     "stop15Pct": -9.5,
-    "add1R": 58.05,
-    "target3R": 68.14,
+    "add1R": 58.06,
+    "target3R": 68.15,
     "sizeWeight": 10.5,
     "sizeCapped": false
    },
@@ -2144,8 +2144,8 @@
     "brkok": false,
     "hiPrev10": 53.23,
     "vsHi10": 0.2,
-    "volr": 0.62,
-    "rangePos": 19.0,
+    "volr": 0.63,
+    "rangePos": 20.0,
     "qqqUp": false,
     "v4ok": false,
     "status": "watch",
@@ -2222,7 +2222,7 @@
     "brkok": false,
     "hiPrev10": 13.94,
     "vsHi10": -8.5,
-    "volr": 0.76,
+    "volr": 0.77,
     "rangePos": 8.0,
     "qqqUp": false,
     "v4ok": false,
@@ -2261,7 +2261,7 @@
     "brkok": false,
     "hiPrev10": 65.17,
     "vsHi10": -17.6,
-    "volr": 0.77,
+    "volr": 0.78,
     "rangePos": 8.0,
     "qqqUp": false,
     "v4ok": false,
@@ -3807,7 +3807,7 @@
      false
     ],
     "v4ok": false,
-    "volr": 0.46,
+    "volr": 0.47,
     "vsHi10": -5.4,
     "sizeWeight": 16.5
    },
@@ -3919,7 +3919,7 @@
      false
     ],
     "v4ok": false,
-    "volr": 0.56,
+    "volr": 0.57,
     "vsHi10": -1.3,
     "sizeWeight": 20.0
    },
@@ -3975,7 +3975,7 @@
      false
     ],
     "v4ok": false,
-    "volr": 0.52,
+    "volr": 0.53,
     "vsHi10": -3.8,
     "sizeWeight": 20.0
    },
@@ -4087,7 +4087,7 @@
      false
     ],
     "v4ok": false,
-    "volr": 0.5,
+    "volr": 0.55,
     "vsHi10": -4.6,
     "sizeWeight": 16.6
    },
@@ -4423,7 +4423,7 @@
      false
     ],
     "v4ok": false,
-    "volr": 0.52,
+    "volr": 0.53,
     "vsHi10": -18.7,
     "sizeWeight": 3.8
    },
@@ -4591,7 +4591,7 @@
      false
     ],
     "v4ok": false,
-    "volr": 0.58,
+    "volr": 0.59,
     "vsHi10": -3.9,
     "sizeWeight": 10.5
    },
@@ -4647,7 +4647,7 @@
      false
     ],
     "v4ok": false,
-    "volr": 0.62,
+    "volr": 0.63,
     "vsHi10": 0.2,
     "sizeWeight": 20.0
    },
@@ -4759,7 +4759,7 @@
      false
     ],
     "v4ok": false,
-    "volr": 0.76,
+    "volr": 0.77,
     "vsHi10": -8.5,
     "sizeWeight": 8.7
    },
@@ -4815,7 +4815,7 @@
      false
     ],
     "v4ok": false,
-    "volr": 0.77,
+    "volr": 0.78,
     "vsHi10": -17.6,
     "sizeWeight": 8.9
    },
