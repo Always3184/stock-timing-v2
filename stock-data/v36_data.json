@@ -912,7 +912,7 @@
     "rsi2": 93.7,
     "pctB": 89.0,
     "rsi14": 70.6,
-    "atr": 7.44,
+    "atr": 7.45,
     "atrPct": 3.5,
     "t3flags": [
      true,
@@ -930,7 +930,7 @@
     "na200": false,
     "status": "watch",
     "reason": "풀백 없음 · 공포 필터 미충족",
-    "stop3ATR": 190.59,
+    "stop3ATR": 190.58,
     "stop3ATR_pct": -10.5
    }
   ],
@@ -1403,7 +1403,7 @@
     "brkok": false,
     "hiPrev10": 296.69,
     "vsHi10": -4.9,
-    "volr": 0.66,
+    "volr": 0.67,
     "rangePos": 41.0,
     "qqqUp": false,
     "v4ok": false,
@@ -1481,7 +1481,7 @@
     "brkok": false,
     "hiPrev10": 347.99,
     "vsHi10": -2.3,
-    "volr": 0.67,
+    "volr": 0.68,
     "rangePos": 37.0,
     "qqqUp": false,
     "v4ok": false,
@@ -1520,17 +1520,17 @@
     "brkok": false,
     "hiPrev10": 467.08,
     "vsHi10": -1.1,
-    "volr": 0.57,
+    "volr": 0.59,
     "rangePos": 47.0,
     "qqqUp": false,
     "v4ok": false,
     "status": "watch",
     "atr": 12.28,
     "atrPct": 2.7,
-    "stop15": 443.75,
+    "stop15": 443.74,
     "stop15Pct": -4.0,
-    "add1R": 480.59,
-    "target3R": 517.44,
+    "add1R": 480.6,
+    "target3R": 517.45,
     "sizeWeight": 20.0,
     "sizeCapped": true
    },
@@ -1559,7 +1559,7 @@
     "brkok": false,
     "hiPrev10": 406.2,
     "vsHi10": -4.6,
-    "volr": 0.61,
+    "volr": 0.62,
     "rangePos": 64.0,
     "qqqUp": false,
     "v4ok": false,
@@ -1598,7 +1598,7 @@
     "brkok": false,
     "hiPrev10": 275.6,
     "vsHi10": -1.4,
-    "volr": 0.63,
+    "volr": 0.66,
     "rangePos": 35.0,
     "qqqUp": false,
     "v4ok": false,
@@ -1637,7 +1637,7 @@
     "brkok": false,
     "hiPrev10": 683.49,
     "vsHi10": -2.0,
-    "volr": 0.69,
+    "volr": 0.7,
     "rangePos": 34.0,
     "qqqUp": false,
     "v4ok": false,
@@ -1715,7 +1715,7 @@
     "brkok": false,
     "hiPrev10": 87.1,
     "vsHi10": -1.4,
-    "volr": 0.47,
+    "volr": 0.48,
     "rangePos": 27.0,
     "qqqUp": false,
     "v4ok": false,
@@ -1793,7 +1793,7 @@
     "brkok": false,
     "hiPrev10": 744.64,
     "vsHi10": -5.3,
-    "volr": 0.79,
+    "volr": 0.87,
     "rangePos": 27.0,
     "qqqUp": false,
     "v4ok": false,
@@ -1832,8 +1832,8 @@
     "brkok": false,
     "hiPrev10": 78.41,
     "vsHi10": -4.1,
-    "volr": 0.76,
-    "rangePos": 34.0,
+    "volr": 0.77,
+    "rangePos": 33.0,
     "qqqUp": false,
     "v4ok": false,
     "status": "watch",
@@ -1871,7 +1871,7 @@
     "brkok": false,
     "hiPrev10": 24.3,
     "vsHi10": -20.0,
-    "volr": 0.99,
+    "volr": 1.0,
     "rangePos": 32.0,
     "qqqUp": false,
     "v4ok": false,
@@ -2027,7 +2027,7 @@
     "brkok": false,
     "hiPrev10": 100.59,
     "vsHi10": -0.2,
-    "volr": 0.88,
+    "volr": 0.89,
     "rangePos": 0.0,
     "qqqUp": false,
     "v4ok": false,
@@ -2115,7 +2115,7 @@
     "stop15": 46.82,
     "stop15Pct": -9.7,
     "add1R": 56.82,
-    "target3R": 66.83,
+    "target3R": 66.82,
     "sizeWeight": 10.4,
     "sizeCapped": false
    },
@@ -2145,7 +2145,7 @@
     "hiPrev10": 53.87,
     "vsHi10": -1.9,
     "volr": 0.56,
-    "rangePos": 49.0,
+    "rangePos": 47.0,
     "qqqUp": false,
     "v4ok": false,
     "status": "watch",
@@ -2222,7 +2222,7 @@
     "brkok": false,
     "hiPrev10": 13.94,
     "vsHi10": -10.0,
-    "volr": 0.86,
+    "volr": 0.87,
     "rangePos": 8.0,
     "qqqUp": false,
     "v4ok": false,
@@ -2261,7 +2261,7 @@
     "brkok": false,
     "hiPrev10": 65.17,
     "vsHi10": -18.0,
-    "volr": 0.78,
+    "volr": 0.79,
     "rangePos": 55.0,
     "qqqUp": false,
     "v4ok": false,
@@ -2300,17 +2300,17 @@
     "brkok": false,
     "hiPrev10": 210.97,
     "vsHi10": 0.9,
-    "volr": 1.19,
+    "volr": 1.2,
     "rangePos": 59.0,
     "qqqUp": false,
     "v4ok": false,
     "status": "watch",
-    "atr": 7.44,
+    "atr": 7.45,
     "atrPct": 3.5,
     "stop15": 201.75,
     "stop15Pct": -5.2,
     "add1R": 224.09,
-    "target3R": 246.42,
+    "target3R": 246.44,
     "sizeWeight": 19.1,
     "sizeCapped": false
    }
@@ -3583,7 +3583,7 @@
      false
     ],
     "v4ok": false,
-    "volr": 0.66,
+    "volr": 0.67,
     "vsHi10": -4.9,
     "sizeWeight": 20.0
    },
@@ -3695,7 +3695,7 @@
      false
     ],
     "v4ok": false,
-    "volr": 0.67,
+    "volr": 0.68,
     "vsHi10": -2.3,
     "sizeWeight": 20.0
    },
@@ -3751,7 +3751,7 @@
      false
     ],
     "v4ok": false,
-    "volr": 0.57,
+    "volr": 0.59,
     "vsHi10": -1.1,
     "sizeWeight": 20.0
    },
@@ -3807,7 +3807,7 @@
      true
     ],
     "v4ok": false,
-    "volr": 0.61,
+    "volr": 0.62,
     "vsHi10": -4.6,
     "sizeWeight": 17.3
    },
@@ -3863,7 +3863,7 @@
      false
     ],
     "v4ok": false,
-    "volr": 0.63,
+    "volr": 0.66,
     "vsHi10": -1.4,
     "sizeWeight": 20.0
    },
@@ -3919,7 +3919,7 @@
      false
     ],
     "v4ok": false,
-    "volr": 0.69,
+    "volr": 0.7,
     "vsHi10": -2.0,
     "sizeWeight": 20.0
    },
@@ -4031,7 +4031,7 @@
      false
     ],
     "v4ok": false,
-    "volr": 0.47,
+    "volr": 0.48,
     "vsHi10": -1.4,
     "sizeWeight": 20.0
    },
@@ -4143,7 +4143,7 @@
      false
     ],
     "v4ok": false,
-    "volr": 0.79,
+    "volr": 0.87,
     "vsHi10": -5.3,
     "sizeWeight": 20.0
    },
@@ -4199,7 +4199,7 @@
      false
     ],
     "v4ok": false,
-    "volr": 0.76,
+    "volr": 0.77,
     "vsHi10": -4.1,
     "sizeWeight": 15.6
    },
@@ -4255,7 +4255,7 @@
      false
     ],
     "v4ok": false,
-    "volr": 0.99,
+    "volr": 1.0,
     "vsHi10": -20.0,
     "sizeWeight": 7.8
    },
@@ -4479,7 +4479,7 @@
      false
     ],
     "v4ok": false,
-    "volr": 0.88,
+    "volr": 0.89,
     "vsHi10": -0.2,
     "sizeWeight": 20.0
    },
@@ -4759,7 +4759,7 @@
      false
     ],
     "v4ok": false,
-    "volr": 0.86,
+    "volr": 0.87,
     "vsHi10": -10.0,
     "sizeWeight": 8.6
    },
@@ -4815,7 +4815,7 @@
      true
     ],
     "v4ok": false,
-    "volr": 0.78,
+    "volr": 0.79,
     "vsHi10": -18.0,
     "sizeWeight": 9.1
    },
@@ -4836,7 +4836,7 @@
    "typeLabel": "개별주",
    "close": 212.92,
    "dd52": -1.5,
-   "hi52": 216.18,
+   "hi52": 216.19,
    "v3": {
     "t3": true,
     "t3flags": [
@@ -4871,15 +4871,15 @@
      true
     ],
     "v4ok": false,
-    "volr": 1.19,
+    "volr": 1.2,
     "vsHi10": 0.9,
     "sizeWeight": 19.1
    },
    "ladder": {
-    "d10": 194.56,
-    "d15": 183.75,
-    "d20": 172.94,
-    "d25": 162.13,
+    "d10": 194.57,
+    "d15": 183.76,
+    "d20": 172.95,
+    "d25": 162.14,
     "hit10": false,
     "hit15": false,
     "hit20": false,
