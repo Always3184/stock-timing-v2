@@ -35,6 +35,16 @@
   };
   ST36.cls = function (v) { return v > 0 ? 'up' : (v < 0 ? 'down' : 'mute'); };
 
+  /* ISO 날짜(YYYY-MM-DD)의 한국어 요일 한 글자 — UTC 자정 기준이라 기기 타임존과 무관 */
+  ST36.weekdayKo = function (iso) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(iso == null ? '' : iso));
+    if (!m) return '';
+    var y = +m[1], mo = +m[2], d = +m[3];
+    var t = new Date(Date.UTC(y, mo - 1, d));
+    if (t.getUTCFullYear() !== y || t.getUTCMonth() !== mo - 1 || t.getUTCDate() !== d) return '';
+    return ['일', '월', '화', '수', '목', '금', '토'][t.getUTCDay()];
+  };
+
   ST36.badge = function (text, kind) {
     return '<span class="badge ' + (kind || 'fill') + '">' + ST36.esc(text) + '</span>';
   };

@@ -313,7 +313,7 @@
 
   /* ---------------- 렌더 ---------------- */
   function render(d) {
-    document.getElementById('topMeta').textContent = '데이터 기준 ' + d.meta.asOf + '(월) 미국장 종가 · 11대 지표 ' + d.macro11.asOf + ' · 백테스트 ' + d.meta.window[0] + ' ~ ' + d.meta.window[1] + ' (' + d.meta.years + '년)';
+    document.getElementById('topMeta').textContent = '데이터 기준 ' + d.meta.asOf + '(' + S.weekdayKo(d.meta.asOf) + ') 미국장 종가 · 11대 지표 ' + d.macro11.asOf + ' · 백테스트 ' + d.meta.window[0] + ' ~ ' + d.meta.window[1] + ' (' + d.meta.years + '년)';
     document.getElementById('footStamp').textContent = '데이터 기준 ' + d.meta.asOf + ' · 생성 ' + d.meta.generatedAt + ' · ' + d.meta.source;
 
     var r = d.regime, m = d.market, c = d.counts, sb = d.v5.strongbuy.current, x = d.soxl;

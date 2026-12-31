@@ -114,7 +114,7 @@
   }
 
   function render(d) {
-    document.getElementById('topMeta').textContent = '데이터 기준 ' + d.meta.asOf + '(월) 미국장 종가 · 백테스트 ' + d.meta.window[0] + ' ~ ' + d.meta.window[1] + ' (' + d.meta.years + '년)';
+    document.getElementById('topMeta').textContent = '데이터 기준 ' + d.meta.asOf + '(' + S.weekdayKo(d.meta.asOf) + ') 미국장 종가 · 백테스트 ' + d.meta.window[0] + ' ~ ' + d.meta.window[1] + ' (' + d.meta.years + '년)';
     document.getElementById('footStamp').textContent = '데이터 기준 ' + d.meta.asOf + ' · 생성 ' + d.meta.generatedAt + ' · ' + d.meta.source;
 
     var c = d.counts, m = d.market, ev = d.v3.event, tr = d.v3.trades, port = d.v3.port.hold60_w10;

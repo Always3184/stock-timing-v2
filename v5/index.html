@@ -60,7 +60,7 @@
   }
 
   function render(d) {
-    document.getElementById('topMeta').textContent = '데이터 기준 ' + d.meta.asOf + '(월) 미국장 종가 · 백테스트 ' + d.meta.window[0] + ' ~ ' + d.meta.window[1] + ' (' + d.meta.years + '년) · 레짐 전환 76회(연 8.5회)';
+    document.getElementById('topMeta').textContent = '데이터 기준 ' + d.meta.asOf + '(' + S.weekdayKo(d.meta.asOf) + ') 미국장 종가 · 백테스트 ' + d.meta.window[0] + ' ~ ' + d.meta.window[1] + ' (' + d.meta.years + '년) · 레짐 전환 76회(연 8.5회)';
     document.getElementById('footStamp').textContent = '데이터 기준 ' + d.meta.asOf + ' · 생성 ' + d.meta.generatedAt + ' · ' + d.meta.source;
 
     var sb = d.v5.strongbuy, st = sb.stats, cur = sb.current, r = d.regime;
