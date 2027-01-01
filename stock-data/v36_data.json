@@ -2,13 +2,13 @@
  "meta": {
   "title": "주식 매매 타이밍 v3~v6 데이터",
   "asOf": "2026-12-31",
-  "generatedAt": "2027-01-01 (KST)",
+  "generatedAt": "2027-01-02 (KST)",
   "window": [
    "2017-12-26",
    "2026-12-28"
   ],
   "years": 8.98,
-  "source": "Yahoo Finance 일봉 (2017-01-03 ~ 2026-12-31) · v35 백테스트 실측 · 11대 지표 리포트(2026-12-29)",
+  "source": "Yahoo Finance 일봉 (2017-01-03 ~ 2026-12-31) · v35 백테스트 실측 · 11대 지표 자동 수집(FRED·Yahoo 2026-12-31 (미국장 마감 기준)) + 수동 입력 5개",
   "disclaimer": "과거 백테스트 기반 참고 도구이며 투자 자문이 아닙니다. 과거 승률·기대값은 미래를 보장하지 않습니다."
  },
  "market": {
@@ -3321,12 +3321,22 @@
   ]
  },
  "macro11": {
-  "asOf": "2026-12-29 (미국장 2026-12-28 마감 기준)",
-  "escapeStage": 2,
-  "escapeLabel": "2단계 · 경계",
+  "asOf": "2026-12-31 (미국장 마감 기준)",
+  "generatedAt": "2027-01-02 00:13 KST",
+  "mode": "auto+manual",
+  "autoCount": 6,
+  "manualCount": 5,
+  "fallbackCount": 0,
+  "fallbackItems": [],
+  "fallbackAux": [],
+  "staleManual": [],
+  "dataSources": "FRED CSV(인증키 불필요) · Yahoo Finance chart API · 수동 입력(macro11_manual.json)",
+  "escapeStage": 3,
+  "escapeLabel": "3단계 · 방어 준비",
   "recoveryStage": 0,
   "recoveryLabel": "0단계 · 하락 진행",
-  "scenario": "하이일드 빨강 → 07형(신용경색·하락폭 큼) + 22형(금리·물가) 조건 겹침",
+  "scenario": "하이일드 빨강 → 07년 서브프라임·2000년 닷컴형(하락폭 큼) + 22년 하락장형 조건 겹침(2년물 기준금리 위 · 근원 CPI 0.2% 이상)",
+  "scenarioShort": "07형 + 22형 겹침",
   "counts": {
    "red": 5,
    "yellow": 2,
@@ -3337,42 +3347,72 @@
    {
     "n": 1,
     "name": "미국 10년물 금리 (DGS10)",
-    "value": "5.02% (12-22 FRED) · 5.03% (12-28 ^TNX)",
+    "value": "5.06% (12-30 FRED) · 5.20% (12-31 ^TNX)",
     "status": "red",
-    "rule": "5% 초과 — 5% 위 5거래일 연속 (12-21·22·23·24·28)",
-    "note": "밸류에이션 압박. 3단계 조건(10거래일 연속)은 아직 미충족."
+    "rule": "5% 초과 — 5% 위 7거래일 연속 (12-21~12-30)",
+    "note": "밸류에이션 압박. 3단계 악화 e(5% 위 10거래일 연속)까지 3거래일 남음.",
+    "mode": "auto",
+    "auto": true,
+    "source": "FRED DGS10 (^TNX 교차확인)",
+    "dataAsOf": "2026-12-30",
+    "fallback": false,
+    "modeLabel": "자동"
    },
    {
     "n": 2,
     "name": "2년물 − 기준금리 상단 (DGS2 − DFEDTARU)",
-    "value": "4.85% − 4.25% = +0.60%p",
+    "value": "4.83% − 4.25% = +0.58%p",
     "status": "red",
-    "rule": "0 초과 — 시장이 추가 인상을 반영",
-    "note": "12-09 FOMC 25bp 인상(4.25%), 2027년 추가 2회 인상 점도."
+    "rule": "0 초과 — 시장이 추가 인상 반영",
+    "note": "2년물 4.83% (12-30) · 기준금리 상단 4.25% (12-30) — 시장 금리가 정책금리 위.",
+    "mode": "auto",
+    "auto": true,
+    "source": "FRED DGS2 · DFEDTARU",
+    "dataAsOf": "2026-12-30",
+    "fallback": false,
+    "modeLabel": "자동"
    },
    {
     "n": 3,
     "name": "하이일드 가산금리 (BAMLH0A0HYM2)",
-    "value": "3.53% (12-24) · 6개월 최저 2.60 대비 +0.93%p",
+    "value": "3.56% (12-30) · 6개월 최저 2.60 (08-28) 대비 +0.96%p · 최근 고점 3.91 (12-15)",
     "status": "red",
-    "rule": "+0.5%p 이상 (+1.0%p 미만) — 경계선",
-    "note": "12-15 고점 3.91% 후 축소 중. 절대 수준 3.5%는 역사적으로 낮은 편."
+    "rule": "+0.5%p 이상 (+0.96%p) — 빨강",
+    "note": "최근 고점 3.91%(12-15) 대비 −0.35%p. 3단계 악화 a 켜짐 (절대 3.56% ≥ 3.5%) · 4단계 위험 ①(4.0% 이상 또는 최저 대비 +1.5%p) 미충족.",
+    "mode": "auto",
+    "auto": true,
+    "source": "FRED BAMLH0A0HYM2",
+    "dataAsOf": "2026-12-30",
+    "fallback": false,
+    "modeLabel": "자동"
    },
    {
     "n": 4,
     "name": "USD/JPY 1개월 변화",
-    "value": "162.64엔 (12-28) vs 159.28 → +2.11% (엔 약세)",
+    "value": "162.55엔 (01-01) vs 160.71 (12-02) → +1.14% (엔 약세)",
     "status": "green",
     "rule": "엔 급절상(+3% 이상 절상) 아님",
-    "note": "엔 약세 — 디레버리징 경보 아님."
+    "note": "엔 약세 — 디레버리징 경보 아님.",
+    "mode": "auto",
+    "auto": true,
+    "source": "Yahoo JPY=X",
+    "dataAsOf": "2027-01-01",
+    "fallback": false,
+    "modeLabel": "자동"
    },
    {
     "n": 5,
     "name": "미국 실업률 (UNRATE)",
-    "value": "4.0% (2026-11, 12-04 발표) ← 10월 4.1%",
+    "value": "4.0% (2026-11) ← 전월 4.1%",
     "status": "green",
-    "rule": "3개월 연속 상승 아님 · Sahm −0.03",
-    "note": "11월 비농업고용 −6,000명(예상 대폭 하회), 실업률은 하락."
+    "rule": "직전 발표보다 하락/보합 · 2026-08 4.1% 대비 −0.1%p (빨강 아님)",
+    "note": "2026-08 4.1% 기준선 대비 −0.1%p · 삼의 법칙 −0.03 (2026-11)",
+    "mode": "auto",
+    "auto": true,
+    "source": "FRED UNRATE",
+    "dataAsOf": "2026-11",
+    "fallback": false,
+    "modeLabel": "자동"
    },
    {
     "n": 6,
@@ -3380,7 +3420,16 @@
     "value": "삼성 603.5조 · 하이닉스 463.8조 (12-25, FnGuide)",
     "status": "green",
     "rule": "3개월 −5% 하향 아님 (삼성 +10.5% · 하이닉스 +17.1%)",
-    "note": "단, 최근 4주 연속 하향·주간 리비전 −0.31%로 방향 전환 중. (참고 지표)"
+    "note": "단, 최근 4주 연속 하향·주간 리비전 −0.31%로 방향 전환 중. (참고 지표)",
+    "mode": "manual",
+    "auto": false,
+    "source": "FnGuide (수동 확인)",
+    "dataAsOf": "2026-12-25",
+    "ageDays": 8,
+    "stale": false,
+    "fallback": false,
+    "signal": {},
+    "modeLabel": "수동"
    },
    {
     "n": 7,
@@ -3388,7 +3437,18 @@
     "value": "57.9% (287/496, 12-24)",
     "status": "red",
     "rule": "60% 미만 — 경계선",
-    "note": "12-17 48% → 12-24 58%로 급반등 중."
+    "note": "12-17 48% → 12-24 58%로 급반등 중.",
+    "mode": "manual",
+    "auto": false,
+    "source": "FactSet/ chart (수동 확인)",
+    "dataAsOf": "2026-12-24",
+    "ageDays": 9,
+    "stale": false,
+    "fallback": false,
+    "signal": {
+     "pctAbove200": 57.9
+    },
+    "modeLabel": "수동"
    },
    {
     "n": 8,
@@ -3396,7 +3456,16 @@
     "value": "FactSet 2027 +14.0% vs 나머지 493사 +17.3% (12-18)",
     "status": "red",
     "rule": "하향 전환(초기) — 최근 5거래일 0개 상향 / 3개 하향",
-    "note": "NVDA·MSFT 30일 수정은 아직 상향 우세 — 반대 근거 존재."
+    "note": "NVDA·MSFT 30일 수정은 아직 상향 우세 — 반대 근거 존재.",
+    "mode": "manual",
+    "auto": false,
+    "source": "FactSet (수동 확인)",
+    "dataAsOf": "2026-12-18",
+    "ageDays": 15,
+    "stale": false,
+    "fallback": false,
+    "signal": {},
+    "modeLabel": "수동"
    },
    {
     "n": 9,
@@ -3404,15 +3473,32 @@
     "value": "12-04~12-22 13거래일 연속 순매도 13.7조 → 12-28 +5,692억 (1일 순매수)",
     "status": "yellow",
     "rule": "대규모 순매도 지속 — 최신일은 순매수 전환",
-    "note": "2026년 누적 순매도 232조. (보조 지표)"
+    "note": "2026년 누적 순매도 232조. (보조 지표)",
+    "mode": "manual",
+    "auto": false,
+    "source": "거래소 보도 (수동 확인)",
+    "dataAsOf": "2026-12-28",
+    "ageDays": 5,
+    "stale": false,
+    "fallback": false,
+    "signal": {
+     "foreignConsecBuyDays": 1
+    },
+    "modeLabel": "수동"
    },
    {
     "n": 10,
     "name": "미국 근원 CPI 전월비",
-    "value": "+0.2% (비반올림 +0.245%, 2026-11분, 12-10 발표) · 전년비 +2.9%",
+    "value": "+0.24% (비반올림 +0.245%, 2026-11분) · 전년비 +2.9%",
     "status": "yellow",
-    "rule": "0.2~0.3% 사이",
-    "note": "다음 12월분 CPI: 2027-01-13."
+    "rule": "0.3% 이상 빨강 · 0.2% 미만 초록 · 0.2~0.3% 노랑",
+    "note": "3단계 악화 d(전월비 ≥0.3%) 미충족 · R5 조건(≤0.2%) 미충족.",
+    "mode": "auto",
+    "auto": true,
+    "source": "FRED CPILFESL (전월비 직접 계산)",
+    "dataAsOf": "2026-11",
+    "fallback": false,
+    "modeLabel": "자동"
    },
    {
     "n": 11,
@@ -3420,54 +3506,98 @@
     "value": "숫자 가이던스 미제시 (확인 불가)",
     "status": "unknown",
     "rule": "20% 미만이면 빨강 — 현재로선 미확인",
-    "note": "방향은 전부 상향(구글·아마존·MS·메타). 숫자는 1월 말~2월 초 4분기 실적 콜. 컨센서스 +28~50%."
+    "note": "방향은 전부 상향(구글·아마존·MS·메타). 숫자는 1월 말~2월 초 4분기 실적 콜. 컨센서스 +28~50%.",
+    "mode": "manual",
+    "auto": false,
+    "source": "분기 실적 콜 (수동 확인)",
+    "dataAsOf": "2026-12-29",
+    "ageDays": 4,
+    "stale": false,
+    "fallback": false,
+    "signal": {},
+    "modeLabel": "수동"
    }
   ],
   "aux": [
    {
     "name": "VIX",
-    "value": "16.03 (12-28)",
-    "note": "25 미만 8거래일 연속 · 30 이상은 11-20 이후 없음"
+    "value": "17.69 (12-31)",
+    "note": "25 미만 11거래일 연속 · 30 이상 마지막 11-20",
+    "auto": true,
+    "source": "Yahoo ^VIX",
+    "dataAsOf": "2026-12-31",
+    "fallback": false,
+    "modeLabel": "자동"
    },
    {
     "name": "S&P500",
-    "value": "7,405.73 (12-28, −0.33%)",
-    "note": "50일선 7,398.92 (+0.09%) · 200일선 7,395.00 (+0.15%) · 50−200 = +3.93p (데드크로스 임박)"
+    "value": "7,265.61 (12-31, −0.90%)",
+    "note": "50일선 7,377.74 (−1.52%) · 200일선 7,404.78 (−1.88%) · 50−200 = −27.03p (데드크로스) · 200일선 아래 3거래일 연속",
+    "auto": true,
+    "source": "Yahoo ^GSPC",
+    "dataAsOf": "2026-12-31",
+    "fallback": false,
+    "modeLabel": "자동"
    },
    {
     "name": "삼의 법칙 (Sahm)",
     "value": "−0.03 (2026-11)",
-    "note": "0.3 / 0.5 기준 모두 미달"
+    "note": "0.3 / 0.5 기준 모두 미달",
+    "auto": true,
+    "source": "FRED SAHMREALTIME",
+    "dataAsOf": "2026-11",
+    "fallback": false,
+    "modeLabel": "자동"
    },
    {
     "name": "실업수당 4주 평균 (IC4WSA)",
-    "value": "184,500건 (12-19)",
-    "note": "25만 건 미달, 하락 추세"
+    "value": "186,250건 (12-26)",
+    "note": "25만 건 기준 미달 · 전주 대비 +1,750건",
+    "auto": true,
+    "source": "FRED IC4WSA",
+    "dataAsOf": "2026-12-26",
+    "fallback": false,
+    "modeLabel": "자동"
    },
    {
     "name": "시카고연준 NFCI",
-    "value": "−0.438 (12-18)",
-    "note": "0 미달 — 완화적"
+    "value": "−0.458 (12-25)",
+    "note": "0 미달 — 완화적",
+    "auto": true,
+    "source": "FRED NFCI",
+    "dataAsOf": "2026-12-25",
+    "fallback": false,
+    "modeLabel": "자동"
    },
    {
     "name": "원·달러 1개월",
-    "value": "1,337.87 (12-28) · −0.42%",
-    "note": "5% 상승 문턱과 거리 멂"
+    "value": "1,326.80 (01-01) · −0.05%",
+    "note": "5% 상승 문턱까지 5.05%p · 1개월 전 1,327.48 (12-02)",
+    "auto": true,
+    "source": "Yahoo KRW=X",
+    "dataAsOf": "2027-01-01",
+    "fallback": false,
+    "modeLabel": "자동"
    },
    {
     "name": "코스피 vs 200일선",
-    "value": "5,139.09 (12-28, −2.05%)",
-    "note": "200일선 대비 약 −20.7% · 6월 고점 대비 −43.6%"
+    "value": "5,177.80 (12-30, −1.16%)",
+    "note": "200일선 대비 −20.1% · 고점 대비 −43.2% · 200일선 아래 56거래일 연속",
+    "auto": true,
+    "source": "Yahoo ^KS11",
+    "dataAsOf": "2026-12-30",
+    "fallback": false,
+    "modeLabel": "자동"
    }
   ],
   "schedule": [
    {
-    "date": "2027-01-05",
-    "event": "JOLTS (11월 구인)"
-   },
-   {
     "date": "2027-01-08",
     "event": "12월 고용보고서 (08:30 ET)"
+   },
+   {
+    "date": "2027-01-초~중순",
+    "event": "삼성전자·SK하이닉스 4분기 실적"
    },
    {
     "date": "2027-01-13",
@@ -3482,64 +3612,102 @@
     "event": "4분기 GDP · 12월 PCE"
    },
    {
-    "date": "2027-01-초~중순",
-    "event": "삼성전자·SK하이닉스 4분기 실적"
-   },
-   {
     "date": "2027-01-말~02-초",
     "event": "빅테크 4분기 실적 · 2027년 설비투자 숫자 가이던스"
    }
   ],
   "nextEvent": {
-   "date": "2026-12-30 14:00 ET",
-   "event": "12월 FOMC(12/8~9) 의사록"
+   "date": "2027-01-05",
+   "event": "JOLTS (11월 구인)"
   },
   "escape": {
-   "stage": 2,
-   "text": "빨강 5개(#1·#2·#3·#7·#8) + 하이일드 빨강 → 2단계 경계. 악화 신호 1개(a: 하이일드 3.5%p 이상) 켜짐, 위험 신호 0개.",
-   "to3": "3단계까지: 악화 신호 b~h 중 1개 추가 필요 (현재 1개)."
+   "stage": 3,
+   "text": "빨강 5개(#1·#2·#3·#7·#8) + 하이일드 빨강 → 3단계 방어 준비. 악화 신호 2개(a: 하이일드 3.56% ≥ 3.5% · c: S&P500 200일선 아래 3거래일 연속), 위험 신호 1개(③: S&P500 50일선 < 200일선 (데드크로스) · 50−200 −27.03p). f(빅테크 설비투자)는 수동 확인 불가로 미계상.",
+   "to3": "4단계까지: 위험 신호 1개 추가 필요 (현재 1개)."
   },
   "recovery": {
    "stage": 0,
+   "count": 1,
    "checks": [
     {
      "code": "R1",
      "cond": "VIX < 25 5거래일 연속",
      "ok": true,
-     "value": "8거래일 연속"
+     "value": "11거래일 연속"
     },
     {
      "code": "R2",
      "cond": "하이일드 최근 고점 대비 −0.5%p 이상",
      "ok": false,
-     "value": "3.53% (−0.38%p)"
+     "value": "3.56% (고점 3.91 대비 −0.35%p)"
     },
     {
      "code": "R3",
      "cond": "S&P500 200일선 위 3거래일 연속",
      "ok": false,
-     "value": "2거래일 연속 위"
+     "value": "3거래일 연속 아래 (−1.88%)"
     },
     {
      "code": "R4",
      "cond": "200일선 위 종목 비율 60% 이상",
      "ok": false,
-     "value": "57.9%"
+     "value": "57.9% (수동 · 12-24)"
     },
     {
      "code": "R5",
-     "cond": "2년물 ≤ 4.25% 또는 근원 CPI ≤ 0.2%",
+     "cond": "2년물 ≤ 기준금리 상단 또는 근원 CPI 0.2% 이하",
      "ok": false,
-     "value": "2년물 4.85% · CPI 0.245%"
+     "value": "2년물 4.83% vs 4.25% · CPI 0.245%"
     },
     {
      "code": "R6",
      "cond": "외국인 5거래일 연속 순매수 또는 코스피 200일선 위",
      "ok": false,
-     "value": "1일 순매수 · 코스피 −20.7%"
+     "value": "외국인 1일 연속 순매수(수동 12-28) · 코스피 200일선 아래 (−20.1%)"
     }
-   ]
-  }
+   ],
+   "next": "1단계(바닥 탐색)까지 회복 신호 1개 추가 필요 (현재 1개)."
+  },
+  "signals": {
+   "deterioration": {
+    "e": false,
+    "a": true,
+    "d": false,
+    "b": false,
+    "c": true,
+    "g": false,
+    "h": false,
+    "f": "unknown"
+   },
+   "risk": {
+    "1": false,
+    "2": false,
+    "3": true,
+    "4": false,
+    "5": false
+   },
+   "recovery": {
+    "R5": false,
+    "R1": true,
+    "R3": false,
+    "R4": false,
+    "R6": false,
+    "R2": false
+   },
+   "deteriorationOn": [
+    "a",
+    "c"
+   ],
+   "riskOn": [
+    "3"
+   ],
+   "recoveryOn": [
+    "R1"
+   ],
+   "hyRed": true,
+   "redCount": 5
+  },
+  "fallback": false
  },
  "scanner": [
   {

@@ -270,24 +270,47 @@
   function macroHTML(d) {
     var M = d.macro11;
     var badgeOf = { red: ['빨강', 'b-red'], yellow: ['노랑', 'b-yellow'], green: ['초록', 'b-green'], unknown: ['확인 불가', 'b-unknown'] };
+    var recOk = M.recovery.checks.filter(function (c) { return c.ok; }).map(function (c) { return c.code; });
+    var hasModes = (M.autoCount != null);
+    var autoN = hasModes ? M.autoCount : 0, manN = hasModes ? M.manualCount : 0;
+    var lvlWord = function (label) { var p = String(label || '').split(' · '); return p.length > 1 ? p.slice(1).join(' · ') : String(label || ''); };
     var h = '';
     h += '<div class="tiles">' +
-      '<div class="tile"><div class="k">탈출 단계</div><div class="v">' + M.escapeStage + '단계</div><div class="s">' + S.esc(M.escapeLabel) + ' · 빨강 ' + M.counts.red + '개</div></div>' +
-      '<div class="tile"><div class="k">회복 단계</div><div class="v">' + M.recoveryStage + '단계</div><div class="s">' + S.esc(M.recoveryLabel) + ' · 회복 신호 1개(R1)</div></div>' +
+      '<div class="tile"><div class="k">탈출 단계</div><div class="v">' + M.escapeStage + '단계</div><div class="s">' + S.esc(lvlWord(M.escapeLabel)) + ' · 빨강 ' + M.counts.red + '개</div></div>' +
+      '<div class="tile"><div class="k">회복 단계</div><div class="v">' + M.recoveryStage + '단계</div><div class="s">' + S.esc(lvlWord(M.recoveryLabel)) + ' · 회복 신호 ' + recOk.length + '개' + (recOk.length ? '(' + recOk.join('·') + ')' : '') + '</div></div>' +
       '<div class="tile"><div class="k">빨강 · 노랑 · 초록 · 확인불가</div><div class="v sm">' + M.counts.red + ' · ' + M.counts.yellow + ' · ' + M.counts.green + ' · ' + M.counts.unknown + '</div><div class="s">11개 항목 판정</div></div>' +
-      '<div class="tile"><div class="k">시나리오</div><div class="v sm">07형 + 22형 겹침</div><div class="s">' + S.esc(M.scenario) + '</div></div>' +
+      '<div class="tile"><div class="k">시나리오</div><div class="v sm">' + S.esc(M.scenarioShort || '') + '</div><div class="s">' + S.esc(M.scenario) + '</div></div>' +
       '</div>';
-    h += '<div class="banner off" style="margin-top:10px"><span class="bt">탈출 ' + M.escapeStage + '단계 · ' + S.esc(M.escapeLabel) + '</span><span class="bs">' + S.esc(M.escape.text) + ' ' + S.esc(M.escape.to3) + '</span></div>';
+    h += '<div class="banner off" style="margin-top:10px"><span class="bt">탈출 ' + M.escapeStage + '단계 · ' + S.esc(lvlWord(M.escapeLabel)) + '</span><span class="bs">' + S.esc(M.escape.text) + ' ' + S.esc(M.escape.to3) + '</span></div>';
+    if (M.fallbackCount > 0) {
+      h += '<div class="banner off" style="margin-top:8px"><span class="bt">일부 자동 지표 폴백</span><span class="bs">' + S.esc(M.fallbackNote || '수집 실패로 직전 정상값을 유지했습니다.') + '</span></div>';
+    }
+    if (hasModes) {
+      h += '<p class="note" style="margin-top:10px"><b>수집 구분</b> · 자동 수집 <b>' + autoN + '개</b> (평일 갱신 때 FRED·Yahoo에서 다시 계산) · 수동/미연동 <b>' + manN + '개</b> (마지막 확인값 + 기준일 그대로 표시). ' +
+        ((M.staleManual && M.staleManual.length) ? '45일 초과 수동 항목: #' + M.staleManual.join('·#') + ' → 확인 불가 처리. ' : '') +
+        '갱신 ' + S.esc(M.generatedAt || '') + '</p>';
+    }
 
-    h += '<div class="tbl-wrap" style="margin-top:12px"><table class="t"><thead><tr><th>#</th><th class="sc">지표</th><th>최신 값 (기준일)</th><th>판정</th><th>규칙 · 메모</th></tr></thead><tbody>';
+    h += '<div class="tbl-wrap" style="margin-top:12px"><table class="t"><thead><tr><th>#</th><th class="sc">지표</th><th>최신 값 (기준일)</th>' + (hasModes ? '<th>수집</th>' : '') + '<th>판정</th><th>규칙 · 메모</th></tr></thead><tbody>';
     M.items.forEach(function (it) {
       var bd = badgeOf[it.status] || badgeOf.unknown;
-      h += '<tr><td>' + it.n + '</td><td class="sc">' + S.esc(it.name) + '</td><td style="white-space:normal;min-width:180px">' + S.esc(it.value) + '</td>' +
+      var sub = S.esc(it.source || '') + (it.dataAsOf ? ' · ' + S.esc(it.dataAsOf) : '') + (it.fallback ? ' · 폴백(직전값)' : '');
+      var mBadge = '';
+      if (hasModes) {
+        var auto = it.auto !== false;
+        mBadge = S.badge(it.modeLabel || (auto ? '자동' : '수동'), auto ? 'b-auto' : 'b-manual');
+      }
+      h += '<tr><td>' + it.n + '</td><td class="sc">' + S.esc(it.name) + '</td>' +
+        '<td style="white-space:normal;min-width:200px">' + S.esc(it.value) +
+        '<div class="mute" style="font-size:11px;margin-top:2px">' + sub + '</div></td>' +
+        (hasModes ? '<td>' + mBadge + '</td>' : '') +
         '<td>' + S.badge(bd[0], bd[1]) + '</td><td class="mute" style="white-space:normal;min-width:200px">' + S.esc(it.rule) + ' — ' + S.esc(it.note) + '</td></tr>';
     });
     h += '</tbody></table></div><p class="scroll-hint">← 좌우로 스크롤 →</p>';
 
-    h += '<h3 class="card-title" style="margin:16px 0 4px;font-size:14px">회복 확인 (R1~R6) — 매수 확대는 회복 확인으로만</h3><ul class="checks">';
+    h += '<h3 class="card-title" style="margin:16px 0 4px;font-size:14px">회복 확인 (R1~R6) — 매수 확대는 회복 확인으로만</h3>';
+    if (M.recovery.next) h += '<p class="note" style="margin:0 0 6px">' + S.esc(M.recovery.next) + '</p>';
+    h += '<ul class="checks">';
     M.recovery.checks.forEach(function (c) {
       h += '<li><span class="ck ' + (c.ok ? 'on' : 'no') + '">' + (c.ok ? '✓' : '·') + '</span><span class="cl"><b>' + c.code + '</b> ' + S.esc(c.cond) + '</span><span class="cv">' + S.esc(c.value) + '</span></li>';
     });
@@ -302,12 +325,15 @@
 
     h += '<h3 class="card-title" style="margin:16px 0 4px;font-size:14px">보조 지표</h3><div class="tbl-wrap"><table class="t"><thead><tr><th class="sc">지표</th><th>값 (기준일)</th><th>메모</th></tr></thead><tbody>';
     M.aux.forEach(function (a) {
-      h += '<tr><td class="sc">' + S.esc(a.name) + '</td><td>' + S.esc(a.value) + '</td><td class="mute" style="white-space:normal;min-width:200px">' + S.esc(a.note) + '</td></tr>';
+      var asub = S.esc(a.source || '') + (a.dataAsOf ? ' · ' + S.esc(a.dataAsOf) : '') + (a.fallback ? ' · 폴백' : '');
+      var aBadge = hasModes ? ' ' + S.badge(a.modeLabel || (a.auto === false ? '수동' : '자동'), a.auto === false ? 'b-manual' : 'b-auto') : '';
+      h += '<tr><td class="sc">' + S.esc(a.name) + '</td><td style="white-space:normal;min-width:170px">' + S.esc(a.value) + aBadge +
+        '<div class="mute" style="font-size:11px;margin-top:2px">' + asub + '</div></td><td class="mute" style="white-space:normal;min-width:200px">' + S.esc(a.note) + '</td></tr>';
     });
     h += '</tbody></table></div><p class="scroll-hint">← 좌우로 스크롤 →</p>';
 
     h += '<p class="note"><b>운영 원칙</b> · 매크로는 단독 매수 신호가 아니라 <b>위험 예산을 깎는 veto·감점</b>으로 씁니다. 구조적 매크로(위험 ④~⑤·07형)는 어떤 기술적 매수 신호보다 우선하고, 회복은 R1→R6 순서로만 상향합니다. 수동 항목이 45일 이상 낡으면 가중치 0(공백을 정상으로 치지 않음).</p>' +
-      '<p class="note">기준: ' + S.esc(M.asOf) + ' · 출처: FRED·미 재무부·연준·BLS·Yahoo Finance 공식 통계 우선, 차트·기사 값은 근사치. 지표 모니터링이며 매매 권유가 아닙니다.</p>';
+      '<p class="note">기준: ' + S.esc(M.asOf) + ' · 자동 출처: ' + S.esc(M.dataSources || 'FRED·Yahoo Finance') + ' · 수동 항목은 마지막 확인값(기준일 표시)입니다. 지표 모니터링이며 매매 권유가 아닙니다.</p>';
     return h;
   }
 

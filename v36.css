@@ -227,6 +227,8 @@ body.v36 [hidden] { display: none !important; }
 .v36 .b-unknown { color: var(--quiet); }
 .v36 .b-fire { color: var(--fire); }
 .v36 .b-lev { color: var(--g-trim); }
+.v36 .b-auto { color: var(--g-a); }
+.v36 .b-manual { color: var(--quiet); }
 
 /* 색 */
 .v36 .up { color: var(--rise); }
