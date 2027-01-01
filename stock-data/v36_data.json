@@ -368,7 +368,7 @@
     "rsi2": 5.1,
     "pctB": 49.9,
     "rsi14": 47.7,
-    "atr": 1.16,
+    "atr": 1.17,
     "atrPct": 3.0,
     "t3flags": [
      false,
@@ -386,7 +386,7 @@
     "na200": false,
     "status": "watch",
     "reason": "추세 T3 미충족 · 공포 필터 미충족",
-    "stop3ATR": 34.73,
+    "stop3ATR": 34.72,
     "stop3ATR_pct": -9.1
    },
    {
@@ -1413,7 +1413,7 @@
     "stop15": 269.16,
     "stop15Pct": -4.3,
     "add1R": 293.34,
-    "target3R": 317.52,
+    "target3R": 317.53,
     "sizeWeight": 20.0,
     "sizeCapped": true
    },
@@ -1482,7 +1482,7 @@
     "hiPrev10": 347.99,
     "vsHi10": -3.1,
     "volr": 0.65,
-    "rangePos": 44.0,
+    "rangePos": 43.0,
     "qqqUp": false,
     "v4ok": false,
     "status": "watch",
@@ -1637,7 +1637,7 @@
     "brkok": false,
     "hiPrev10": 683.49,
     "vsHi10": -3.1,
-    "volr": 0.81,
+    "volr": 0.82,
     "rangePos": 44.0,
     "qqqUp": false,
     "v4ok": false,
@@ -1681,7 +1681,7 @@
     "qqqUp": false,
     "v4ok": false,
     "status": "watch",
-    "atr": 1.16,
+    "atr": 1.17,
     "atrPct": 3.0,
     "stop15": 36.47,
     "stop15Pct": -4.6,
@@ -1761,10 +1761,10 @@
     "status": "watch",
     "atr": 51.14,
     "atrPct": 3.8,
-    "stop15": 1277.59,
+    "stop15": 1277.58,
     "stop15Pct": -5.7,
-    "add1R": 1430.99,
-    "target3R": 1584.4,
+    "add1R": 1431.0,
+    "target3R": 1584.41,
     "sizeWeight": 17.7,
     "sizeCapped": false
    },
@@ -1832,8 +1832,8 @@
     "brkok": false,
     "hiPrev10": 78.41,
     "vsHi10": -6.2,
-    "volr": 0.8,
-    "rangePos": 45.0,
+    "volr": 0.81,
+    "rangePos": 44.0,
     "qqqUp": false,
     "v4ok": false,
     "status": "watch",
@@ -1911,7 +1911,7 @@
     "hiPrev10": 23.12,
     "vsHi10": -3.0,
     "volr": 0.83,
-    "rangePos": 47.0,
+    "rangePos": 48.0,
     "qqqUp": false,
     "v4ok": false,
     "status": "watch",
@@ -2027,7 +2027,7 @@
     "brkok": false,
     "hiPrev10": 100.59,
     "vsHi10": -0.1,
-    "volr": 1.26,
+    "volr": 1.27,
     "rangePos": 100.0,
     "qqqUp": false,
     "v4ok": false,
@@ -2066,7 +2066,7 @@
     "brkok": false,
     "hiPrev10": 68.01,
     "vsHi10": -3.9,
-    "volr": 0.64,
+    "volr": 0.66,
     "rangePos": 59.0,
     "qqqUp": false,
     "v4ok": false,
@@ -2144,8 +2144,8 @@
     "brkok": false,
     "hiPrev10": 53.87,
     "vsHi10": -1.4,
-    "volr": 1.25,
-    "rangePos": 14.0,
+    "volr": 1.36,
+    "rangePos": 13.0,
     "qqqUp": false,
     "v4ok": false,
     "status": "watch",
@@ -2261,7 +2261,7 @@
     "brkok": false,
     "hiPrev10": 65.17,
     "vsHi10": -20.3,
-    "volr": 0.79,
+    "volr": 0.8,
     "rangePos": 28.0,
     "qqqUp": false,
     "v4ok": false,
@@ -3919,7 +3919,7 @@
      false
     ],
     "v4ok": false,
-    "volr": 0.81,
+    "volr": 0.82,
     "vsHi10": -3.1,
     "sizeWeight": 20.0
    },
@@ -4199,7 +4199,7 @@
      false
     ],
     "v4ok": false,
-    "volr": 0.8,
+    "volr": 0.81,
     "vsHi10": -6.2,
     "sizeWeight": 15.3
    },
@@ -4479,7 +4479,7 @@
      true
     ],
     "v4ok": false,
-    "volr": 1.26,
+    "volr": 1.27,
     "vsHi10": -0.1,
     "sizeWeight": 20.0
    },
@@ -4535,7 +4535,7 @@
      true
     ],
     "v4ok": false,
-    "volr": 0.64,
+    "volr": 0.66,
     "vsHi10": -3.9,
     "sizeWeight": 20.0
    },
@@ -4647,7 +4647,7 @@
      false
     ],
     "v4ok": false,
-    "volr": 1.25,
+    "volr": 1.36,
     "vsHi10": -1.4,
     "sizeWeight": 20.0
    },
@@ -4815,7 +4815,7 @@
      false
     ],
     "v4ok": false,
-    "volr": 0.79,
+    "volr": 0.8,
     "vsHi10": -20.3,
     "sizeWeight": 9.0
    },
